@@ -39,18 +39,18 @@ Import-PfxCertificate -FilePath "C:\Users\Admin\OneDrive\Desktop\GuardedHostCert
 
 Obviously, you should change the `FilePath` and password according to your own needs and environment.
 
-You can find more info about those commands here:
+- You can find more info about those commands here:
 
-[Import-PfxCertificate](https://learn.microsoft.com/en-us/powershell/module/pki/import-pfxcertificate?view=windowsserver2022-ps)
-[Export-PfxCertificate](https://learn.microsoft.com/en-us/powershell/module/pki/export-pfxcertificate?view=windowsserver2022-ps)
+  - [Import-PfxCertificate](https://learn.microsoft.com/en-us/powershell/module/pki/import-pfxcertificate?view=windowsserver2022-ps)
+  - [Export-PfxCertificate](https://learn.microsoft.com/en-us/powershell/module/pki/export-pfxcertificate?view=windowsserver2022-ps)
 
 
 Note that this configuration is for standalone systems. an actual shielded virtual machine is a lot more secure because the host's security and health is properly attested in a Guarded Fabric, using [Host Guardian Service (HGS)](https://learn.microsoft.com/en-us/windows-server/security/guarded-fabric-shielded-vm/guarded-fabric-and-shielded-vms-top-node) on a [Windows Server](https://www.microsoft.com/en-us/windows-server/).
 
-Here is an official video about the feature and how it protects your VMS:
+- Here is an official video about the feature and how it protects your VMS:
 
-https://www.youtube.com/watch?v=Vp5E1-4Ks8E
+  - https://www.youtube.com/watch?v=Vp5E1-4Ks8E
 
-[Microsoft Mechanics](https://www.youtube.com/@MSFTMechanics)
+  - [Microsoft Mechanics](https://www.youtube.com/@MSFTMechanics)
 
 
