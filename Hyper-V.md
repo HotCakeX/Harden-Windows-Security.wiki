@@ -68,6 +68,9 @@ Set-VMProcessor -VMName <VMName> -ExposeVirtualizationExtensions $true
 
 but in order to automatically enable nested virtualization for all VMs, this is how I do it
 
+
+> All of the VMs must be in Off state when enabling nested virtualization
+
 ```PowerShell
 (Get-VM).name | ForEach-Object {Set-VMProcessor -VMName $_ -ExposeVirtualizationExtensions $true}
 ```
