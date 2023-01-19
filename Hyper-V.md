@@ -54,3 +54,25 @@ Note that this configuration is for standalone systems. an actual shielded virtu
   - [Microsoft Mechanics](https://www.youtube.com/@MSFTMechanics)
 
 
+
+
+# How to enable Nested Virtualization for all the VMs on the Hyper-V host
+Source:
+
+https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/user-guide/nested-virtualization
+
+The command is this
+```PowerShell
+Set-VMProcessor -VMName <VMName> -ExposeVirtualizationExtensions $true
+```
+
+but in order to automatically enable nested virtualization for all VMs, this is how I do it
+
+```PowerShell
+(Get-VM).name | ForEach-Object {Set-VMProcessor -VMName $_ -ExposeVirtualizationExtensions $true}
+```
+
+This is how to verify nested virtualization is enabled for all of your VMs
+```PowerShell
+(Get-VM).name | ForEach-Object {get-VMProcessor -VMName $_} | Select-Object -Property VMName,ExposeVirtualizationExtensions
+```
