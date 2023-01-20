@@ -15,7 +15,16 @@ Or you can activate that Audit using this command, but it will only temporarily 
 
 <br>
 
-Once you do that, run this PowerShell code and it will generate an output showing you blocked packets (if any).
+```PowerShell
+
+Auditpol /set /category:"System" /SubCategory:"Filtering Platform Packet Drop" /success:enable /failure:enable
+
+```
+
+<br>
+<br>
+
+After the Audit is activated, running this PowerShell code will generate an output showing you blocked packets **(if any).**
 
 for example, if you visit a website or access a server that is hosted in one of the countries you blocked, or a connection was made from one of those countries to your device, it will generate an event log that will be visible to you once you run this code. requires at least `PowerShell 7.3`
 
@@ -25,15 +34,7 @@ for example, if you visit a website or access a server that is hosted in one of 
 <br>
 <br>
 
-```PowerShell
 
-Auditpol /set /category:"System" /SubCategory:"Filtering Platform Packet Drop" /success:enable /failure:enable
-
-```
-
-<br>
-<br>
-<br>
 
 ```PowerShell
 
