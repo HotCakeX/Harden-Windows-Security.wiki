@@ -64,3 +64,12 @@ foreach ($event in Get-WinEvent -FilterHashtable @{LogName='Security';ID=5152}) 
 
 
 ```
+
+<br>
+<br>
+
+
+_Sources_
+* [Audit Filtering Platform Packet Drop](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/audit-filtering-platform-packet-drop)
+* [Filter origin audit log improvements](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-firewall/filter-origin-documentation)
+* [Audit object access](https://learn.microsoft.com/en-us/windows/security/threat-protection/auditing/basic-audit-object-access)
