@@ -1,0 +1,66 @@
+# How to identify which Windows Firewall rule is responsible for a blocked packets
+
+I've mostly considered this for the [Country IP Blocking category](https://github.com/HotCakeX/Harden-Windows-Security#country-ip-blocking) of the hardening script, but you can use it for any purpose.
+
+Before doing this, you need to activate one of the system Audits.
+
+I suggest doing it using GUI because that'd have a permanent effect:
+
+![image](https://user-images.githubusercontent.com/118815227/213814954-8ce40aac-bfb0-4973-8677-c77ac232dfb9.png)
+
+<br>
+<br>
+
+Or you can activate that Audit using this command, but it will only temporarily activate it and it'll be disabled again after you restart Windows.
+
+<br>
+
+Once you do that, run this PowerShell code and it will generate an output showing you blocked packets (if any).
+
+for example, if you visit a website or access a server that is hosted in one of the countries you blocked, or a connection was made from one of those countries to your device, it will generate an event log that will be visible to you once you run this code. requires at least `PowerShell 7.3`
+
+
+
+
+<br>
+<br>
+
+```PowerShell
+
+Auditpol /set /category:"System" /SubCategory:"Filtering Platform Packet Drop" /success:enable /failure:enable
+
+```
+
+<br>
+<br>
+<br>
+
+```PowerShell
+
+
+foreach ($event in Get-WinEvent -FilterHashtable @{LogName='Security';ID=5152}) {
+    $xml = [xml]$event.toxml();
+    $xml.event.eventdata.data | 
+    foreach { $hash = @{ TimeCreated = [datetime] $xml.Event.System.TimeCreated.SystemTime } } { $hash[$_.name] = $_.'#text' } { [pscustomobject]$hash } |
+    Where FilterOrigin -notmatch 'Stealth|Unknown|Query User Default|WSH Default' | ForEach-Object {
+      
+        if ($_.filterorigin -match ($pattern = '{.+?}')) {
+        
+        $_.FilterOrigin =  $_.FilterOrigin -replace $pattern, (Get-NetFirewallRule -Name $Matches[0]).DisplayName
+
+        }
+
+        $protocolName = @{ 6 = 'TCP'; 17 = 'UDP' }[[int] $_.Protocol]
+        $_.Protocol =  if (-not $protocolName) { $_.Protocol } else { $protocolName }
+ 
+        $_.Direction = $_.Direction -eq '%%14592' ? 'Outbound' : 'Inbound'
+
+        $_
+
+    }
+  }
+
+
+
+
+```
