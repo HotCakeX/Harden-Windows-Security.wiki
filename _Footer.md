@@ -1,4 +1,4 @@
-* [Home 🏠][home] - [Hyper-V💫][Hyper-V]
+ [Home 🏠][home] - [Hyper-V💫][Hyper-V]
 
 
 [home]: https://github.com/HotCakeX/Harden-Windows-Security/wiki
