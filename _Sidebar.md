@@ -1,7 +1,7 @@
-# My menu
-* [Home][home]
-* [Technical documentation][techdocs]
+# Menu
+* [Home 🏠][home]
+* [Hyper-V💫][Hyper-V]
 
 
 [home]: https://github.com/HotCakeX/Harden-Windows-Security/wiki
-[techdocs]: https://github.com/HotCakeX/Harden-Windows-Security/wiki/Hyper-V
+[Hyper-V]: https://github.com/HotCakeX/Harden-Windows-Security/wiki/Hyper-V
