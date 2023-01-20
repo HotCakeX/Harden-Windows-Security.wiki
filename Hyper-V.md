@@ -1,3 +1,22 @@
+# Notes about Shielded VMs
+
+* Shielded VMs can't be simply moved to another Hyper-V host and used there, nor can they be De-shielded in another host, if the certificate is not in place on the new host. this results in error "the key protector could not be unwrapped", which is desired.
+* Shielding a VM is for keeping bad actors or malware out of the VM, not for keeping malware inside VM. i.e., Shielding a VM is for keeping the VM secure, not for keeping the host secure.
+* You can use the command below to get details about your Hyper-V host, including checks whether your host runs in local/standalone mode or is part of a [Guarded Fabric](https://learn.microsoft.com/en-us/windows-server/security/guarded-fabric-shielded-vm/guarded-fabric-and-shielded-vms)
+
+
+```PowerShell
+
+HgsClientConfiguration
+
+```
+
+
+<br>
+<br>
+<br>
+
+
 # How to Import and Export TPM-enabled or Shielded Hyper-V VM certificates with PowerShell
 
 
@@ -54,7 +73,9 @@ Note that this configuration is for standalone systems. an actual shielded virtu
   - [Microsoft Mechanics](https://www.youtube.com/@MSFTMechanics)
 
 
-
+<br>
+<br>
+<br>
 
 # How to enable Nested Virtualization for all the VMs on the Hyper-V host
 Source:
