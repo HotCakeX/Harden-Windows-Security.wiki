@@ -1,5 +1,3 @@
-# Create Bootable USB flash drive with no 3rd party tools
-
 
 1. Plug in a USB flash drive that has at least 8GB capacity.
 
