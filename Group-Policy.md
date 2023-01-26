@@ -88,7 +88,7 @@ We can use Policy Analyzer for verification and comparison.
 
 1. Use folder options in Control Panel or File Explorer to show hidden files and folder.
 
-2. Open Policy Analyzer program, Navigate to Add -> File -> Add files from GPO(s)... -> Browser for this folder "C:\Windows\System32\GroupPolicy", Select the folder -> Import -> save the Policy Rules file in `C:\Users\USERNAME\Documents\PolicyAnalyzer`
+2. Open Policy Analyzer program, Navigate to Add -> File -> Add files from GPO(s)... -> Browser for this folder "C:\Windows\System32\GroupPolicy", Select the folder -> Import -> save the Policy Rules file in `\Documents\PolicyAnalyzer\`
 
 3. back at the main window, use View/Compare button to view applied Group Policies. the result that you will see is all of the Group Policies that are applied to your system.
 
@@ -100,10 +100,18 @@ Another way to verify the applied settings is to do the 3 steps above, what it w
 Note: At first, when we clean install Windows, the Group Policy folder `C:\Windows\System32\GroupPolicy` is empty. so, we can't use Policy Analyzer at this point because there is simply no policy to analyze. the folder will get populated with empty folders and a 1kb file that contains only 1 word, when we first open the local Group Policy editor, it will get more populated with actual policies once we start modifying any group policies.
 
 
-
-
-
 <br>
+
+#### How to verify `security-baselines-x.zip` file and 100% trust it?
+
+
+1. Download [the `security-baselines-x.zip` file](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/GroupPolicy/Security-Baselines-X.zip), extract it.
+2. Open Policy Analyzer program, Navigate to Add -> File -> Add files from GPO(s)... -> Browser for the folder that was extracted from the `security-baselines-x.zip` file -> Select the folder -> Import -> save the Policy Rules file in `\Documents\PolicyAnalyzer\` -> name it `security-baselines-x` or anything you like.
+
+3. Back at the main window, use "Compare to Effective State" button to view what policies are included in the `security-baselines-x`.
+
+4. As you will see, everything is according to what has been explicitly stated in the [GitHub's Readme page](https://github.com/HotCakeX/Harden-Windows-Security).
+
 <br>
 
 
