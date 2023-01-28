@@ -8,6 +8,25 @@
 <br>
 
 
+# How is Security Baseline X created and maintained?
+
+### How I created it for the first time
+
+1. Installed the newest available Windows build on a fresh Hyper-V VM.
+2. After installation is done and I log into Windows, I create a standard Checkpoint of that state of the VM.
+3. Open Group Policy editor and started applying security measures described in the Readme page.
+4. once I was done, used `LGPO.exe /b C:` to backup Group Policies of the system by creating a full GPO.
+
+
+### How I maintain it
+1. as long as the VM is still using the latest available build of Windows, use the standard Checkpoint I created to revert it back to that new state. if not, download the newest Windows ISO file from official Microsoft servers, and create a fresh Hyper-V VM using that.
+2. Copy the GPO backup I had created using `LGPO.exe /b C:` command, to the VM from my host OS, and then use `LGPO.exe /g C:` to import all of the policies to the system.
+3. at this point I can continue working on Group Policies, if necessary, change anything that is needed, and once I'm done, create a full backup of Group Policies of the system using `LGPO.exe /b C:` command/
+4. copy the backup files back to the host OS, replace them with the old backups.
+5. Rename the new backups folder to Security-Baselines-X and create a zip file named Security-Baselines-X.zip, then I upload it to [this GitHub repository](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/GroupPolicy/Security-Baselines-X.zip) so that it can be using in the PowerShell script that you run.
+
+
+<br>
 
 # Microsoft Security Compliance Toolkit
 
