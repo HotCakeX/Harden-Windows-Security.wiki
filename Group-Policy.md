@@ -112,8 +112,10 @@ Use this command to back up the currently set local group policies to drive `C`
 ```
 
 
-#### How to only Import the settings from a Registry Policy file into Computer (Machine) Configuration
+#### How to Import only the settings from a Registry Policy file into Computer (Machine) Configuration
 _(This only contains everything in Computer (Machine) Configuration -> Administrative Templates)_
+
+[Registry Policy File Format](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/policy/registry-policy-file-format)
 
 ```PowerShell
 
@@ -122,8 +124,10 @@ _(This only contains everything in Computer (Machine) Configuration -> Administr
 
 ```
 
-#### How to only Import Security into Computer (Machine) Configuration
-_(This only contains everything in Computer (Machine) Configuration -> Windows Settings => Security Settings => everything in the subfolders except for the Advanced Audit Policy Configuration)_
+#### How to Import only the Security policies file into Computer (Machine) Configuration
+_(This only contains everything in Computer (Machine) Configuration -> Windows Settings => Security Settings => everything in the subfolders except for the [Advanced Audit Policy Configuration](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/secpol-advanced-security-audit-policy-settings))_
+
+[Security policy settings](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/security-policy-settings)
 
 ```PowerShell
 
