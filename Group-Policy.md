@@ -1,33 +1,3 @@
-# How is Group Policy used in this PowerShell script?
-
-
-1. The PowerShell script downloads the official Microsoft Security Baselines from Microsoft servers and applies them to the system.
-2. It then downloads Group Policies from this GitHub repository, which represent the configurations explained in the main Readme page, and applies them to the system, on top of Microsoft Security Baselines, so where there is a conflict of policy, Hardening script will replace the configurations set by Microsoft Security Baselines.
-3. The script proceeds with applying the rest of the configurations (as explained in the main Readme page) to the system. these configurations aren't available in Group Policy or can only be applied using PowerShell.
-
-<br>
-
-
-# How is Security Baseline X created and maintained?
-
-### How I created it for the first time
-
-1. Installed the newest available Windows build on a fresh Hyper-V VM.
-2. After installation is done and I log into Windows, I create a standard Checkpoint of that state of the VM.
-3. Open Group Policy editor and started applying security measures described in the Readme page.
-4. once I was done, used `LGPO.exe /b C:` to backup Group Policies of the system by creating a full GPO.
-
-
-### How I maintain it
-1. as long as the VM is still using the latest available build of Windows, use the standard Checkpoint I created to revert it back to that new state. if not, download the newest Windows ISO file from official Microsoft servers, and create a fresh Hyper-V VM using that.
-2. Copy the GPO backup I had created using `LGPO.exe /b C:` command, to the VM from my host OS, and then use `LGPO.exe /g C:` to import all of the policies to the system.
-3. at this point I can continue working on Group Policies, if necessary, change anything that is needed, and once I'm done, create a full backup of Group Policies of the system using `LGPO.exe /b C:` command/
-4. copy the backup files back to the host OS, replace them with the old backups.
-5. Rename the new backups folder to Security-Baselines-X and create a zip file named Security-Baselines-X.zip, then I upload it to [this GitHub repository](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/GroupPolicy/Security-Baselines-X.zip) so that it can be using in the PowerShell script that you run.
-
-
-<br>
-
 # Microsoft Security Compliance Toolkit
 
 [Official link to download Microsoft Security Compliance Toolkit](https://www.microsoft.com/en-us/download/details.aspx?id=55319)
@@ -38,23 +8,20 @@ This set of tools allows enterprise security administrators to download, analyze
 
 
 
-
-
-
-
-Microsoft Security Compliance Toolkit includes multiple files and useful programs, here are the 3 main components that are important to us and are used with this script.
+Microsoft Security Compliance Toolkit includes multiple files and useful programs, here are the 3 main components that are important to us and are used in this script.
 
 1. <a href="#Microsoft-Security-Baseline">Microsoft Security Baseline</a>
-2. <a href="#Policy-Analyzer">Policy Analyzer</a>
-3. <a href="#LGPO">LGPO</a>
+2. <a href="#LGPO">LGPO</a>
+3. <a href="#Policy-Analyzer">Policy Analyzer</a>
+
 
 
 
 <br>
 
 
-# Microsoft Security Baseline
 
+# Microsoft Security Baseline
 
 
 Microsoft is dedicated to providing its customers with secure operating systems, such as Windows and Windows Server, and secure apps, such as Microsoft 365 apps for enterprise and Microsoft Edge. In addition to the security assurance of its products, Microsoft also enables you to have fine control over your environments by providing various configuration capabilities.
@@ -66,17 +33,112 @@ Even though Windows and Windows Server are designed to be secure out-of-the-box,
 
 When you unzip the Microsoft Security Baseline file, you will find this folder structure:
 
-1. Documentation - contains PDF and Excel files describing the new policies added to the latest security baselines and details about the available policies.
-2. GP Reports - contains reports in HTML format, describes the GPO settings that can be applied
-3. GPOs – contains GPO objects for different scenarios, these are the actual policies that will be applied
-4. Scripts - contains multiple PowerShell scripts for different scenarios and helps us easily import GPO settings to our system. the most important PowerShell script here is `Baseline-LocalInstall.ps1`
-5. Templates – contains additional Group Policy Object templates that are not available by default one Windows, such as `MSS-legacy.admx`, these are in `ADMX` and `ADML` formats.
+1. **Documentation**##  - contains PDF and Excel files describing the differences between the previous baseline release and the new settings that were added. contains the default `policyrules` file, which is used with the Security Compliance Toolkit, you can view it using Policy Analyzer program.
+2. **GP Reports** - contains reports in HTML format, describes the GPO settings that can be applied for each category
+3. **GPOs** – contains GPO objects for different scenarios, these are the actual policies that will be applied
+4. **Scripts** - contains multiple PowerShell scripts for different scenarios and helps us easily import GPO settings to our system. the most important PowerShell script here is `Baseline-LocalInstall.ps1`
+5. **Templates** – contains additional Group Policy Object templates that are not available by default on Windows, such as `MSS-legacy.admx`, these are in `ADMX` and `ADML` formats. they will be copied to `C:\Windows\PolicyDefinitions`, where they belong, so that the new Security Baselines GPOs can be interpreted.
 
 
 
 
 <br>
 <br>
+
+
+
+# LGPO
+
+Here is the official description of the program which is taken from the PDF file supplied by it.
+
+> LGPO.exe is a command-line utility that is designed to help automate management of Local Group 
+> Policy. It can import and apply settings from Registry Policy (Registry.pol) files, security templates, 
+> Advanced Auditing backup files, as well as from formatted “LGPO text” files and Policy Analyzer 
+> “.PolicyRules” XML files. It can export local policy to a GPO backup. It can export the contents of a 
+> Registry Policy file to the “LGPO text” format that can then be edited, and can build a Registry Policy file 
+> from an LGPO text file. (The syntax for LGPO text files is described later in this document.)
+>
+>
+>
+> LGPO.exe has four command-line forms: for importing and applying settings to local policy – including to 
+> Multiple Local Group Policy Objects (MLGPO)1
+> ; for creating a GPO backup; for parsing a Registry Policy 
+> file and outputting “LGPO” text; for producing a Registry Policy file from an LGPO text file.
+>
+>
+>
+> All output is written to LGPO.exe’s standard output, and all diagnostic and error information is written 
+> to its standard error. Both can be redirected to files using standard command shell operations. To 
+> support batch file use, LGPO.exe’s exit code is 0 on success and non-zero on any error.
+
+<br>
+
+
+`LGPO` is the most crucial program for our workflow, it is part of the Security Compliance Toolkit (SCT)
+
+<br>
+
+[What is the Local Group Policy Object (LGPO) tool?](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-security-configuration-framework/security-compliance-toolkit-10#what-is-the-local-group-policy-object-lgpo-tool)
+
+[LGPO.exe - Local Group Policy Object Utility](https://techcommunity.microsoft.com/t5/microsoft-security-baselines/lgpo-exe-local-group-policy-object-utility-v1-0/ba-p/701045)
+
+<br>
+
+#### How to manually back up Group Policy Objects from a system using LGPO.exe
+
+
+Use this command to back up the currently set local group policies to drive `C`
+
+```PowerShell
+
+.\LGPO.exe /b C:
+
+```
+
+#### How to Import Group Policy Objects from a backup, created using LGPO.exe, to the local system
+
+
+
+```PowerShell
+
+
+.\LGPO.exe /g 'Path to the backup'
+
+# example:
+
+.\LGPO.exe /g 'C:\{841474E6-33EC-418C-B884-EA0F7C8195DB}'
+
+```
+
+<br>
+<br>
+
+#### How to only Import the settings from a Registry Policy file into Computer (Machine) Configuration
+_(This only contains everything in Computer (Machine) Configuration -> Administrative Templates)_
+
+```PowerShell
+
+# Example command
+.\LGPO.exe /m ".\GPOX\DomainSysvol\GPO\Machine\registry.pol"
+
+```
+
+#### How to only Import Security into Computer (Machine) Configuration
+_(This only contains everything in Computer (Machine) Configuration -> Windows Settings => Security Settings => everything in the subfolders except for the Advanced Audit Policy Configuration)_
+
+```PowerShell
+
+# Example command
+.\LGPO.exe /s ".\GPOX\DomainSysvol\GPO\Machine\microsoft\windows nt\SecEdit\GptTmpl.inf"
+
+```
+
+
+
+<br>
+<br>
+
+
 
 # Policy Analyzer
 
@@ -98,6 +160,58 @@ This is a part of the official text from the PDF file that is supplied by Policy
 [Policy Analyzer Tool](https://techcommunity.microsoft.com/t5/microsoft-security-baselines/new-tool-policy-analyzer/ba-p/701049)
 
 <br>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# How is Group Policy used in this PowerShell script?
+
+
+1. The PowerShell script downloads the official Microsoft Security Baselines from Microsoft servers and applies them to the system.
+2. It then downloads Group Policies from this GitHub repository, which represent the configurations explained in the main Readme page, and applies them to the system, on top of Microsoft Security Baselines, so where there is a conflict of policy, Hardening script will replace the configurations set by Microsoft Security Baselines.
+3. The script proceeds with applying the rest of the configurations (as explained in the main Readme page) to the system. these configurations aren't available in Group Policy or can only be applied using PowerShell.
+
+<br>
+
+
+# How is Security Baseline X created and maintained?
+
+### How I created it for the first time
+
+1. Installed the newest available Windows build on a fresh Hyper-V VM.
+2. After installation is done and I log into Windows, I create a standard Checkpoint of that state of the VM.
+3. Opened Group Policy editor and started applying security measures described in the Readme page.
+4. Once I was done, I used `LGPO.exe /b C:` to backup Group Policies of the system by creating a full GPO.
+
+
+### How I maintain it
+1. as long as the VM is still using the latest available build of Windows, use the standard Checkpoint I created to revert it back to that new state. if not, download the newest Windows ISO file from official Microsoft servers, and create a fresh Hyper-V VM using that.
+2. Copy the GPO backup I had created using `LGPO.exe /b C:` command, to the VM from my host OS, and then use `LGPO.exe /g C:` to import all of the policies to the system.
+3. at this point I can continue working on Group Policies, if necessary, change anything that is needed, and once I'm done, create a full backup of Group Policies of the system using `LGPO.exe /b C:` command/
+4. copy the backup files back to the host OS, replace them with the old backups.
+5. Rename the new backups folder to Security-Baselines-X and create a zip file named Security-Baselines-X.zip, then I upload it to [this GitHub repository](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/GroupPolicy/Security-Baselines-X.zip) so that it can be using in the PowerShell script that you run.
+
+
+<br>
+
+
+
+
+
+
 
 
 We can use Policy Analyzer for verification and comparison.
@@ -151,76 +265,9 @@ In Policy Analyzer, there is an option called `Compare to Effective State`, here
 > The effective state settings are also saved to a new .PolicyRules file with a name combining “EffectiveState_,” the current computer name, and the current date and time in the format “yyyyMMdd- HHmmss.” For example, “EffectiveState_WKS51279_20200210-183947.PolicyRules.”
 
 
-
-# LGPO
-
-Here is the official description of the program which is taken from the PDF file supplied by it.
-
-> LGPO.exe is a command-line utility that is designed to help automate management of Local Group 
-> Policy. It can import and apply settings from Registry Policy (Registry.pol) files, security templates, 
-> Advanced Auditing backup files, as well as from formatted “LGPO text” files and Policy Analyzer 
-> “.PolicyRules” XML files. It can export local policy to a GPO backup. It can export the contents of a 
-> Registry Policy file to the “LGPO text” format that can then be edited, and can build a Registry Policy file 
-> from an LGPO text file. (The syntax for LGPO text files is described later in this document.)
->
->
->
-> LGPO.exe has four command-line forms: for importing and applying settings to local policy – including to 
-> Multiple Local Group Policy Objects (MLGPO)1
-> ; for creating a GPO backup; for parsing a Registry Policy 
-> file and outputting “LGPO” text; for producing a Registry Policy file from an LGPO text file.
->
->
->
-> All output is written to LGPO.exe’s standard output, and all diagnostic and error information is written 
-> to its standard error. Both can be redirected to files using standard command shell operations. To 
-> support batch file use, LGPO.exe’s exit code is 0 on success and non-zero on any error.
-
-<br>
-
-
-`LGPO` is the most crucial program for our workflow, it is part of the Security Compliance Toolkit (SCT)
-
-<br>
-
-[What is the Local Group Policy Object (LGPO) tool?](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-security-configuration-framework/security-compliance-toolkit-10#what-is-the-local-group-policy-object-lgpo-tool)
-
-[LGPO.exe - Local Group Policy Object Utility](https://techcommunity.microsoft.com/t5/microsoft-security-baselines/lgpo-exe-local-group-policy-object-utility-v1-0/ba-p/701045)
-
-<br>
-
-### How to manually back up Group Policy Objects from a system using LGPO.exe
-
-
-Use this command to back up the currently set local group policies to drive `C`
-
-```PowerShell
-
-.\LGPO.exe /b C:
-
-```
-
-### How to restore Group Policy Objects from backup creating using LGPO.exe, to the system
-
-
-
-```PowerShell
-
-
-.\LGPO.exe /g 'Path to the backup'
-
-# example:
-
-.\LGPO.exe /g 'C:\{841474E6-33EC-418C-B884-EA0F7C8195DB}'
-
-```
-
-
-
 <br>
 <br>
-
-
+<br>
 
 # Using CSPs, Configuration service providers and provisioning packages (work in progress)
 
