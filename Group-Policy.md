@@ -158,9 +158,20 @@ Quoting from the PDF file supplied by Policy Analyzer:
 
 [Policy Analyzer Tool](https://techcommunity.microsoft.com/t5/microsoft-security-baselines/new-tool-policy-analyzer/ba-p/701049)
 
+
+### About Compare to Effective State
+
+In Policy Analyzer, there is an option called `Compare to Effective State`. Quoting from the PDF file that ships with Policy Analyzer program regarding that option:
+
+
+> Enable one or more of the Policy Rule sets’ checkboxes and click “Compare to Effective State” to compare the selected baselines against the local computer’s current configured state. The operation will require UAC elevation if any of the selected baselines include security template or advanced auditing settings that require elevation to retrieve.
+>
+> The Policy Viewer will show the combined settings from all the selected Policy Rule sets in one column under the heading “Baseline(s),” and the corresponding current settings on the local computer and the logged-on user in a separate column under the heading “Effective state.”
+>
+> The effective state settings are also saved to a new .PolicyRules file with a name combining “EffectiveState_,” the current computer name, and the current date and time in the format “yyyyMMdd- HHmmss.” For example, “EffectiveState_WKS51279_20200210-183947.PolicyRules.”
+
+
 <br>
-
-
 
 
 
@@ -230,6 +241,10 @@ Note: At first, when we clean install Windows, the Group Policy folder `C:\Windo
 
 <br>
 
+
+***
+
+
 #### How to verify `security-baselines-x.zip` file and 100% trust it?
 
 
@@ -240,27 +255,17 @@ Note: At first, when we clean install Windows, the Group Policy folder `C:\Windo
 
 4. As you will see, everything is according to what has been explicitly stated in the [GitHub's Readme page](https://github.com/HotCakeX/Harden-Windows-Security).
 
-<br>
-
-
-
-
-
-
-
-### About Compare to Effective State
-
-In Policy Analyzer, there is an option called `Compare to Effective State`. Quoting from the PDF file that ships with Policy Analyzer program regarding that option:
-
-
-> Enable one or more of the Policy Rule sets’ checkboxes and click “Compare to Effective State” to compare the selected baselines against the local computer’s current configured state. The operation will require UAC elevation if any of the selected baselines include security template or advanced auditing settings that require elevation to retrieve.
->
-> The Policy Viewer will show the combined settings from all the selected Policy Rule sets in one column under the heading “Baseline(s),” and the corresponding current settings on the local computer and the logged-on user in a separate column under the heading “Effective state.”
->
-> The effective state settings are also saved to a new .PolicyRules file with a name combining “EffectiveState_,” the current computer name, and the current date and time in the format “yyyyMMdd- HHmmss.” For example, “EffectiveState_WKS51279_20200210-183947.PolicyRules.”
 
 
 <br>
+
+
+
+
+
+
+
+
 <br>
 <br>
 
