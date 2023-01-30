@@ -1,6 +1,6 @@
 # Notes about Shielded VMs
 
-* Shielded VMs can't be simply moved to another Hyper-V host and used there, nor can they be De-shielded in another host, if the certificate is not in place on the new host. this results in error "the key protector could not be unwrapped", which is desired.
+* Shielded VMs can't be simply moved to another Hyper-V host and used there, nor can they be De-shielded in another host, if the certificate is not in place on the new host. This results in the error "the key protector could not be unwrapped", which is desired.
 * Shielding a VM is for keeping bad actors or malware out of the VM, not for keeping malware inside VM. i.e., Shielding a VM is for keeping the VM secure, not for keeping the host secure.
 * You can use the command below to get details about your Hyper-V host, including checks whether your host runs in local/standalone mode or is part of a [Guarded Fabric](https://learn.microsoft.com/en-us/windows-server/security/guarded-fabric-shielded-vm/guarded-fabric-and-shielded-vms)
 
@@ -35,7 +35,7 @@ Here is a screenshot of my Hyper-V VM on Windows 11 with the following [security
 
 When a VM uses TPM or Shielding, Windows creates 2 certificates in the `Local Machine Certificate Store => Shielded VM Local Certificates => Certificates`
 
-One of them is for encryption and the other one is for signing. they both contain private keys. if these 2 certificates don't exist in that folder in the Local Machine Certificate store of a Hyper-V host, your VM won't be able to start, which is great because that prevents unauthorized users from accessing your data.
+One of them is for encryption and the other one is for signing. They both contain private keys. If these 2 certificates don't exist in that folder in the Local Machine Certificate store of a Hyper-V host, your VM won't be able to start, which is great because that prevents unauthorized users from accessing your data.
 
 What you need to do is to export those 2 certificates (with private keys) and store them in a safe place (such as OneDrive's personal Vault), then delete those 2 certificates, and then import them without private keys.
 
