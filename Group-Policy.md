@@ -49,7 +49,7 @@ When you unzip the Microsoft Security Baseline file, you will find this folder s
 
 # LGPO
 
-Here is the official description of the program which is taken from the PDF file supplied by it.
+Quoting from the PDF file supplied by LGPO:
 
 > LGPO.exe is a command-line utility that is designed to help automate management of Local Group 
 > Policy. It can import and apply settings from Registry Policy (Registry.pol) files, security templates, 
@@ -94,6 +94,7 @@ Use this command to back up the currently set local group policies to drive `C`
 .\LGPO.exe /b C:
 
 ```
+<br>
 
 #### How to Import Group Policy Objects from a backup, created using LGPO.exe, to the local system
 
@@ -110,8 +111,6 @@ Use this command to back up the currently set local group policies to drive `C`
 
 ```
 
-<br>
-<br>
 
 #### How to only Import the settings from a Registry Policy file into Computer (Machine) Configuration
 _(This only contains everything in Computer (Machine) Configuration -> Administrative Templates)_
@@ -142,7 +141,7 @@ _(This only contains everything in Computer (Machine) Configuration -> Windows S
 
 # Policy Analyzer
 
-This is a part of the official text from the PDF file that is supplied by Policy Analyzer:
+Quoting from the PDF file supplied by Policy Analyzer:
 
 > Policy Analyzer is a lightweight utility for analyzing and comparing sets of Group Policy Objects (GPOs). It 
 > can highlight when a set of Group Policies has redundant settings or internal inconsistencies and can 
@@ -171,12 +170,6 @@ This is a part of the official text from the PDF file that is supplied by Policy
 
 
 
-
-
-
-
-
-
 # How is Group Policy used in this PowerShell script?
 
 
@@ -192,17 +185,17 @@ This is a part of the official text from the PDF file that is supplied by Policy
 ### How I created it for the first time
 
 1. Installed the newest available Windows build on a fresh Hyper-V VM.
-2. After installation is done and I log into Windows, I create a standard Checkpoint of that state of the VM.
+2. After installation is done and I log into Windows, I create a standard checkpoint of that state of the VM.
 3. Opened Group Policy editor and started applying security measures described in the Readme page.
 4. Once I was done, I used `LGPO.exe /b C:` to backup Group Policies of the system by creating a full GPO.
 
 
 ### How I maintain it
-1. as long as the VM is still using the latest available build of Windows, use the standard Checkpoint I created to revert it back to that new state. if not, download the newest Windows ISO file from official Microsoft servers, and create a fresh Hyper-V VM using that.
-2. Copy the GPO backup I had created using `LGPO.exe /b C:` command, to the VM from my host OS, and then use `LGPO.exe /g C:` to import all of the policies to the system.
-3. at this point I can continue working on Group Policies, if necessary, change anything that is needed, and once I'm done, create a full backup of Group Policies of the system using `LGPO.exe /b C:` command/
-4. copy the backup files back to the host OS, replace them with the old backups.
-5. Rename the new backups folder to Security-Baselines-X and create a zip file named Security-Baselines-X.zip, then I upload it to [this GitHub repository](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/GroupPolicy/Security-Baselines-X.zip) so that it can be using in the PowerShell script that you run.
+1. As long as the VM is still using the latest available build of Windows, I use the standard checkpoint I had created to revert the VM back to that new state. If there is a newer build of Windows available, I delete that old VM, download the new Windows ISO file from Microsoft servers, then I create a fresh Hyper-V VM using it.
+2. I Copy the GPO backup I had created using `LGPO.exe /b C:` command, from my host OS to the VM, then I use `LGPO.exe /g C:` to import all of the policies to the system.
+3. At this point, I can continue working on Group Policies, change anything that is needed, and once I'm done, I create a full backup of Group Policies of the system using `LGPO.exe /b C:` command.
+4. Then I copy the backup files back to the host OS, replace them with the old backups.
+5. I rename the new backup folder to `Security-Baselines-X` and create a zip file named `Security-Baselines-X.zip`. Finally, I upload it to [this GitHub repository](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/GroupPolicy/Security-Baselines-X.zip) so that it can be used by the PowerShell script that we run.
 
 
 <br>
@@ -211,26 +204,28 @@ This is a part of the official text from the PDF file that is supplied by Policy
 
 
 
+***
 
 
 
-We can use Policy Analyzer for verification and comparison.
+
+### We can use Policy Analyzer for verification and comparison.
 
 
-#### to verify the settings are applied correctly by this script:
+#### To verify the settings are applied correctly by this script:
 
 1. Use folder options in Control Panel or File Explorer to show hidden files and folder.
 
 2. Open Policy Analyzer program, Navigate to Add -> File -> Add files from GPO(s)... -> Browser for this folder "C:\Windows\System32\GroupPolicy", Select the folder -> Import -> save the Policy Rules file in `\Documents\PolicyAnalyzer\`
 
-3. back at the main window, use View/Compare button to view applied Group Policies. the result that you will see is all of the Group Policies that are applied to your system.
+3. Back at the main window, use View/Compare button to view applied Group Policies. the result that you will see is all of the Group Policies that are applied to your system.
 
 
-Another way to verify the applied settings is to do the 3 steps above, what it will give you is the Policy Rules file which is generated from Group Policy state after applying either the Microsoft Security Baseline, Hardening script policies, or both, depending on which options you chose when running the PowerShell script. If we take this policy rules file to a different machine where we just clean installed Windows, and use Policy Analyzer to compare it to the Effective State of the system, we will see what Group Policy settings have changed as the result of applying either the Microsoft Security Baseline, Hardening script policies, or both.
+Another way to verify the applied Group Policies is to perform the 3 tasks above, what it will give you is the Policy Rules file which is generated from Group Policy state after applying either the Microsoft Security Baseline, Security-Baselines-X, or both. If we take this policy rules file to a different machine where we just clean installed Windows and use Policy Analyzer to compare it to the Effective State of the system, we will see what Group Policy settings have changed as the result of applying those group policies.
 
+<br>
 
-
-Note: At first, when we clean install Windows, the Group Policy folder `C:\Windows\System32\GroupPolicy` is empty. so, we can't use Policy Analyzer at this point because there is simply no policy to analyze. the folder will get populated with empty folders and a 1kb file that contains only 1 word, when we first open the local Group Policy editor, it will get more populated with actual policies once we start modifying any group policies.
+Note: At first, when we clean install Windows, the Group Policy folder `C:\Windows\System32\GroupPolicy` is empty, it will get populated with empty folders and a 1kb file that contains only 1 word, when we first open the local Group Policy editor. It will get more populated with actual policies once we start modifying any group policies.
 
 
 <br>
@@ -255,7 +250,7 @@ Note: At first, when we clean install Windows, the Group Policy folder `C:\Windo
 
 ### About Compare to Effective State
 
-In Policy Analyzer, there is an option called `Compare to Effective State`, here is a quote from the official PDF that ships with Policy Analyzer program regarding that option:
+In Policy Analyzer, there is an option called `Compare to Effective State`. Quoting from the PDF file that ships with Policy Analyzer program regarding that option:
 
 
 > Enable one or more of the Policy Rule sets’ checkboxes and click “Compare to Effective State” to compare the selected baselines against the local computer’s current configured state. The operation will require UAC elevation if any of the selected baselines include security template or advanced auditing settings that require elevation to retrieve.
