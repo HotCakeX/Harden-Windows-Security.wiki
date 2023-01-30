@@ -292,11 +292,17 @@ Get-ProvisioningPackage -AllInstalledPackages
 
 Download Windows Configuration Designer from [Microsoft Store](https://apps.microsoft.com/store/detail/windows-configuration-designer/9NBLGGH4TX22) or from [Windows ADK](https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install) or from [Windows insiders ADK](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewADK), to easily[ create provisioning packages](https://learn.microsoft.com/en-us/windows/configuration/provisioning-packages/provisioning-create-package) for your device(s)
 
-Run [this](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult) in an elevated PowerShell to check what Group Policies are being applied to your system:
+You can use [gpresult](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult) to see more info about Group Policies on your computer
 
 ```PowerShell
 
-gpresult /R
+# What policies are applied to your computer:
+gpresult /z
+# or
+gpresult /v
+
+# What policies are applied to the current user:
+gpresult /scope user /v
 
 ```
 
