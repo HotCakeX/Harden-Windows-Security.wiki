@@ -249,7 +249,7 @@ Note: At first, when we clean install Windows, the Group Policy folder `C:\Windo
 ***
 
 
-#### How to verify `security-baselines-x.zip` file and 100% trust it?
+## How to verify `security-baselines-x.zip` file and 100% trust it?
 
 
 1. Download [the `security-baselines-x.zip` file](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/GroupPolicy/Security-Baselines-X.zip), extract it.
