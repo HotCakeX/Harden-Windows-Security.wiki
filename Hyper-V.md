@@ -43,24 +43,23 @@ If you completely reinstall Windows or move the VMs to a different Hyper-V host 
 You can Import/Export the certificates using GUI, but here I'm going to show how to automate it using PowerShell:
 
 
-```PowerShell
 
+```PowerShell
 # Export all the available Host Guardian service certificates with private keys and extended properties
 $CertificatePassword = ConvertTo-SecureString -String "hotcakex" -Force -AsPlainText
 Get-Item "Cert:\LocalMachine\Shielded VM Local Certificates\*" | ForEach-Object {
-Export-PfxCertificate -Cert $_ -FilePath ".\$($_.Issuer)-$($_.Thumbprint).pfx" -Password $CertificatePassword -CryptoAlgorithmOption AES256_SHA256
-}
+Export-PfxCertificate -Cert $_ -FilePath ".\$($_.Issuer)-$($_.Thumbprint).pfx" -Password $CertificatePassword -CryptoAlgorithmOption AES256_SHA256}
+```
 
-
+```PowerShell
 # Import the certificates with private
 $CertificatePassword = ConvertTo-SecureString -String "hotcakex" -Force -AsPlainText
 get-item "C:\Users\Admin\OneDrive\Desktop\Hyper-V Guardian certificates\*.pfx" | ForEach-Object {
-Import-PfxCertificate -FilePath $_ -CertStoreLocation 'Cert:\LocalMachine\Shielded VM Local Certificates' -Password $CertificatePassword -Exportable
-}
+Import-PfxCertificate -FilePath $_ -CertStoreLocation 'Cert:\LocalMachine\Shielded VM Local Certificates' -Password $CertificatePassword -Exportable}
 
 ```
 
-Obviously, you should change the `FilePath` and `CertificatePassword` according to your own needs and environment.
+You should change the `FilePath` and `CertificatePassword` according to your own needs and environment.
 
 - You can find more info about those commands here:
 
