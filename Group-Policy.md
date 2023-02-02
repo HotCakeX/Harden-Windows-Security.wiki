@@ -249,7 +249,7 @@ Note: At first, when we clean install Windows, the Group Policy folder `C:\Windo
 ***
 
 
-## How to verify `security-baselines-x.zip` file and 100% trust it?
+### How to verify `security-baselines-x.zip` file and 100% trust it?
 
 
 1. Download [the `security-baselines-x.zip` file](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/GroupPolicy/Security-Baselines-X.zip), extract it.
@@ -261,48 +261,7 @@ Note: At first, when we clean install Windows, the Group Policy folder `C:\Windo
 
 
 
-<br>
 
-
-
- 
-* [Virus Total scan resaults of Security-Baselines-X.zip](https://www.virustotal.com/gui/file/38b55080f0ab749ab32e2dce6b059768f9115662d9261163fb087d84c44a6678/details)
-* `SHA256` Hash of Security-Baselines-X.zip:
-```
-38B55080F0AB749AB32E2DCE6B059768F9115662D9261163FB087D84C44A6678
-```
-* `SHA512` Hash of Security-Baselines-X.zip:
-```
-5E1E74B5D308AB6A683281A6281A892F3E0126FBB4ACD3983EEDAE68DFCD561BE0538C84EFDE5908C3E2F167E908BEC3FC990F2BA3EF7166719187377B886DAC
-```
-
-<details><summary>✨ View Virus Total Security Graph</summary>
-
-<a href="https://www.virustotal.com/graph/embed/g6c49a695a5714f19bbb4934a430791dbeb71d28967114c389dee11fdc3b3baf0">![g6c49a695a5714f19bbb4934a430791dbeb71d28967114c389dee11fdc3b3baf0](https://user-images.githubusercontent.com/118815227/216070713-af8677ac-fe94-4485-9e2e-c1339a788ae4.png)</a>
-
-
-</details>
-
-<br>
-
-
-#### To quickly and easily verify the file hashes, without even downloading the zip file, run this in PowerShell:
-_if the output is `True`, then the file is safe as Virus Total website scanned._
-
-```PowerShell
-$wc = [System.Net.WebClient]::new()
-$pkgurl = 'https://github.com/HotCakeX/Harden-Windows-Security/raw/main/GroupPolicy/Security-Baselines-X.zip'
-$publishedHashSHA256 = '38B55080F0AB749AB32E2DCE6B059768F9115662D9261163FB087D84C44A6678'
-$publishedHashSHA512 = '5E1E74B5D308AB6A683281A6281A892F3E0126FBB4ACD3983EEDAE68DFCD561BE0538C84EFDE5908C3E2F167E908BEC3FC990F2BA3EF7166719187377B886DAC'
-$FileHashSHA256 = Get-FileHash -Algorithm SHA256 -InputStream ($wc.OpenRead($pkgurl))
-$FileHashSHA512 = Get-FileHash -Algorithm SHA512 -InputStream ($wc.OpenRead($pkgurl))
-
-$FileHashSHA256.Hash -eq $publishedHashSHA256 -and $FileHashSHA512.Hash -eq $publishedHashSHA512
-```
-_Don't know what those commands are? [check this Microsoft Learn article](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/get-filehash?view=powershell-7.3)_
-
-
-<br>
 <br>
 
 # Using CSPs, Configuration service providers and provisioning packages (work in progress)
