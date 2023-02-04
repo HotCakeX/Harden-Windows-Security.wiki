@@ -1,4 +1,4 @@
- [Home 🏠][home] - [Hyper-V💫][Hyper-V] - [Make Bootable Flash Drive👢][Make Bootable Flash Drive] - [Event-Viewer🧬][Event-Viewer] - [CompactOS💿][CompactOS] - [Group Policy 🏅][Group-Policy] -[Microsoft Security Baseline Overrides 🎡][MSFT-baseline-overrides]
+ [Home🏠][home] - [Hyper-V💫][Hyper-V] - [Make Bootable Flash Drive👢][Make Bootable Flash Drive] - [Event-Viewer🧬][Event-Viewer] - [CompactOS💿][CompactOS] - [Group Policy🏅][Group-Policy] -[Microsoft Security Baseline Overrides🎡][MSFT-baseline-overrides]
 
 
 [home]: https://github.com/HotCakeX/Harden-Windows-Security/wiki
