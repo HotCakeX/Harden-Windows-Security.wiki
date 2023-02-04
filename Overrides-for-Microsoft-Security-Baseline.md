@@ -1,9 +1,13 @@
-## Here are the Overrides that can be **optionally** applied by the script to bring back the functionalities that are disabled as the result of applying Microsoft Security Baseline for Windows 11 22H2
+Here are the Overrides that can be **optionally** applied by the script to bring back the functionalities that are disabled as the result of applying Microsoft Security Baseline for Windows 11 22H2
 
 
 ### 1. Windows Game Recording and Broadcasting
 This setting enables or disables the Windows Game Recording and Broadcasting features. If you disable this setting, Windows Game Recording will not be allowed.
 If the setting is enabled or not configured, then Recording and Broadcasting (streaming) will be allowed.
+
+
+***
+
 
 ### 2. Prohibit use of Internet Connection Sharing on your DNS domain network
 Determines whether administrators can enable and configure the Internet Connection Sharing (ICS) feature of an Internet connection and if the ICS service can run on the computer.
@@ -26,6 +30,9 @@ Note: Nonadministrators are already prohibited from configuring Internet Connect
 Note: Disabling this setting does not prevent Wireless Hosted Networking from using the ICS service for DHCP services. To prevent the ICS service from running, on the Network Permissions tab in the network's policy properties, select the "Don't use hosted networks" check box.
 
 
+***
+
+
 
 ### 3. Firewall local rule merging
 This can prevent Hyper-V default switch from working properly, please see [this forum post on Microsoft Tech Community](https://techcommunity.microsoft.com/t5/microsoft-security-baselines/security-baseline-with-hyper-v-default-switch/m-p/2622890) for more info:
@@ -41,9 +48,15 @@ Here is a screenshot:
 
 ![Firewall](https://user-images.githubusercontent.com/118815227/214886150-0acca5b6-5e38-49c4-b0ef-99b1eb832f4f.png)
 
+
+***
+
+
 ### 4. Deny write access to removable drives not protected by Bitlocker.
 Disabling this policy because it can cause inconvenience and if your flash drive is Bitlocker encrypted, It can't be used as a bootable Windows installation USB flash drive.
 
+
+***
 
 
 ### 5. Set the status of these 4 Xbox services back to their default automatic state
