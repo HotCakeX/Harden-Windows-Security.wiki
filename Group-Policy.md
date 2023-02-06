@@ -195,27 +195,26 @@ In Policy Analyzer, there is an option called `Compare to Effective State`. Quot
 <br>
 
 
-# How is Security Baseline X created and maintained?
+# How are Group Policies for this script created and maintained?
 
-### How I created it for the first time
+### How I created them for the first time
 
-1. Installed the newest available Windows build on a fresh Hyper-V VM.
-2. After installation is done and I log into Windows, I create a standard checkpoint of that state of the VM.
-3. Opened Group Policy editor and started applying security measures described in the Readme page.
-4. Once I was done, I used `LGPO.exe /b C:` to backup Group Policies of the system by creating a full GPO.
+1. Installed the newest available Windows build on a fresh Hyper-V VM, fully updated it, created a standard checkpoint.
+2. Opened Group Policy editor and started applying security measures described in the Readme page.
+3. After completing each category, used `LGPO.exe /b C:` to backup Group Policies of the system by creating a full GPO.
+4. Then I took only files needed from the backup, `registry.pol` and `GptTmpl.inf` and put them in a zip file, renamed it to `Security-Baselines-X.zip`
 
 
-### How I maintain it
+### How I maintain them
+
 1. As long as the VM is still using the latest available build of Windows, I use the standard checkpoint I had created to revert the VM back to that new state. If there is a newer build of Windows available, I delete that old VM, download the new Windows ISO file from Microsoft servers, then I create a fresh Hyper-V VM using it.
-2. I Copy the GPO backup I had created using `LGPO.exe /b C:` command, from my host OS to the VM, then I use `LGPO.exe /g C:` to import all of the policies to the system.
-3. At this point, I can continue working on Group Policies, change anything that is needed, and once I'm done, I create a full backup of Group Policies of the system using `LGPO.exe /b C:` command.
-4. Then I copy the backup files back to the host OS, replace them with the old backups.
-5. I rename the new backup folder to `Security-Baselines-X` and create a zip file named `Security-Baselines-X.zip`. Finally, I upload it to [this GitHub repository](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/GroupPolicy/Security-Baselines-X.zip) so that it can be used by the PowerShell script that we run.
+2. I copy the Group Policy files, `registry.pol` or `GptTmpl.inf` to the VM, import them by using `.\LGPO.exe /m "path"` for `registry.pol` files or `.\LGPO.exe /s "path"` for `GptTmpl.inf` files.
+3. Open Group Policy editor and change anything that is needed, once I'm done, I create a full backup of Group Policies of the system using `LGPO.exe /b C:` command, again take out the modified file, either `registry.pol` or `GptTmpl.inf`.
+4. use `PolicyAnalyzer` to double check everything by comparing the old file with the new one and making sure the correct change is applied.
+5. Replace the old Group Policy file with the new file and create a new `Security-Baselines-X` to upload to the GitHub repository.
 
 
 <br>
-
-
 
 
 
@@ -236,7 +235,7 @@ In Policy Analyzer, there is an option called `Compare to Effective State`. Quot
 3. Back at the main window, use View/Compare button to view applied Group Policies. the result that you will see is all of the Group Policies that are applied to your system.
 
 
-Another way to verify the applied Group Policies is to perform the 3 tasks above, what it will give you is the Policy Rules file which is generated from Group Policy state after applying either the Microsoft Security Baseline, Security-Baselines-X, or both. If we take this policy rules file to a different machine where we just clean installed Windows and use Policy Analyzer to compare it to the Effective State of the system, we will see what Group Policy settings have changed as the result of applying those group policies.
+Another way to verify the applied Group Policies is to perform the 3 tasks above, what it will give you is the Policy Rules file which is generated from Group Policy state after using the script. If we take this policy rules file to a different machine where we just clean installed Windows and use Policy Analyzer to compare it to the Effective State of the system, we will see what Group Policy settings have changed as a result of using the script.
 
 <br>
 
@@ -252,10 +251,11 @@ Note: At first, when we clean install Windows, the Group Policy folder `C:\Windo
 ### How to verify `security-baselines-x.zip` file and 100% trust it?
 
 
-1. Download [the `security-baselines-x.zip` file](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/GroupPolicy/Security-Baselines-X.zip), extract it.
-2. Open Policy Analyzer program, Navigate to Add -> File -> Add files from GPO(s)... -> Browser for the folder that was extracted from the `security-baselines-x.zip` file -> Select the folder -> Import -> save the Policy Rules file in `\Documents\PolicyAnalyzer\` -> name it `security-baselines-x` or anything you like.
+1. Download [the `security-baselines-x.zip` file](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/Payload/Security-Baselines-X.zip), extract it.
+2. Open Policy Analyzer, Navigate to Add -> File -> Select either `Add User Configuration (registry.pol)` or `Add Security Template (*.inf)` -> Browser for the folder that was extracted from the `security-baselines-x.zip`, navigate to the category you want.
+3. Select either `.pol` or `.inf` file, Import it, give it a name, save it in `\Documents\PolicyAnalyzer\`
 
-3. Back at the main window, use "Compare to Effective State" button to view what policies are included in the `security-baselines-x`.
+3. Back at the main window, use "Compare to Effective State" button to view what policies are included in the file.
 
 4. As you will see, everything is according to what has been explicitly stated in the [GitHub's Readme page](https://github.com/HotCakeX/Harden-Windows-Security).
 
