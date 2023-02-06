@@ -260,7 +260,7 @@ Note: At first, when we clean install Windows, the Group Policy folder `C:\Windo
 4. As you will see, everything is according to what has been explicitly stated in the [GitHub's Readme page](https://github.com/HotCakeX/Harden-Windows-Security).
 
 
-
+_You can use [Virus Total website](https://www.virustotal.com/gui/home/upload) to see the scan results of `security-baselines-x.zip`_
 
 <br>
 
