@@ -59,6 +59,6 @@ Disabling this policy because it can cause inconvenience and if your flash drive
 ***
 
 
-### 5. Set the status of these 4 Xbox services back to their default automatic state
+### 5. Set the status of these 4 Xbox services back to their default states
 `XboxGipSvc`, `XblAuthManager`,`XblGameSave`,`XboxNetApiSvc`
 
