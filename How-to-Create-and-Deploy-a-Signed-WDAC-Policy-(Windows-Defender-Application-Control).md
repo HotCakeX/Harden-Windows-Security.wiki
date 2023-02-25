@@ -263,11 +263,17 @@ Assuming you put the `.cer` certificate file called `WDACSigning.cer` and the `.
 
 <br>
 
-To add the details of the certificate to the WDAC Policy
+[To add the details of the certificate to the WDAC Policy](https://learn.microsoft.com/en-us/powershell/module/configci/add-signerrule)
 
 ```PowerShell
-Add-SignerRule -FilePath .\policy.xml -CertificatePath .\WDACSigning.cer -Update
+Add-SignerRule -FilePath .\policy.xml -CertificatePath .\WDACSigning.cer -Update -User -Kernel
 ```
+<br>
+
+* Make sure you **add** the `-Supplemental` parameter to the command above when signing a base WDAC policy that is going to have supplemental policies later on. That parameter can only be used for a base policy.
+
+
+
 <br>
 
 To remove the `<Option>Enabled:Unsigned System Integrity Policy</Option>` from the WDAC policy
@@ -432,3 +438,4 @@ then FQDN is: `CAServer.CAServer.com`
 * [Install the Certification Authority](https://learn.microsoft.com/en-us/windows-server/networking/core-network-guide/cncg/server-certs/install-the-certification-authority)
 * [Comparison of Standard, Datacenter, and Datacenter: Azure Edition editions of Windows Server 2022](https://learn.microsoft.com/en-us/windows-server/get-started/editions-comparison-windows-server-2022?tabs=full-comparison)
 * [Remove Windows Defender Application Control (WDAC) policies](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/disable-windows-defender-application-control-policies)
+* [Add-SignerRule](https://learn.microsoft.com/en-us/powershell/module/configci/add-signerrule)
