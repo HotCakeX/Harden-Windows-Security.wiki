@@ -273,6 +273,16 @@ Add-SignerRule -FilePath .\policy.xml -CertificatePath .\WDACSigning.cer -Update
 * Make sure you **add** the `-Supplemental` parameter to the command above when signing a base WDAC policy that is going to have supplemental policies later on. That parameter can only be used for a base policy.
 
 
+<br>
+
+
+[Set the hypervisor Code Integrity option for the WDAC policy file to `Strict`](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions). We need to do this even if we did it previously, because after running `Add-SignerRule` cmdlet, the `<HvciOptions>` resets to `0`.
+
+
+```PowerShell
+Set-HVCIOptions -Strict -FilePath <Path to FinalPolicy.xml policy file>
+```
+
 
 <br>
 
