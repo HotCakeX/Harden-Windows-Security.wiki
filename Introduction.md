@@ -9,6 +9,7 @@ Application control is a crucial line of defense for protecting enterprises give
 * [Introduction](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction)
 * [WDAC for Lightly Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices)
 * [WDAC for Fully Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)
+* [WDAC for Fully Managed Devices (2nd variant)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices-(2nd-variant))
 * [WDAC notes about manual Policy XML modification, creation and related cmdlets](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-notes-about-manual-Policy-XML-modification,-creation-and-related-cmdlets)
 * [How to Create and Deploy a Signed WDAC Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
 
@@ -18,8 +19,8 @@ Application control is a crucial line of defense for protecting enterprises give
 ## Methods we can use to create a WDAC policy:
 
 
-* Using PowerShell (Recommended)
-* Using WDAC Policy Wizard (PowerShell wrapper for WDAC Cmdlets)
+* Using [PowerShell](https://learn.microsoft.com/en-us/powershell/module/configci) (Recommended)
+* Using [WDAC Policy Wizard](https://webapp-wdac-wizard.azurewebsites.net/) (PowerShell wrapper for WDAC Cmdlets)
 * Manually (by creating and editing the XML file manually in text editor and using the schema
   - You can use the WDAC policy schema definition found at `%windir%\schemas\CodeIntegrity\cipolicy.xsd`
 
@@ -39,7 +40,6 @@ You need to [read this official document](https://learn.microsoft.com/en-us/wind
 
 There are many ways you can utilize WDAC features and here they are sorted by the level of restriction and protection they provide; From top (having the least restriction and protection) to bottom (having the most restriction and protection).
 
-<br>
 
 * Use Microsoft recommended driver block rules.
   * **No user action required**. Starting with Windows 11 2022 update, the vulnerable driver blocklist is enabled by default for all devices, using HVCI or Memory Integrity.
@@ -50,15 +50,20 @@ There are many ways you can utilize WDAC features and here they are sorted by th
 * Use Microsoft recommended block rules PLUS Recommended driver block rules
   - [The WDAC XML policy content is provided here](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), copy them, create a new XML file and paste the content in it and save it. [Reset its policy ID and convert it to multiple policy format](https://learn.microsoft.com/en-us/powershell/module/configci/set-cipolicyidinfo?view=windowsserver2022-ps#-resetpolicyid). [Convert it to `.cip` policy binary](https://docs.microsoft.com/en-us/powershell/module/configci/convertfrom-cipolicy) and then [deploy it](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands). Keep it up to date by regularly repeating this.
 * Create WDAC policy for lightly managed devices
-  - [Here is Microsoft's official guide for it](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-policy-for-lightly-managed-devices)
-  - [Here is my guide for it]( **"Should be Linked to my Wik page with ISG policy"**)
+  - [Microsoft's guide: Create a WDAC policy for lightly managed devices](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-policy-for-lightly-managed-devices)
+  - [My guide: WDAC for Lightly Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices)
 * Use [Smart App Control](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)
   - It's just a toggle in Windows Security under App & Browser control. It uses a special kind of WDAC policy that provides more protection than a lightly managed workstation but less protection than a fully managed workstation.
   - It uses both of Microsoft's recommended block rules.
 * Create WDAC policy for Fully managed devices
   - This one [provides 100% protection against any threats from any sources when cryptographically signed](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)) and deployed. It also requires maintenance depending on what type of device it's deployed on.
-  - [Here is Microsoft's guide for it](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-policy-for-fully-managed-devices)
-  - [Here is my guide for it](**"Link it to the Wiki post that has my PowerShell script"**)
+  - [Microsoft's guide: Create a WDAC policy for fully managed devices](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-policy-for-fully-managed-devices)
+  - [Microsoft's guide: Create a WDAC policy for fixed-workload devices](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-initial-default-policy)
+  - [Microsoft's guide: Use audit events to create WDAC policy rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/audit-windows-defender-application-control-policies)
+  - [My guide: WDAC for Fully Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)
+  - [My guide: WDAC for Fully Managed Devices (2nd variant)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices-(2nd-variant))
+
+
 
 
 
