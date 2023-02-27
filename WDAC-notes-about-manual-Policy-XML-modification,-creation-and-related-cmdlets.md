@@ -112,7 +112,9 @@ In order to specify whether a certificate/singer should be denied/blocked or all
 
 <br>
 
+#### [Guidance on Creating WDAC Deny Policies](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-deny-policy)
 
+<br>
 
 # How to verify the status of User-mode and Kernel-mode WDAC on a system:
 
@@ -176,9 +178,19 @@ The `Value` and `ID` of them needs to stay the same but the `FriendlyName` can b
 <br>
 
 
-# A note about deploying Microsoft recommended block rules alone after removing their allow rules.
+# Notes about Microsoft recommended block rules (Driver or user mode)
 
-Deploying this policy alone after removing the allow all rules will cause boot failure.
+Deploying Microsoft recommended block rules (Driver or user mode) alone, after removing the allow all rules from them, will cause boot failure.
+
+<br>
+
+##### [How to check the version of Microsoft recommended ***driver*** block rules that are being enforced](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules)
+
+The version is mentioned in [Code Integrity operational event logs](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/event-id-explanations) with an event ID of `3099` in the General tab.
+
+
+
+ 
 
 <br>
 
