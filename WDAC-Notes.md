@@ -125,6 +125,9 @@ In order to specify whether a certificate/singer should be denied/blocked or all
 Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard | select -Property *codeintegrity* | fl
 ```
 
+`2` means Enforced, `1` means Audit mode, `0` means Disabled/Not running.
+
+
 ### Using System Information
 
 <image>
@@ -138,16 +141,15 @@ Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\D
 
 # Refreshing WDAC Policies
 
-### Using the built-in CiTool
+### [Using the built-in CiTool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands)
 
 ```PowerShell
 CITool --refresh
 ```
-https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands
 
 <br>
 
-### Old Method: using RefreshPolicy(AMD64).exe
+### Old Method: using [RefreshPolicy(AMD64).exe](https://www.microsoft.com/en-us/download/details.aspx?id=102925)
 
 Using RefreshPolicy(AMD64).exe only works when you add a new policy to the Windows folder, but when you delete a policy from that folder, running RefreshPolicy(AMD64).exe won't make the apps that were previously allowed to run by the policy we just deleted, to be blocked from running again. so after we remove a policy from Windows folder, a system restart is required.
 
