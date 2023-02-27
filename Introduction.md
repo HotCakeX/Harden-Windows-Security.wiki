@@ -43,10 +43,10 @@ There are many ways you can utilize WDAC features and here they are sorted by th
 
 1. Use Microsoft recommended driver block rules.
    - **No user action required**. Starting with Windows 11 2022 update, the vulnerable driver blocklist is enabled by default for all devices, using HVCI or Memory Integrity.
-   - The blocklist is updated with each new major release of Windows, typically 1-2 times per year.    
+   - [The blocklist is updated with each new major release of Windows, typically 1-2 times per year.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules)
 
-2. Update Microsoft recommended driver block rules outside of the twice per year schedule.
-   - [Steps to download and apply the vulnerable driver blocklist binary](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary)
+2. Update Microsoft recommended driver block rules **outside of the twice per year schedule.**
+   - [Fast and Automatic Microsoft Recommended Driver Block Rules updates](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Fast-and-Automatic-Microsoft-Recommended-Driver-Block-Rules-updates)
 3. Use Microsoft recommended block rules PLUS Recommended driver block rules
    - [The WDAC XML policy content is provided here](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), copy them, create a new XML file and paste the content in it and save it. [Reset its policy ID and convert it to multiple policy format](https://learn.microsoft.com/en-us/powershell/module/configci/set-cipolicyidinfo?view=windowsserver2022-ps#-resetpolicyid). [Convert it to `.cip` policy binary](https://docs.microsoft.com/en-us/powershell/module/configci/convertfrom-cipolicy) and then [deploy it](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands). Keep it up to date by regularly repeating this.
 4. Create WDAC policy for **Lightly managed devices**
