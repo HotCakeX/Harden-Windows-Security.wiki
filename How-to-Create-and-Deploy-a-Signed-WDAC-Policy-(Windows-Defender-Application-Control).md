@@ -4,7 +4,7 @@ By deploying a **Signed** Windows Defender Application Control policy, a system 
 
 The [**only** way for this security feature](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/disable-windows-defender-application-control-policies#removing-wdac-policies) to be turned off, modified, updated or disabled will be to have access to the certificate and certificate's private keys used to sign it.
 
-[Refer to Microsoft's website](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control-design-guide) If you want to learn about WDAC itself and how to create a customized WDAC for your own environment. 
+[Refer to Microsoft's website](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control-design-guide) or [my other wiki posts](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction) If you want to learn about WDAC itself and how to create a customized WDAC for your own environment. 
 
 <br>
 
