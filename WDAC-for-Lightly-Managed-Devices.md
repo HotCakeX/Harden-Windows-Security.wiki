@@ -1,24 +1,20 @@
 # Target Scenario: Lightly managed devices
 
-
 1. Create [Signed and Reputable WDAC Policy](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#security-considerations-with-the-isg-option) Base policy to provide trust for Windows and Microsoft signed programs and components, and to allow apps with Known Good state.
    - For the PowerShell method, we will create our own `Signed and Reputable WDAC Policy` based off `AllowMicrosoft` policy template.
 
 2. Merge [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules) with the base policy from step 1.
    - [Microsoft recommended ***driver*** block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) is already enabled by default but the official update schedule is at least twice a year, however, [you can manually update it more regularly](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) if you want.
 
-
 3. After performing the previous steps, you can test the configuration and deployment with your personal programs or in case of enterprises, business programs and if necessary, create additional policies to allow trust for programs that are essential for your workflow but are blocked/denied. The policy that you will create for those programs can either be merged with the ISG supplemental policy from step 3 or be deployed as a supplemental policy of the Base policy. 
 
 <br>
 
-# Using PowerShell:
+# Using PowerShell
 
 Copy the `AllowMicrosoft.xml` example policy from `"C:\Windows\schemas\CodeIntegrity\ExamplePolicies\AllowMicrosoft.xml"` to a different location.
 
-
-
-### Use the command below to **add** the following [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options) to it:
+### Use the command below to **add** the following [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options) to it
 
 0 - Enabled:UMCI
 
@@ -40,7 +36,6 @@ Copy the `AllowMicrosoft.xml` example policy from `"C:\Windows\schemas\CodeInteg
 
 20 - Enabled:Revoked Expired As Unsigned
 
-
 <br>
 
 ```powershell
@@ -48,9 +43,7 @@ $AllowMicrosoftPolicyPath = <Path to AllowMicrosoft.xml>
 @(0, 2, 11, 12, 14, 15, 16, 17, 19, 20) | ForEach-Object { Set-RuleOption -FilePath $AllowMicrosoftPolicyPath -Option $_ }
 ```
 
-
-
-### Use the command below to **remove** the following [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options) from it:
+### Use the command below to **remove** the following [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options) from it
 
 1 - Enabled:Boot Menu Protection
 
@@ -83,9 +76,7 @@ $AllowMicrosoftPolicyPath = <Path to AllowMicrosoft.xml>
 
 <br>
 
-
 Reset both the PolicyID and BasePolicyID values and also convert it to multi-policy format.
-
 
 ```PowerShell
 Set-CiPolicyIdInfo -FilePath $AllowMicrosoftPolicyPath -ResetPolicyID
@@ -93,12 +84,9 @@ Set-CiPolicyIdInfo -FilePath $AllowMicrosoftPolicyPath -ResetPolicyID
 
 <br>
 
-
-
 ## Recommended Block rules
 
 From [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules) document, copy the WDAC policy XML at the end (you might need to expand that section to view it), use a text editor like [VS Code](https://code.visualstudio.com/) to edit it as recommended:
-
 
 The blocklist policy includes "Allow all" rules for both kernel and user mode that make it safe to deploy as a standalone WDAC policy. On Windows versions 1903 and above, Microsoft recommends converting this policy to multiple policy format using the `Set-CiPolicyIdInfo` cmdlet with the -ResetPolicyId switch.
 
@@ -122,28 +110,22 @@ So, after removing these elements from XML policy file:
 
 Save it to a file, call it for example, `MSFTRecommendedBlockRules.XML`, then [run this PowerShell command](https://learn.microsoft.com/en-us/powershell/module/configci/set-cipolicyidinfo#-resetpolicyid) to reset both the PolicyID and BasePolicyID values and also convert it to multi-policy format.
 
-
 ```PowerShell
 Set-CiPolicyIdInfo -FilePath <Path to MSFTRecommendedBlockRules.XML> -ResetPolicyID
 ```
 
 <br>
 
-
 Remove [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options) that we don't need from it such as Audit mode.
-
 
 ```powershell
 $AllowMicrosoftPolicyPath = <Path to MSFTRecommendedBlockRules.XML>
 @(1, 3, 4, 5, 6, 7, 8, 9, 10, 13, 18) | ForEach-Object { Set-RuleOption -FilePath $AllowMicrosoftPolicyPath -Option $_ -Delete }
 ```
 
-
-
 <br>
 
 Merge the Microsoft recommended block rules with the AllowMicrosoft policy that now also supports ISG.
-
 
 ```PowerShell
 Merge-CIPolicy -PolicyPaths .\AllowMicrosoft.xml,MSFTRecommendedBlockRules.XML -OutputFilePath .\Merged.xml
@@ -153,15 +135,11 @@ Merge-CIPolicy -PolicyPaths .\AllowMicrosoft.xml,MSFTRecommendedBlockRules.XML -
 
 > Make sure `.\AllowMicrosoft.xml` [is mentioned first.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/merge-windows-defender-application-control-policies) so that the merged policy will inherit its info.
 
-
 <br>
-
 
 > It is possible to deploy Microsoft recommended block rules as a standalone base policy, side-by-side with AllowMicrosoft policy, by keeping its allow rules in place. [Refer to this document about how multiple base policies work.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies). "Only applications allowed by both policies run without generating block events", that means even though the Microsoft recommended block rules have **2 allow all rules**, they don't actually allow everything to run, because the same allow all rules don't exist in AllowMicrosoft policy since it only contains explicit allow rules.
 
-
 <br>
-
 
 [Set the hypervisor Code Integrity option for the final merged policy to `Strict`](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)
 
@@ -169,16 +147,13 @@ Merge-CIPolicy -PolicyPaths .\AllowMicrosoft.xml,MSFTRecommendedBlockRules.XML -
 Set-HVCIOptions -Strict -FilePath <Path to Merged.xml>
 ```
 
-
 <br>
 
 ## Time to cryptographically Sign your WDAC Policy
 
 [Refer to this page to see how to Sign and deploy the WDAC policy file you created](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)).
 
-
 <br>
-
 
 ## Microsoft recommended driver block rules
 
@@ -186,14 +161,9 @@ As mentioned earlier, [Microsoft recommended driver block rules](https://learn.m
 
 [Follow these steps to download and apply the vulnerable driver blocklist binary](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary)
 
-
 > Note that the Microsoft recommended driver block rules that are enforced as a result of using either memory integrity (also known as hypervisor-protected code integrity or HVCI), Smart App Control, or S mode, are saved in a file called `driversipolicy.p7b` in the `%windir%\system32\CodeIntegrity` directory. The file you will be downloading from Microsoft document is called `SiPolicy.p7b` and it won't overwrite the `driversipolicy.p7b` but it will take precedence over the `driversipolicy.p7b` when deployed, because it has newer version and you can verify it after using refresh tool by observing the Code Integrity event logs as described in the document.
 
-
-
-
 <br>
-
 
 # Using WDAC Policy Wizard
 
@@ -203,17 +173,13 @@ Launch WDAC Policy Wizard app, select Policy Creator, confirm the Policy type is
 
 > [Multiple Policy format]((https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies)) produces `.cip` binary files while Single policy format produces `.p7b` binary files.
 
-
 In the "Select a Base Template for the policy" section, [there are 3 modes and there are clear descriptions]((https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies)) for each of them. We're going to use "Signed and Reputable Mode". After selection, browse for a directory to save the policy and the binary file.
 
 In the "Configure Policy Template" section, there are many options, [you can find detailed explanation for each of them here.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options)
 
-
-
 Going to use these options:
 
 ![image](https://user-images.githubusercontent.com/118815227/221377110-bf01bda1-5265-4e02-9f9f-effc319d9c9d.png)
-
 
 <br>
 
@@ -223,7 +189,6 @@ In the next section, check the box next to this option:
 
 We don't need to use the `Recommended Kernel Block Rules` because [it's already being enforced by default](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#microsoft-vulnerable-driver-blocklist) and if we want to update it more regularly, we can do so [by following this section of the document.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary)
 
-
 Select Next and create the policy and `.cip` binary file.
 
 <br>
@@ -232,18 +197,11 @@ Select Next and create the policy and `.cip` binary file.
 
 > [Citation:](https://github.com/MicrosoftDocs/WDAC-Toolkit/discussions/216#discussioncomment-5104866) ISG does not include the recommended blocklist(s).
 
-
-
 <br>
-
 
 ## Time to cryptographically Sign your WDAC Policy
 
 [Refer to this page to see how to Sign and deploy the WDAC policy file you created](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)).
-
-
-
-
 
 <br>
 
@@ -257,7 +215,6 @@ appidtel start
 
 *As noted in the Microsoft document, this step isn't required for WDAC policies deployed over MDM, as the CSP will enable the necessary components. This step is also not required when the ISG is configured using Configuration Manager's WDAC integration.*
 
-
 [Also run this command](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/applocker/configure-the-application-identity-service) to set the `Application Identity` (`AppIDSvc`) service startup to automatic. It's a protected service so can't be disabled or modified using Services snap-in.
 
 ```PowerShell
@@ -265,7 +222,6 @@ sc.exe config appidsvc start= auto
 ```
 
 <br>
-
 
 # Create supplemental policies to allow more programs
 
@@ -281,11 +237,9 @@ New-CIPolicy -FilePath .\Policy_LeafCertificate_FallBack_SignedVersion_FileName_
 
 Then you have to reset both the PolicyID and BasePolicyID values and also convert it to multi-policy format.
 
-
 ```PowerShell
 Set-CiPolicyIdInfo -FilePath <Path to Supplemental.XML> -ResetPolicyID
 ```
-
 
 <br>
 
@@ -296,7 +250,6 @@ Set-CIPolicyIdInfo -FilePath ".\Supplemental_Policy.xml" -BasePolicyToSupplement
 ```
 
 <br>
-
 
 Deploy the WDAC Policy by copying it to the `C:\Windows\System32\CodeIntegrity\CiPolicies\Active` folder or [use this command](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands):
 
@@ -314,7 +267,6 @@ CITool --refresh
 
 <br>
 
-
 ### Signing
 
 [Sign](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)) the Supplemental policy if the base policy is also signed.
@@ -327,8 +279,7 @@ One of the differences between using **ISG in a WDAC policy** vs using **Smart A
 
 Smart App Control however doesn't do this, it will trust the installer file itself if it's trustworthy and subsequently checks the trustworthiness of any binaries the installer tries to use and write to the disk, if any of those binaries or components can't be verified or are malicious, they get blocked.
 
-Explained more in here: 
+Explained more in here:
+
 * [Security considerations with the ISG option](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#security-considerations-with-the-isg-option)
 * [Smart app control has blocked part of this app](https://support.microsoft.com/en-us/topic/smart-app-control-has-blocked-part-of-this-app-0729fff1-48bf-4b25-aa97-632fe55ccca2)
-
-
