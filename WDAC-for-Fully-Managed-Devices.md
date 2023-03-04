@@ -4,7 +4,6 @@
 
 This page helps you create and deploy a WDAC policy for fully managed devices using Event Viewer audit logs. [***There are more ways to do this.***](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-policy-for-fully-managed-devices) Devices can either be centrally managed via MDM, Intune etc. or they can be home devices, devices that are private and don't belong to any organization, or the computer of someone that you want to keep 100% safe and secure [so that even the device's owner can't willingly or forcefully compromise themselves,](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)) the possibilities are endless.
 
-
 Since this scenario includes using explicit Allow rules for files and certificates/singers, there is no need to use/include [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) or [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), because anything not allowed by the policies we are going to make are automatically denied/blocked.
 
 <br>
@@ -68,6 +67,7 @@ Now, you need to run <a href="#the-script">this script (at the bottom of this pa
 # Files in the WDAC folder:
 
 ### Important files
+
 * `AllowMicrosoft.xml`: The default official policy copied from Windows folder, in Enforcement mode.
 * `SupplementalPolicy.xml`: The supplemental policy created using the script.
 * `{GUID}.cip`: Binary file for `AllowMicrosoft` Policy, ready for deployment.
@@ -77,12 +77,10 @@ Now, you need to run <a href="#the-script">this script (at the bottom of this pa
 
 ### Informational files
 
-
 * `Policy_LeafCertificate_FallBack_SignedVersion_FileName_FilePublisher_Hash.xml`: The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
 * `FileRulesAndFileRefs.txt`: Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
 * `DeletedFilesHashes.XML`: policy file that contains File Rules and Rule refs for the files that no longer exist on the disk.
 * `Warnings.txt`: Warnings about files that are no longer available on the disk, auto-generated when you run `New-CIPolicy` cmdlet in audit mode to capture Event logs.
-
 
 <br>
 
@@ -101,16 +99,11 @@ Even if you are deploying it on systems where users only have Standard privilege
 
 [**Refer to this Wiki page for all the information about how to Sign and Deploy a Signed WDAC policy.**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
 
-
-
 Once you have your `.cip` policy binary files, you can deploy all of them (Base policy and supplemental policies) at once by copying them to `C:\Windows\System32\CodeIntegrity\CiPolicies\Active` or use [other deployment methods explained in the Microsoft documents.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control-deployment-guide)
-
 
 <br>
 
-
 # The Script
-
 
 ```PowerShell
 # Make sure there is no lingering variable from previous runs - prevent the outfile from getting duplicate rules/ruleRefs if user run this script multiple times
@@ -292,4 +285,3 @@ $PolicyID = $xml.SiPolicy.PolicyID
 write-host  "This is the GUID of the Base Policy: $PolicyID" -ForegroundColor Magenta
 ConvertFrom-CIPolicy .\AllowMicrosoft.xml "$policyID.cip"
 ```
-
