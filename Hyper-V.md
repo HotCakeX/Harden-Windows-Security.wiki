@@ -9,7 +9,6 @@ HgsClientConfiguration
 ```
 
 <br>
-<br>
 
 # How to Import and Export TPM-enabled or Shielded Hyper-V VM certificates with PowerShell
 
@@ -32,9 +31,9 @@ What you need to do is to export those 2 certificates (with private keys) and st
 
 If you completely reinstall Windows or move the VMs to a different Hyper-V host and Import the certificates, you will be able to continue using your Shielded VMs, but when you create new Shielded VMs on the new host, 2 more certificates will be added  to the `Local Machine Certificate Store => Shielded VM Local Certificates => Certificates`, so you will have 4 certificates in total, 2 of which are tied to your old VMs and the other 2 are tied to the new VMs that you create on the new host. each generated certificate has 10 years expiry date from the time it's created.
 
-You can Import/Export the certificates using GUI, but here I'm going to show how to automate it using PowerShell:
-
 <br>
+
+You can Import/Export the certificates using GUI, but here I'm going to show how to automate it using PowerShell:
 
 ### Export all the available Host Guardian service certificates with private keys and extended properties
 
@@ -74,8 +73,6 @@ Note that this configuration is for standalone systems. an actual shielded virtu
 
   - [Microsoft Mechanics](https://www.youtube.com/@MSFTMechanics)
 
-<br>
-<br>
 <br>
 
 # How to enable Nested Virtualization for all the VMs on the Hyper-V host
