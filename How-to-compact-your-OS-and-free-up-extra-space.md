@@ -1,5 +1,4 @@
-_Run these commands in an elevated PowerShell_
-
+# Run these commands in an elevated PowerShell
 
 To turn on CompactOS:
 
@@ -18,6 +17,7 @@ To Query whether CompactOS is on or off:
 ```PowerShell
 Compact.exe /CompactOS:Query
 ```
+
 <br>
 
 [Source](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/compact-os?view=windows-11)
