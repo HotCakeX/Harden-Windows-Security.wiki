@@ -1,6 +1,6 @@
 # What is Windows Defender Application Control?
 
-Application control is a crucial line of defense for protecting enterprises given today's threat landscape, and it has an inherent advantage over traditional antivirus solutions. Specifically, application control moves away from an application trust model where all applications are assumed trustworthy to one where applications must earn trust in order to run. 
+Application control is a crucial line of defense for protecting enterprises given today's threat landscape, and it has an inherent advantage over traditional antivirus solutions. Specifically, application control moves away from an application trust model where all applications are assumed trustworthy to one where applications must earn trust in order to run.
 
 <br>
 
@@ -13,33 +13,26 @@ Application control is a crucial line of defense for protecting enterprises give
 * [WDAC Notes](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes)
 * [How to Create and Deploy a Signed WDAC Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
 
-
 <br>
 
-## Methods we can use to create a WDAC policy:
-
+## Methods we can use to create a WDAC policy
 
 * Using [PowerShell](https://learn.microsoft.com/en-us/powershell/module/configci) (Recommended)
 * Using [WDAC Policy Wizard](https://webapp-wdac-wizard.azurewebsites.net/) (PowerShell wrapper for WDAC Cmdlets)
 * Manually (by creating and editing the XML file manually in text editor and using the schema
   - You can use the WDAC policy schema definition found at `%windir%\schemas\CodeIntegrity\cipolicy.xsd`
 
-
 <br>
-
 
 # Plan for Windows Defender Application Control lifecycle policy management
 
 You need to [read this official document](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/plan-windows-defender-application-control-management) to understand the decisions you need to make to establish the processes for managing and maintaining Windows Defender Application Control (WDAC) policies. The document along with the rest of the official documents mentioned below at the **Resources** section provide everything you need to fully understand and use WDAC policies.
 
-
 <br>
-
 
 # WDAC usage levels
 
 There are many ways you can utilize WDAC features and here they are sorted by the level of restriction and protection they provide; From top (having the least restriction and protection) to bottom (having the most restriction and protection).
-
 
 1. Use Microsoft recommended driver block rules.
    - **No user action required**. Starting with Windows 11 2022 update, the vulnerable driver blocklist is enabled by default for all devices, using HVCI or Memory Integrity.
@@ -63,18 +56,11 @@ There are many ways you can utilize WDAC features and here they are sorted by th
    - [My guide: WDAC for Fully Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)
    - [My guide: WDAC for Fully Managed Devices (2nd variant)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices-(2nd-variant))
 
-
-
-
-
 <br>
-
 
 # Resources
 
 *There are a lot more WDAC resources and cmdlets available on Microsoft's websites.*
-
-
 
 ### Cmdlets
 
@@ -83,7 +69,6 @@ There are many ways you can utilize WDAC features and here they are sorted by th
 * [Merge-CIPolicy](https://learn.microsoft.com/en-us/powershell/module/configci/merge-cipolicy)
 * [Set-RuleOption](https://learn.microsoft.com/en-us/powershell/module/configci/set-ruleoption)
 * [Set-CIPolicyIdInfo](https://learn.microsoft.com/en-us/powershell/module/configci/set-cipolicyidinfo)
-
 
 ### Documents
 
