@@ -19,8 +19,8 @@
 * [Group Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Group-Policy)
 * [How to compact your OS and free up extra space](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-compact-your-OS-and-free-up-extra-space)
 * [Hyper V](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Hyper-V)
-
+* [Overrides for Microsoft Security Baseline](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Overrides-for-Microsoft-Security-Baseline)
 <br>
 
-<br>
+
 
