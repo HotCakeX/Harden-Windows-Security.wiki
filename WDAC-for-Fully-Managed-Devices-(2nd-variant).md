@@ -8,7 +8,6 @@ Since this scenario includes using explicit Allow rules for files and certificat
 
 <br>
 
-
 # Prepare the application installers and create WDAC policy for them
 
 Create a folder somewhere, call it for example `installers` and copy the installer files of the non-Microsoft applications/programs to it.
@@ -17,14 +16,11 @@ Using [NanaZip](https://www.microsoft.com/store/productId/9N8G7TSCL18R) ([GitHub
 
 In the file explorer's search bar, type `.7z`, if you find any files with that extension, extract them. Do the same for `.zip` files.
 
-
 Assuming the `installers` folder is located in `C:\` drive, run this PowerShell command:
-
 
 ```PowerShell
 New-CIPolicy -FilePath .\Policy_LeafCertificate_FallBack_SignedVersion_FileName_FilePublisher_Hash.xml -ScanPath "C:\installers" -Level LeafCertificate -Fallback SignedVersion, FileName, FilePublisher, Hash -UserPEs -MultiplePolicyFormat -UserWriteablePaths
 ```
-
 
 It can take anywhere between few seconds to few minutes depending on the number of installers and extracted files the cmdlet needs to scan.
 
@@ -36,30 +32,25 @@ Copy the `AllowMicrosoft.xml` example policy located in `%OSDrive%\Windows\schem
 
 <br>
 
-
-
 Run this [PowerShell comand to merge](https://learn.microsoft.com/en-us/powershell/module/configci/merge-cipolicy) it with the policy file we created for application installers:
 
 ```PowerShell
 Merge-CIPolicy -PolicyPaths <Path to AllowMicrosoft.xml policy file>, <Path to Policy_LeafCertificate_FallBack_SignedVersion_FileName_FilePublisher_Hash.xml policy file> -OutputFilePath .\FinalPolicy.xml
 ```
+
 <br>
 
 > Make sure `AllowMicrosoft.xml` [is mentioned first.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/merge-windows-defender-application-control-policies) so that the merged policy will inherit its info.
 
 <br>
 
-
 [Reset both the PolicyID and BasePolicyID values](https://learn.microsoft.com/en-us/powershell/module/configci/set-cipolicyidinfo#-resetpolicyid) of it and also convert it to multi-policy format.
-
 
 ```PowerShell
 Set-CiPolicyIdInfo -FilePath <Path to FinalPolicy.xml policy file> -ResetPolicyID
 ```
 
 <br>
-
-
 
 Set these [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options) for the final policy:
 
@@ -77,10 +68,7 @@ Delete the following policy rule options from the final policy:
 
 <br>
 
-
-
 [Set the hypervisor Code Integrity option for the final merged policy to `Strict`](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)
-
 
 ```PowerShell
 Set-HVCIOptions -Strict -FilePath <Path to FinalPolicy.xml policy file>
@@ -88,16 +76,12 @@ Set-HVCIOptions -Strict -FilePath <Path to FinalPolicy.xml policy file>
 
 <br>
 
-
 # Time to cryptographically Sign your WDAC Policy
 
 [Refer to this page to see how to Sign and deploy the WDAC policy file you created.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
 
 <br>
 
-
-
 # Maintenance
 
 If you want to add trust for more programs to your WDAC policy, you can repeat the previous steps and then 1) either merge the new policy with the one you are currently using 2) or deploy it as a supplemental policy for the base policy that you are using.
-
