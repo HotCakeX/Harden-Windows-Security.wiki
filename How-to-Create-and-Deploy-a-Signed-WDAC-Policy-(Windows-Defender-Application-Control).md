@@ -4,11 +4,9 @@ By deploying a **Signed** Windows Defender Application Control policy, a system 
 
 The [**only** way for this security feature](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/disable-windows-defender-application-control-policies#removing-wdac-policies) to be turned off, modified, updated or disabled will be to have access to the certificate and certificate's private keys used to sign it.
 
-[Refer to Microsoft's website](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control-design-guide) or [my other wiki posts](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction) If you want to learn about WDAC itself and how to create a customized WDAC for your own environment. 
+[Refer to Microsoft's website](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control-design-guide) or [my other wiki posts](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction) If you want to learn about WDAC itself and how to create a customized WDAC for your own environment.
 
 <br>
-
-
 
 # TL;DR (Short version)
 
@@ -20,15 +18,14 @@ That's essentially everything we have to do. So, if you are already familiar wit
 
 But if you aren't familiar, keep reading as I've thoroughly explained every step to set up Windows Server, generate signing certificate and sign the WDAC policy. It takes less than 30 minutes for me and depending on the hardware, it can even take less time, but if you will be following the guide and applying it in real time, it can take roughly 1 hour.
 
-
 <br>
 
 ***
 
-
 <br>
 
-# Prerequisites:
+# Prerequisites
+
 * Latest Windows Server, it's free for 180 days for evaluation and comes in ISO and VHDX formats. Preferably use Windows Server insider vNext because it has the newest features and visual upgrades.
   - [Download Windows Server 2022](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022) from [Microsoft Evaluation Center](https://www.microsoft.com/en-us/evalcenter)
   - [Download Windows Server insider vNext](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewserver)
@@ -38,6 +35,7 @@ But if you aren't familiar, keep reading as I've thoroughly explained every step
 Once we have our Windows installation media (ISO or VHDX), we need to set up a Hyper-V VM on our host. For this guide, our host is a Windows 11 pro for workstations machine.
 
 Create a Hyper-V VM with these specifications:
+
 * Secure Boot
 * Trusted Platform Module (TPM)
 * At least 4 virtual processors
@@ -92,6 +90,7 @@ $password = ConvertTo-SecureString 'Bing6969' -AsPlainText -Force
 
 Install-ADDSForest -DomainName CAServer.com -DomainNetbiosName CASERVER0 -SafeModeAdministratorPassword $password -InstallDNS:$false -Force
 ```
+
 <br>
 <br>
 
@@ -107,22 +106,22 @@ Select `Enterprise CA` (because Standalone CA does not support certificate templ
 
 On the Cryptography section, for Cryptographic Provider choose `RSA#Microsoft Software Key Storage Provider`, for Key length choose `4096`, for Hash Algorithm choose `SHA512` and select Next. On the CA name section select next. On the Validity Period section set validity period to something like 50 Years. Select next for the rest of the sections and finally select Configure.
 
-
 <br>
 
 ### Using PowerShell: Install Active Directory Certification Services and set up an Enterprise root CA
 
 Install Active Directory Certificate Services
+
 ```PowerShell
 Install-WindowsFeature Adcs-Cert-Authority -IncludeAllSubFeature
 ```
 
 Install a new Enterprise CA
+
 ```PowerShell
 Install-AdcsCertificationAuthority -CAType EnterpriseRootCa -CryptoProviderName "RSA#Microsoft Software Key Storage Provider" -KeyLength 4096 -HashAlgorithmName SHA512 -ValidityPeriod Years -ValidityPeriodUnits 50 -Force
 
 ```
-
 
 Restart the server because it is required and Server Manager says it too
 
@@ -131,6 +130,7 @@ Restart-Computer
 ```
 
 Lastly do this so that Certification Authority option will be added to Server Manager => Tools and its GUI will become accessible and visible
+
 ```PowerShell
 Add-WindowsFeature Adcs-Cert-Authority -IncludeManagementTools
 ```
@@ -177,7 +177,6 @@ That's why our Hyper-V VM Server has at least one Private Virtual Network Adapte
 
 <br>
 
-
 The [guide suggests](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control) using a client computer to request and create the certificate but since we are going to use the certificate for non-domain-joined computers and don't need to use the Active Directory, we can perform all the steps on the same Windows Server machine.
 
 These are some optional ***deviations*** from the [official guide](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control) that result in creating a successful and potentially more secure certificate for our WDAC policy signing:
@@ -190,30 +189,20 @@ These are some optional ***deviations*** from the [official guide](https://learn
 
 As the [Microsoft's guide](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control) suggests, you need to go to security tab to verify account access of the user(s) requesting the certificate, **but since we are requesting and creating our certificate on the same CA server, we don't need to change anything there.**
 
-
-
+<br>
 <br>
 
+# If we want to use a 2nd PC to do this, as suggested in Microsoft document
 
-
-
-
-<br>
-
-
-
-# If we want to use a 2nd PC to do this, as suggested in Microsoft document:
-
-### Additional steps to perform on Windows Server:
+### Additional steps to perform on Windows Server
 
 **If** you are going to create a new user account in "Active Directory Users and Computers" for use on the client VM, in Certification Authority when duplicating the certificate template, go to Security Tab and set the correct permissions for that user account so that it will be able to request and enroll the certificate.
 
 For instance, since you are the only person who is going to use the Active Directory, you can even give `Full Control` permission to `Authenticated Users` group.
 
-Alternatively, you can use the same administrator account that you are currently using on Windows Server, which exists by default in the Active Directory, to log into the other client computer. One can log into multiple computers with the same user account across an Active Directory domain. There is no limit by default to how many concurrent logins an active directory user can have. 
+Alternatively, you can use the same administrator account that you are currently using on Windows Server, which exists by default in the Active Directory, to log into the other client computer. One can log into multiple computers with the same user account across an Active Directory domain. There is no limit by default to how many concurrent logins an active directory user can have.
 
-
-Make sure the Windows Server and Windows client VMs both use the same Hyper-V Private Virtual switch network adapter. The VMs need to have static IP addresses on the same subnet in order to communicate with each other. 
+Make sure the Windows Server and Windows client VMs both use the same Hyper-V Private Virtual switch network adapter. The VMs need to have static IP addresses on the same subnet in order to communicate with each other.
 
 Go to Windows Settings => Network & Internet => Ethernet => in "IP Assignment" select "Edit" => Set it to "Manual" => Toggle the IPv4 => in IP Address Enter `10.10.10.1` and in Subnet Mask enter `255.0.0.0`. Without configuring anything else, save it.
 
@@ -221,7 +210,7 @@ Use the Edit button for DNS server assignment, set it to Manual, toggle the IPv4
 
 <br>
 
-### Steps to perform on Client VM:
+### Steps to perform on Client VM
 
 Make sure the client VM is running the latest version of Windows, and it follows the same prerequisites explained above.
 
@@ -249,7 +238,7 @@ To request the certificate and enroll it, you can follow [the official Microsoft
 
 # Create a Signed WDAC policy
 
-Once we have the certificate in the User Certificates store of either the Windows Server or client machine, (depending on whichever method you used), Right-click on it => All tasks => Export. Export the **Private key** and export all the Extended Properties, set a password for the certificate and set Encryption to `AES256-SHA256`. Select a location to export and it will create a `.pfx` file. 
+Once we have the certificate in the User Certificates store of either the Windows Server or client machine, (depending on whichever method you used), Right-click on it => All tasks => Export. Export the **Private key** and export all the Extended Properties, set a password for the certificate and set Encryption to `AES256-SHA256`. Select a location to export and it will create a `.pfx` file.
 
 You also need to export the certificate **without private key**, in `DER encoded binary X.509` format which will create a `.cer` certificate file. We need this certificate to sign the WDAC policy.
 
@@ -268,21 +257,18 @@ Assuming you put the `.cer` certificate file called `WDACSigning.cer` and the `.
 ```PowerShell
 Add-SignerRule -FilePath .\policy.xml -CertificatePath .\WDACSigning.cer -Update -User -Kernel
 ```
+
 <br>
 
 * Make sure you **add** the `-Supplemental` parameter to the command above when signing a base WDAC policy that is going to have supplemental policies later on. That parameter can only be used for a base policy.
 
-
 <br>
 
-
 [Set the hypervisor Code Integrity option for the WDAC policy file to `Strict`](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions). We need to do this even if we did it previously, because after running `Add-SignerRule` cmdlet, the `<HvciOptions>` resets to `0`.
-
 
 ```PowerShell
 Set-HVCIOptions -Strict -FilePath <Path to FinalPolicy.xml policy file>
 ```
-
 
 <br>
 
@@ -297,6 +283,7 @@ Set-RuleOption -FilePath .\policy.xml -Option 6 -Delete
 To convert the WDAC policy file to a binary `.cip` file so that it can be consumed by the WDAC engine in Windows.
 
 **You must replace** the GUID in the command below with the one inside your own `.xml` WDAC policy file. Open it in Edge browser and copy the GUID value between the `<PolicyID> ... </PolicyID>`.
+
 ```PowerShell
 ConvertFrom-CIPolicy .\policy.xml "{89BD18CC-6CC3-4EFF-BE87-DD11134705D3}.cip"
 ```
@@ -304,7 +291,6 @@ ConvertFrom-CIPolicy .\policy.xml "{89BD18CC-6CC3-4EFF-BE87-DD11134705D3}.cip"
 <br>
 
 Use the `signtool.exe` to sign the `.cip` policy binary file
-
 
 * [Download the latest Windows SDK **installer**](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) (we don't need ISO because it includes all the tools), run it and only select `Windows SDK Signing Tools for Desktop Apps` to install. After that go to `C:\Program Files (x86)\Windows Kits\10\bin`, navigate the folders based on version and hardware architecture and you will find `signtool.exe` in there. You can even copy the executable to the location where WDAC policy and certificate is for easier usage.
 
@@ -326,13 +312,7 @@ If you used the deviation methods and created the certificate using the stronger
 
 When complete, the commands should output a signed policy file with a `.p7` extension. You must rename the file to `{GUID}.cip` where `{GUID}` is the `<PolicyId>` from your original WDAC policy XML.
 
-
-
-
 <br>
-
-
-
 
 # System Behavior
 
@@ -354,11 +334,9 @@ After we copy the signed WDAC policy file `.cip` to the `EFI` and Windows folder
 
 3. Since steps 1 and 2 are impossible to bypass for a rouge person, there will be only one option left. To completely recycle the physical device, get rid of the inaccessible hardware such as SSD and then sell the remaining hardware parts. Either way, **your data remains secure and inaccessible to any unauthorized person(s) at all times.**
 
-
 <details><summary>Screenshot of a message after forcefully deleting a Signed WDAC policy from the EFI partition</summary>
 
 ![image](https://user-images.githubusercontent.com/118815227/219513251-3722745f-1aa5-4b5c-b4b0-e1a928b786a1.png)
-
 
 </details>
 
@@ -366,24 +344,14 @@ After we copy the signed WDAC policy file `.cip` to the `EFI` and Windows folder
 
 ### When we activate Smart App Control
 
-
 After completely deploying the Signed WDAC policy, if we turn on Smart App Control, which is [a variation of WDAC](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies), then it will take control of the Windows Defender Application Control User Mode Policy. After turning off Smart App Control, the signed WDAC policy will automatically take the control. So, after deploying the Signed WDAC policy, Smart App Control can either be turned on or turned off, either way, the signed WDAC policy will not be disabled and will turn on as soon as Smart App Control is turned off.
 
-
-
-
-
-
 <br>
-
-
-
 <br>
-
 
 # Extras: How to interact with the hidden EFI partition
 
-Using [Diskpart](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskpart), Open an elevated PowerShell console and run these commands **one by one**: 
+Using [Diskpart](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskpart), Open an elevated PowerShell console and run these commands **one by one**:
 
 ```PowerShell
 diskpart
@@ -400,10 +368,7 @@ assign letter=z
 
 The `EFI` partition will be available in This PC with letter `Z`, but you can't access it without modifying permissions. There is however an easier way to access it and manually copy the Signed WDAC policy binary in it. Open Task Manager as admin, select `Run New Task`, select `Browse` and now you can access drive `Z` (`EFI` partition) and copy the Signed `.cip` file in `Z:\EFI\Microsoft\Boot\CIPolicies\Active`.
 
-
-
 <br>
-
 
 # Extras: How to find the FQDN (Fully Qualified Domain Name) of the Windows Server
 
@@ -424,17 +389,15 @@ You can also use GUI of Server Manager => Local Server
 The syntax is: `Computer_Name.Domain`
 
 So, if:
+
 * Computer Name: `CAServer`
 * Domain: `CAServer.com`
 
 then FQDN is: `CAServer.CAServer.com`
 
-
-
 <br>
 
-
-# Resources:
+# Resources
 
 * [Use signed policies to protect Windows Defender Application Control against tampering](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-signed-policies-to-protect-windows-defender-application-control-against-tampering)
 * [Create a code signing cert for Windows Defender Application Control](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control)
