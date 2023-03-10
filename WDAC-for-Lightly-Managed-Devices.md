@@ -1,12 +1,12 @@
 # Target Scenario: Lightly managed devices
 
-1. Create [Signed and Reputable WDAC Policy](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#security-considerations-with-the-isg-option) Base policy to provide trust for Windows and Microsoft signed programs and components, and to allow apps with Known Good state.
+1. Create [Signed and Reputable WDAC](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#security-considerations-with-the-isg-option) Base policy to provide trust for Windows and Microsoft signed programs and components, and to allow apps with Known Good state.
    - For the PowerShell method, we will create our own `Signed and Reputable WDAC Policy` based off `AllowMicrosoft` policy template.
 
 2. Merge [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules) with the base policy from step 1.
-   - [Microsoft recommended ***driver*** block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) is already enabled by default but the official update schedule is at least twice a year, however, [you can manually update it more regularly](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) if you want.
+   - We don't merge [Microsoft recommended ***driver*** block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) because it is already enabled by default. The official update schedule is at least twice a year, however, [you can set it to be automatically updated more regularly](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary).
 
-3. After performing the previous steps, you can test the configuration and deployment with your personal programs or in case of enterprises, business programs and if necessary, create additional policies to allow trust for programs that are essential for your workflow but are blocked/denied. The policy that you will create for those programs can either be merged with the ISG supplemental policy from step 3 or be deployed as a supplemental policy of the Base policy. 
+3. After performing the previous steps, you can test the configuration and deployment with your personal programs or in case of enterprises, business programs and if necessary, create additional policies to allow trust for programs that are essential for your workflow but are blocked/denied. The policy that you will create for those programs can either be merged with the ISG supplemental policy from step 3 or be deployed as a supplemental policy of the Base policy.
 
 <br>
 
@@ -16,25 +16,20 @@ Copy the `AllowMicrosoft.xml` example policy from `"C:\Windows\schemas\CodeInteg
 
 ### Use the command below to **add** the following [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options) to it
 
-0 - Enabled:UMCI
+<br>
 
-2 -  Required:WHQL
-
-11 - Disabled:Script Enforcement (**Use this only if you are going to use PowerShell on the system**)
-
-12 - Required:Enforce Store Applications
-
-14 - Enabled:Intelligent Security Graph Authorization
-
-15 - Enabled:Invalidate EAs on Reboot
-
-16 - Enabled:Update Policy No Reboot
-
-17 - Enabled:Allow Supplemental Policies
-
-19 - Enabled:Dynamic Code Security
-
-20 - Enabled:Revoked Expired As Unsigned
+| Rule Number  | Rule Option |
+| ------------- | ------------- |
+| 0    | Enabled:UMCI |
+| 2     | Required:WHQL  |
+| 11  | Disabled:Script Enforcement (**Use this only if you are going to use PowerShell on the system**) |
+| 12  | Required:Enforce Store Applications |
+| 14  | Enabled:Intelligent Security Graph Authorization |
+| 15  | Enabled:Invalidate EAs on Reboot |
+| 16  | Enabled:Update Policy No Reboot |
+| 17  | Enabled:Allow Supplemental Policies |
+| 19  | Enabled:Dynamic Code Security |
+| 20  | Enabled:Revoked Expired As Unsigned |
 
 <br>
 
@@ -45,27 +40,21 @@ $AllowMicrosoftPolicyPath = <Path to AllowMicrosoft.xml>
 
 ### Use the command below to **remove** the following [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options) from it
 
-1 - Enabled:Boot Menu Protection
+<br>
 
-3 - Enabled:Audit Mode (Default)
-
-4 - Disabled:Flight Signing
-
-5 - Enabled:Inherit Default Policy
-
-6 - Enabled:Unsigned System Integrity Policy (Default)
-
-7 - Allowed:Debug Policy Augmented
-
-8 - Required:EV Signers
-
-9 - Enabled:Advanced Boot Options Menu
-
-10 - Enabled:Boot Audit on Failure
-
-13 - Enabled:Managed Installer
-
-18 - Disabled:Runtime FilePath Rule Protection
+| Rule Number  | Rule Option |
+| ------------- | ------------- |
+| 1  | Enabled:Boot Menu Protection  |
+| 3  | Enabled:Audit Mode (Default)  |
+| 4  | Disabled:Flight Signing  |
+| 5  | Enabled:Inherit Default Policy  |
+| 6  | Enabled:Unsigned System Integrity Policy (Default)  |
+| 7  | Allowed:Debug Policy Augmented  |
+| 8  | Required:EV Signers  |
+| 9  | Enabled:Advanced Boot Options Menu  |
+| 10  | Enabled:Boot Audit on Failure  |
+| 13  | Enabled:Managed Installer  |
+| 18  | Disabled:Runtime FilePath Rule Protection  |
 
 <br>
 
@@ -90,7 +79,7 @@ From [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windo
 
 The blocklist policy includes "Allow all" rules for both kernel and user mode that make it safe to deploy as a standalone WDAC policy. On Windows versions 1903 and above, Microsoft recommends converting this policy to multiple policy format using the `Set-CiPolicyIdInfo` cmdlet with the -ResetPolicyId switch.
 
-Then, you can deploy it as a Base policy side-by-side with any other policies in your environment. To instead add these rules to an existing Base policy, you can merge the policy below using the Merge-CIPolicy cmdlet.
+Then, you can deploy it as a Base policy side-by-side with any other policies in your environment. Here, we are going to merge it with our base policy instead, using the Merge-CIPolicy cmdlet.
 
 If merging into an existing policy that includes an explicit allowlist, you should first remove the two "Allow all" rules and their corresponding FileRuleRefs.
 
@@ -133,11 +122,11 @@ Merge-CIPolicy -PolicyPaths .\AllowMicrosoft.xml,MSFTRecommendedBlockRules.XML -
 
 <br>
 
-> Make sure `.\AllowMicrosoft.xml` [is mentioned first.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/merge-windows-defender-application-control-policies) so that the merged policy will inherit its info.
+> Make sure `.\AllowMicrosoft.xml` [is mentioned first,](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/merge-windows-defender-application-control-policies) so that the merged policy will inherit its info.
 
 <br>
 
-> It is possible to deploy Microsoft recommended block rules as a standalone base policy, side-by-side with AllowMicrosoft policy, by keeping its allow rules in place. [Refer to this document about how multiple base policies work.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies). "Only applications allowed by both policies run without generating block events", that means even though the Microsoft recommended block rules have **2 allow all rules**, they don't actually allow everything to run, because the same allow all rules don't exist in AllowMicrosoft policy since it only contains explicit allow rules.
+> It is possible to deploy Microsoft recommended block rules as a standalone base policy, side-by-side with AllowMicrosoft policy, by keeping its allow rules in place. [Refer to this document about how multiple base policies work.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies) "Only applications allowed by both policies (All Base policies) run without generating block events", that means even though the Microsoft recommended block rules have **2 allow all rules**, they don't actually allow everything to run, because the same allow all rules don't exist in AllowMicrosoft policy since it only contains explicit allow rules.
 
 <br>
 
@@ -251,7 +240,7 @@ Set-CIPolicyIdInfo -FilePath ".\Supplemental_Policy.xml" -BasePolicyToSupplement
 
 <br>
 
-Deploy the WDAC Policy by copying it to the `C:\Windows\System32\CodeIntegrity\CiPolicies\Active` folder or [use this command](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands):
+Deploy the WDAC Policy by copying it to the `C:\Windows\System32\CodeIntegrity\CiPolicies\Active` folder or [use this command](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands): (as Admin)
 
 ```PowerShell
 CITool --update-policy "Path To Policy\{PolicyGUID}.cip"
