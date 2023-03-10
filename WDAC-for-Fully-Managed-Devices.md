@@ -24,25 +24,29 @@ Install Hyper-V role from optional Windows features if you haven't already.
 
 # Prepare a Base policy
 
-Copy the `AllowMicrosoft.xml` [example policy](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies) located in `%OSDrive%\Windows\schemas\CodeIntegrity\ExamplePolicies\AllowMicrosoft.xml`, to another location like desktop.
+* Copy the `AllowMicrosoft.xml` [example policy](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies) located in `%OSDrive%\Windows\schemas\CodeIntegrity\ExamplePolicies\AllowMicrosoft.xml`, to another location like desktop.
 
-<br>
+* Set `3 Enabled:Audit Mode` [rule option](https://learn.microsoft.com/en-us/powershell/module/configci/set-ruleoption) and activate Audit mode for `AllowMicrosoft.xml` Policy.
 
-Open a PowerShell console and run this command to set `3 Enabled:Audit Mode` [rule option](https://learn.microsoft.com/en-us/powershell/module/configci/set-ruleoption) and activate Audit mode for `AllowMicrosoft.xml` Policy.
+* Reset the Policy ID.
+
+* Convert the XML policy to `.cip` binary and put it in `"C:\Windows\System32\CodeIntegrity\CiPolicies\Active"`
+
+* Restart the system to activate it.
+
+#### Run this PowerShell command to automate all of the steps above
 
 ```PowerShell
-Set-RuleOption -FilePath <Path to AllowMicrosoft.xml> -Option 3
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
+Import-Module .\WDAC-Module.ps1 -Force
+New-ConfigWDAC -Prep_System_For_MSFT_Only_Audit
 ```
 
 <br>
 
-Copy the new `AllowMicrosoft.xml` policy file to `C:\Windows\System32\CodeIntegrity\CiPolicies\Active` in the Virtual Machine (VM) and then restart the VM.
+After restarting the VM, Install all of the programs that you want to create trust for in the VM. These are the programs that you want to allow to run and be installed on the target system once you've deployed the WDAC policy.
 
-<br>
-
-After deploying the `AllowMicrosoft` policy in Audit mode and restarting the VM, Install all of the programs that you want to create trust for in the VM. These are the programs that you want to allow to run and be installed on the target system once you've deployed the WDAC policy.
-
-Installing 3rd party non-Microsoft programs, while `AllowMicrosoft` policy in Audit mode is deployed on the VM, creates event logs for each of the programs and their files. These event logs are exactly what we need to identify and create Allow rules for the detected files.
+Installing 3rd party non-Microsoft programs, while `AllowMicrosoft` policy in Audit mode is deployed on the VM, generates event logs for each of the programs and their files. These event logs are exactly what we need to identify and create Allow rules for the detected files.
 
  Only files that are executed and run generate event logs, so by simply installing a program using its installer, we can't trigger event log generation for each of the components and executables that each program has. So, after installing the programs, run each of them, use them a bit as you normally would so that all of the programs' components are executed and event logs generated for them.
 
@@ -50,17 +54,25 @@ Installing 3rd party non-Microsoft programs, while `AllowMicrosoft` policy in Au
 
 # Generate supplemental policy
 
-Now, you need to run <a href="#the-script">this script (at the bottom of this page)</a> which will automates the following tasks for you:
+Now, you need to run this script in the WDAC module which will automates the following tasks for you:
 
 * Creates a working directory called "WDAC" in the current User's folder and copies `AllowMicrosoft.xml` file from `C:\Windows\schemas\CodeIntegrity\ExamplePolicies\` to "WDAC" folder, then resets its policy ID.
 
-* [Uses audit events to create WDAC policy file](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/audit-windows-defender-application-control-policies) with the Level `LeafCertificate` and Fallbacks `SignedVersion, FileName, FilePublisher, Hash`, for files that currently exist on the disk.
+* [Uses audit events to create WDAC policy file](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/audit-windows-defender-application-control-policies) with the Level `PcaCertificate` and Fallbacks `FilePublisher, Publisher, SignedVersion, FileName, Hash`, for files that currently exist on the disk.
 * Creates Hash rules for files that Event viewer logged but are no longer available on the disk, thus can't be detected by the previous step.
 * Creates a policy XML file that has no rules, uses it as a template to store the Rules and Rule Refs created in the previous step.
 * Converts the new policy file from Base policy mode to supplemental policy mode of the base policy, AllowMicrosoft.
 * Merges the policy file generated from Audit event logs (Files that currently exist on the disk) with the one that contains hash rules (Files that are no longer on the disk), and creates the final policy file.
 * Sets rule options for both AllowMicrosoft and Supplemental policies.
 * Converts the final policy and base policy to `.cip` binary files, ready to be deployed.
+
+<br>
+
+```PowerShell
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
+Import-Module .\WDAC-Module.ps1 -Force
+New-ConfigWDAC -Create_WDAC_Policy_From_Audit_Logs
+```
 
 <br>
 
@@ -77,7 +89,7 @@ Now, you need to run <a href="#the-script">this script (at the bottom of this pa
 
 ### Informational files
 
-* `Policy_LeafCertificate_FallBack_SignedVersion_FileName_FilePublisher_Hash.xml`: The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
+* `WDAC_From_AuditEvents.xml`: The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
 * `FileRulesAndFileRefs.txt`: Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
 * `DeletedFilesHashes.XML`: policy file that contains File Rules and Rule refs for the files that no longer exist on the disk.
 * `Warnings.txt`: Warnings about files that are no longer available on the disk, auto-generated when you run `New-CIPolicy` cmdlet in audit mode to capture Event logs.
@@ -103,185 +115,5 @@ Once you have your `.cip` policy binary files, you can deploy all of them (Base 
 
 <br>
 
-# The Script
 
-```PowerShell
-# Make sure there is no lingering variable from previous runs - prevent the outfile from getting duplicate rules/ruleRefs if user run this script multiple times
-Remove-Variable * -ErrorAction SilentlyContinue
-# Create a working directory in user's folder
-new-item -Type Directory -Path "$home\WDAC" -Force | Out-Null
-Set-Location "$home\WDAC"
-# Take the AllowMicrosoft.xml policy file from Windows folder and use it as the base policy - reset its policy ID and make sure it doesn't have Audit mode rule option
-Copy-Item -Path C:\Windows\schemas\CodeIntegrity\ExamplePolicies\AllowMicrosoft.xml -Destination .\
-Set-CIPolicyIdInfo -FilePath .\AllowMicrosoft.xml -ResetPolicyID | Out-Null
-# define the location of the base policy
-$BasePolicy = "$home\WDAC\AllowMicrosoft.xml"
-# produce policy XML file from event viewer logs
-Write-Host "Scanning Windows Event logs and creating a policy file, please wait..." -ForegroundColor Cyan
-New-CIPolicy -FilePath .\Policy_LeafCertificate_FallBack_SignedVersion_FileName_FilePublisher_Hash.xml -Audit -Level LeafCertificate -Fallback SignedVersion, FileName, FilePublisher, Hash -UserPEs -MultiplePolicyFormat -UserWriteablePaths 3> Warnings.txt
 
-# List every \Device\Harddiskvolume - Needed to resolve the file pathes to detect which files in even Event viewer logs are no longer present on the disk - https://superuser.com/questions/1058217/list-every-device-harddiskvolume
-$ScriptBlock = {
-    $signature = @'
-[DllImport("kernel32.dll", SetLastError=true)]
-[return: MarshalAs(UnmanagedType.Bool)]
-public static extern bool GetVolumePathNamesForVolumeNameW([MarshalAs(UnmanagedType.LPWStr)] string lpszVolumeName,
-       [MarshalAs(UnmanagedType.LPWStr)] [Out] StringBuilder lpszVolumeNamePaths, uint cchBuferLength, 
-       ref UInt32 lpcchReturnLength);
-
-[DllImport("kernel32.dll", SetLastError = true)]
-public static extern IntPtr FindFirstVolume([Out] StringBuilder lpszVolumeName,
-  uint cchBufferLength);
-
-[DllImport("kernel32.dll", SetLastError = true)]
-public static extern bool FindNextVolume(IntPtr hFindVolume, [Out] StringBuilder lpszVolumeName, uint cchBufferLength);
-
-[DllImport("kernel32.dll", SetLastError = true)]
-public static extern uint QueryDosDevice(string lpDeviceName, StringBuilder lpTargetPath, int ucchMax);
-
-'@;
-    Add-Type -MemberDefinition $signature -Name Win32Utils -Namespace PInvoke -Using PInvoke, System.Text;
-
-    [UInt32] $lpcchReturnLength = 0;
-    [UInt32] $Max = 65535
-    $sbVolumeName = New-Object System.Text.StringBuilder($Max, $Max)
-    $sbPathName = New-Object System.Text.StringBuilder($Max, $Max)
-    $sbMountPoint = New-Object System.Text.StringBuilder($Max, $Max)
-    [IntPtr] $volumeHandle = [PInvoke.Win32Utils]::FindFirstVolume($sbVolumeName, $Max)
-    do {
-        $volume = $sbVolumeName.toString()
-        $unused = [PInvoke.Win32Utils]::GetVolumePathNamesForVolumeNameW($volume, $sbMountPoint, $Max, [Ref] $lpcchReturnLength);
-        $ReturnLength = [PInvoke.Win32Utils]::QueryDosDevice($volume.Substring(4, $volume.Length - 1 - 4), $sbPathName, [UInt32] $Max);
-        if ($ReturnLength) {
-            $DriveMapping = @{
-                DriveLetter = $sbMountPoint.toString()
-                VolumeName  = $volume
-                DevicePath  = $sbPathName.ToString()
-            }
-
-            Write-Output (New-Object PSObject -Property $DriveMapping)
-        }
-        else {
-            Write-Output "No mountpoint found for: " + $volume
-        } 
-    } while ([PInvoke.Win32Utils]::FindNextVolume([IntPtr] $volumeHandle, $sbVolumeName, $Max));
-
-}
-# using script block here because otherwise this command and the command below wouldn't both output to the console
-$results = Invoke-Command -ScriptBlock $ScriptBlock
-
-#(resutt | Select-Object DriveLetter, DevicePath | Where-Object { $_.DriveLetter -ne ""}).driveletter
-#($results | Select-Object DriveLetter, DevicePath | Where-Object { $_.DriveLetter -ne ""}).devicepath
-#$results | Select-Object DriveLetter, DevicePath | Where-Object { $_.DriveLetter -ne ""}
-  
-# Get Event viewer logs for code integrity - check the file path of all of the files in the log, resolve them using the command above - show files that are no longer available on the disk
-$block2 = {
-    foreach ($event in Get-WinEvent -FilterHashtable @{LogName = 'Microsoft-Windows-CodeIntegrity/Operational'; ID = 3076 }) {
-        $xml = [xml]$event.toxml()
-        $xml.event.eventdata.data |
-        ForEach-Object { $hash = @{} } { $hash[$_.name] = $_.'#text' } { [pscustomobject]$hash } |
-        ForEach-Object {
-            if ($_.'File Name' -match ($pattern = '\\Device\\HarddiskVolume(\d+)\\(.*)$')) {
-                $hardDiskVolumeNumber = $Matches[1]
-                $remainingPath = $Matches[2]
-                $getletter = $results | Where-Object { $_.devicepath -eq "\Device\HarddiskVolume$hardDiskVolumeNumber" }
-                $usablePath = "$($getletter.DriveLetter)$remainingPath"
-                $_.'File Name' = $_.'File Name' -replace $pattern, $usablePath
-            }
-            if (-NOT (Test-Path $_.'File Name')) {
-                $_ | Select-Object FileVersion, 'File Name', PolicyGUID, 'SHA256 Hash', 'SHA256 Flat Hash', 'SHA1 Hash', 'SHA1 Flat Hash'
-            }
-        }
-    }
-}
-# using script block here because otherwise this command and the command above wouldn't both output to the console
-$block2results = Invoke-Command -ScriptBlock $block2
-
-# Create File Rules based on hash of the files no longer available on the disk and store them in the $Rules variable
-$i = 1
-$imax = ($block2results).count
-while ($i -le $imax) {
-    $block2results | ForEach-Object {  
-        $Rules += Write-Output "`n<Allow ID=`"ID_ALLOW_AA_$i`" FriendlyName=`"$($_.'File Name') SHA256 Hash`" Hash=`"$($_.'SHA256 Hash')`" />"
-        $Rules += Write-Output "`n<Allow ID=`"ID_ALLOW_AB_$i`" FriendlyName=`"$($_.'File Name') SHA256 Flat Hash`" Hash=`"$($_.'SHA256 Flat Hash')`" />"
-        $Rules += Write-Output "`n<Allow ID=`"ID_ALLOW_AC_$i`" FriendlyName=`"$($_.'File Name') SHA1 Hash`" Hash=`"$($_.'SHA1 Hash')`" />"
-        $Rules += Write-Output "`n<Allow ID=`"ID_ALLOW_AD_$i`" FriendlyName=`"$($_.'File Name') SHA1 Flat Hash`" Hash=`"$($_.'SHA1 Flat Hash')`" />"
-        $i++
-    }
-}
-# Create File Rule Refs based on the ID of the File Rules above and store them in the $RulesRefs variable
-$i = 1
-$imax = ($block2results).count
-while ($i -le $imax) {
-    $block2results | ForEach-Object { 
-        $RulesRefs += Write-Output "`n<FileRuleRef RuleID=`"ID_ALLOW_AA_$i`" />"
-        $RulesRefs += Write-Output "`n<FileRuleRef RuleID=`"ID_ALLOW_AB_$i`" />"
-        $RulesRefs += Write-Output "`n<FileRuleRef RuleID=`"ID_ALLOW_AC_$i`" />"
-        $RulesRefs += Write-Output "`n<FileRuleRef RuleID=`"ID_ALLOW_AD_$i`" />"
-        $i++
-    }
-}  
-# Save the the File Rules and File Rule Refs to the Out-File FileRulesAndFileRefs.txt in the current working directory
-$Rules + $RulesRefs | Out-File FileRulesAndFileRefs.txt
-
-# Create an empty Policy XML template file
-Write-Host "Creating a template policy file, please wait..." -ForegroundColor Cyan
-New-CIPolicy -FilePath .\policy.xml -Audit -Level None -MultiplePolicyFormat 3> $null
-# Store our $Rules in the FileRules section of this empty policy template
-$xmlAsText = (Get-Content '.\policy.xml' -Raw)
-$pattern1 = "<FileRules />"
-$realcontent = "<FileRules>$Rules</FileRules>"
-# create a new file called DeletedFilesHashes.XML that now contains template policy PLUS our File Rules from $Rules variable
-$xmlAsText -Replace ($pattern1, $realcontent) | Set-Content ".\DeletedFilesHashes.XML"
-
-# Read the new DeletedFilesHashes.XML policy file
-$xmlAsText = (Get-Content ".\DeletedFilesHashes.XML" -Raw)
-
-# Delete the empty policy file we generated to use as template
-remove-item .\policy.xml
-
-# Store our $RulesRefs in the FileRulesRefs section of the Signing Scenarios
-# Using regex here because haven't had luck figuring out how to create a compatible Signing Scenario Value number and ID
-$pattern2 = '<SigningScenario[\s]Value="12"[\s]ID="ID_SIGNINGSCENARIO_WINDOWS"[\s][\s\S].*[\s\S].*[\s\S].*'
-$xmlAsText -match $pattern2
-$currentRules = $matches[0]
-$RulesReftoReplace = @"
-<SigningScenario Value="12" ID="ID_SIGNINGSCENARIO_WINDOWS" FriendlyName="Auto generated policy on 02-21-2023">
-<ProductSigners>
-<FileRulesRef>
-$RulesRefs
-</FileRulesRef>
-</ProductSigners>
-</SigningScenario>
-"@
-$NewRules = $RulesReftoReplace + $currentRules
-$xmlAsText -Replace ($pattern2, $NewRules) | Set-Content ".\DeletedFilesHashes.XML"
-
-# Merge the policy file we created at first using Event Viewer logs, with the policy file we created for Hash of the files no longer available on the disk
-Merge-CIPolicy -PolicyPaths .\Policy_LeafCertificate_FallBack_SignedVersion_FileName_FilePublisher_Hash.xml, .\DeletedFilesHashes.XML -OutputFilePath .\SupplementalPolicy.xml
-
-$xml = [xml](Get-Content ".\SupplementalPolicy.xml")
-$PolicyID = $xml.SiPolicy.PolicyID
-write-host  "This is the GUID of the Supplemental Policy: $PolicyID" -ForegroundColor Magenta
-# Convert the SupplementalPolicy.XML policy file from base policy to supplemental policy of our base policy
-Set-CIPolicyIdInfo -FilePath ".\SupplementalPolicy.xml" -BasePolicyToSupplementPath $BasePolicy
-
-# Set the base policy rule options 
-@(0, 2, 6, 11, 12, 16, 17, 18, 19, 20) | ForEach-Object { Set-RuleOption -FilePath $BasePolicy -Option $_ }
-@(1, 3, 4, 5, 7, 8, 9, 10, 13, 14, 15) | ForEach-Object { Set-RuleOption -FilePath $BasePolicy -Option $_ -Delete }
-
-# Set the Supplemental policy rule options
-@(0, 1, 2, 3, 4, 8, 9, 10, 11, 12, 15, 16, 17, 19, 20) | ForEach-Object { Set-RuleOption -FilePath ".\SupplementalPolicy.xml" -Option $_ -Delete }
-
-# Set the hypervisor Code Integrity option for Base and Supplemental policies to Strict
-Set-HVCIOptions -Strict -FilePath $BasePolicy 
-Set-HVCIOptions -Strict -FilePath ".\SupplementalPolicy.xml"
-
-# convert the Supplemental Policy file into .cip binary file
-ConvertFrom-CIPolicy ".\SupplementalPolicy.xml" "$policyID.cip"
-# convert the Base policy file into .cip binary file
-$xml = [xml](Get-Content ".\AllowMicrosoft.xml")
-$PolicyID = $xml.SiPolicy.PolicyID
-write-host  "This is the GUID of the Base Policy: $PolicyID" -ForegroundColor Magenta
-ConvertFrom-CIPolicy .\AllowMicrosoft.xml "$policyID.cip"
-```
