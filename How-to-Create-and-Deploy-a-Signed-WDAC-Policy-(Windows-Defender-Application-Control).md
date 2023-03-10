@@ -49,13 +49,13 @@ Create a Hyper-V VM with these specifications:
 
 # Windows Server VM setup
 
-After Windows Server installation has finished, you can create a [Hyper-V checkpoint](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/user-guide/checkpoints) so you'll be able to restore the VM's state to this point in time if you misconfigure something later on.
+After Windows Server installation has finished, you can create a [Hyper-V standard checkpoint](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/user-guide/checkpoints) so you'll be able to restore the VM's state to this point in time if you misconfigure something later on.
 
 <br>
 
 ### Rename the server
 
-Choose a meaningful name, like `CAServer`. Use this PowerShell command to easily do that, it will restart the server to apply the new name.
+Choose a meaningful name, like `CAServer`. Use this [PowerShell cmdlet](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/rename-computer) to easily do that, it will restart the server to apply the new name.
 
 ```PowerShell
 Rename-Computer CAServer -Restart
@@ -294,14 +294,16 @@ ConvertFrom-CIPolicy .\policy.xml "{89BD18CC-6CC3-4EFF-BE87-DD11134705D3}.cip"
 
 Use the `signtool.exe` to sign the `.cip` policy binary file
 
-* [Download the latest Windows SDK **installer**](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) (we don't need ISO because it includes all the tools), run it and only select `Windows SDK Signing Tools for Desktop Apps` to install. After that go to `C:\Program Files (x86)\Windows Kits\10\bin`, navigate the folders based on version and hardware architecture and you will find `signtool.exe` in there. You can even copy the executable to the location where WDAC policy and certificate is for easier usage.
+* [Download the latest Windows SDK **installer**](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) (we don't need ISO because it includes all the tools), run it and only select `Windows SDK Signing Tools for Desktop Apps` to install. After that go to `C:\Program Files (x86)\Windows Kits\10\bin`, navigate the folders based on version and hardware architecture and you will find `signtool.exe` in there. You can even copy the executable to the location where WDAC policy and certificate is since it's portable, or save it to another folder for later usage on another system where SDK is not installed.
 
-*SignTool is also included in the [Windows ADK](https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install) but the one in SDK is the newest and recommended place to get it.*
+* *SignTool is also included in the [Windows ADK](https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install) but the one in SDK is the newest and recommended place to get it.*
+
+* *Use [the Call operator](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators#call-operator-) `&` in the commands below.*
 
 <br>
 
 ```PowerShell
-<Path to signtool.exe> sign -v -n "Certificate's common name" -p7 . -p7co 1.3.6.1.4.1.311.79.1 -fd sha256 <Path to .cip binary file>
+& <Path to signtool.exe> sign -v -n "Certificate's common name" -p7 . -p7co 1.3.6.1.4.1.311.79.1 -fd sha256 <Path to .cip binary file>
 ```
 
 <br>
@@ -309,10 +311,18 @@ Use the `signtool.exe` to sign the `.cip` policy binary file
 If you used the deviation methods and created the certificate using the stronger `SHA512` hashing algorithm, you can [use this command](https://learn.microsoft.com/en-us/dotnet/framework/tools/signtool-exe) instead. `-fd` Specifies the file digest algorithm to use for creating file signatures. Specifying the string `certHash` will default to the algorithm used on the signing certificate.
 
 ```PowerShell
-<Path to signtool.exe> sign -v -n "Certificate's common name" -p7 . -p7co 1.3.6.1.4.1.311.79.1 -fd certHash <Path to .cip binary file>
+& <Path to signtool.exe> sign -v -n "Certificate's common name" -p7 . -p7co 1.3.6.1.4.1.311.79.1 -fd certHash <Path to .cip binary file>
 ```
 
 When complete, the commands should output a signed policy file with a `.p7` extension. You must rename the file to `{GUID}.cip` where `{GUID}` is the `<PolicyId>` from your original WDAC policy XML.
+
+<br>
+
+# Deploy Signed WDAC Policy
+
+* [Use the official guide for information and deployment](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deployment/deploy-wdac-policies-with-script#deploying-signed-policies)
+
+* [You can use the Extras section below to interact with the EFI partition in an unofficial way](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)#extras-how-to-interact-with-the-hidden-efi-partition)
 
 <br>
 
