@@ -2,9 +2,11 @@
 
 <br>
 
-This page helps you create and deploy a WDAC policy for fully managed devices using Event Viewer audit logs. [***There are more ways to do this.***](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-policy-for-fully-managed-devices) Devices can either be centrally managed via MDM, Intune etc. or they can be home devices, devices that are private and don't belong to any organization, or the computer of someone that you want to keep 100% safe and secure [so that even the device's owner can't willingly or forcefully compromise themselves,](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)) the possibilities are endless.
+* This page helps you create and deploy a WDAC policy for fully managed devices using Event Viewer audit logs. [***There are more ways to do this.***](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-policy-for-fully-managed-devices) Devices can either be centrally managed via MDM, Intune etc. or they can be home devices, devices that are private and don't belong to any organization, or the computer of someone that you want to keep 100% safe and secure [so that even the device's owner can't willingly or forcefully compromise themselves,](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)) the possibilities are endless.
 
-Since this scenario includes using explicit Allow rules for files and certificates/singers, there is no need to use/include [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) or [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), because anything not allowed by the policies we are going to make are automatically denied/blocked.
+* Since this scenario includes using explicit Allow rules for files and certificates/singers, there is no need to use/include [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) or [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), because anything not allowed by the policies we are going to make are automatically denied/blocked.
+
+* [We use WDAC-Module to automate most of the tasks.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction#wdac-module)
 
 <br>
 
@@ -54,7 +56,18 @@ Installing 3rd party non-Microsoft programs, while `AllowMicrosoft` policy in Au
 
 # Generate supplemental policy
 
-Now, you need to run this script in the WDAC module which will automates the following tasks for you:
+Use [WDAC-Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction#wdac-module) with the following parameter:
+
+```PowerShell
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
+Import-Module .\WDAC-Module.ps1 -Force
+New-ConfigWDAC -Create_WDAC_Policy_From_Audit_Logs
+```
+
+<br>
+
+It will automate the following tasks for you:
+
 
 * Creates a working directory called "WDAC" in the current User's folder and copies `AllowMicrosoft.xml` file from `C:\Windows\schemas\CodeIntegrity\ExamplePolicies\` to "WDAC" folder, then resets its policy ID.
 
@@ -62,17 +75,10 @@ Now, you need to run this script in the WDAC module which will automates the fol
 * Creates Hash rules for files that Event viewer logged but are no longer available on the disk, thus can't be detected by the previous step.
 * Creates a policy XML file that has no rules, uses it as a template to store the Rules and Rule Refs created in the previous step.
 * Converts the new policy file from Base policy mode to supplemental policy mode of the base policy, AllowMicrosoft.
-* Merges the policy file generated from Audit event logs (Files that currently exist on the disk) with the one that contains hash rules (Files that are no longer on the disk), and creates the final policy file.
+* Merges the policy file generated from Audit event logs (Files that currently exist on the disk) with the one that contains hash rules (Files that are no longer on the disk), and creates the final Supplemental policy file.
 * Sets rule options for both AllowMicrosoft and Supplemental policies.
-* Converts the final policy and base policy to `.cip` binary files, ready to be deployed.
-
-<br>
-
-```PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
-Import-Module .\WDAC-Module.ps1 -Force
-New-ConfigWDAC -Create_WDAC_Policy_From_Audit_Logs
-```
+* Sets [HVCI to Strict](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
+* Converts the final Supplemental policy and base policy to `.cip` binary files, ready to be deployed.
 
 <br>
 
