@@ -6,8 +6,6 @@
 
 * Since this scenario includes using explicit Allow rules for files and certificates/singers, there is no need to use/include [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) or [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), because anything not allowed by the policies we are going to make are automatically denied/blocked.
 
-* Always test and deploy your WDAC policy in Audit mode first to make sure it works correctly, before deploying the Signed version of it.
-
 <br>
 
 # Prepare the application installers and create WDAC policy for them
