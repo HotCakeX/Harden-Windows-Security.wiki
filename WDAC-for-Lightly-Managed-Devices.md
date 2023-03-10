@@ -12,6 +12,33 @@
 
 # Using PowerShell
 
+## With the WDAC-Module I created for automation
+
+
+#### This will create the SignedAndReputable WDAC policy
+
+```PowerShell
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
+Import-Module .\WDAC-Module.ps1 -Force
+New-ConfigWDAC -Create_Lightly_Managed_WDAC_Policy
+```
+
+<br>
+
+#### This will Create + Deploy the SignedAndReputable WDAC policy on the system
+
+```PowerShell
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
+Import-Module .\WDAC-Module.ps1 -Force
+New-ConfigWDAC -Deploy_Lightly_Managed_WDAC_Policy
+```
+
+<br>
+
+### The WDAC-Module automates the following tasks for Lightly Managed Devices
+
+<br>
+
 Copy the `AllowMicrosoft.xml` example policy from `"C:\Windows\schemas\CodeIntegrity\ExamplePolicies\AllowMicrosoft.xml"` to a different location.
 
 ### Use the command below to **add** the following [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options) to it
