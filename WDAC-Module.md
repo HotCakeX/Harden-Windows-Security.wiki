@@ -39,15 +39,25 @@ New-ConfigWDAC -<Press Tab for auto parameter completion>
 
 ### -Create_AllowMicrosoft_With_Rec_BlockRules
 
-Gets the Microsoft recommended block rules, removes its allow all rules and merges it with AllowMicrosoft default policy. The created file is called `AllowMicrosoftPlusBlockRules.XML`. The Policy doesn't have Audit rule option and uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions). It also uses the following rule options:
+Gets the Microsoft recommended block rules, removes its allow all rules and merges it with AllowMicrosoft default policy.
 
-| Rule option | Description |
+The created file is called `AllowMicrosoftPlusBlockRules.XML`. The Policy doesn't have Audit rule option and uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions). It also uses the following rule options:
+
+<br>
+
+| Rule number | Rule option |
 | ------------- | ------------- |
-|   |  |
-|  |  |
-|   |  |
-|   |  |
-|   |  |
+| 0 | Enabled:UMCI |
+| 2 | Required:WHQL |
+| 5 | Enabled:Inherit Default Policy |
+| 6 | Enabled:Unsigned System Integrity Policy |
+| 9 | Enabled:Advanced Boot Options Menu |
+| 11 | Disabled:Script Enforcement |
+| 12 | Required:Enforce Store Applications |
+| 16 | Enabled:Update Policy No Reboot |
+| 17 | Enabled:Allow Supplemental Policies |
+| 19 | Enabled:Dynamic Code Security |
+| 20 | Enabled:Revoked Expired As Unsigned |
 
 <br>
 
@@ -58,9 +68,10 @@ Used to sign and deploy a WDAC policy.
 
 | Parameter | description |
 | ------------- | ------------- |
-| WDACPolicyPath  | Path to the WDAC Policy XML file that you want to deploy |
-| CertPath | Path to the `.cer` certificate that you want to use to sign the WDAC policy |
-| CertCN  | The installed certificate's common name |
+| (Mandatory) WDACPolicyPath  | Path to the WDAC Policy XML file that you want to deploy |
+| (Mandatory) CertPath | Path to the `.cer` certificate that you want to use to sign the WDAC policy |
+| (Mandatory) CertCN  | The installed certificate's common name |
+| (Optional) SignToolExePath  | Specify the path to `signtool.exe` if it's not available in the default location |
 
 <br>
 
