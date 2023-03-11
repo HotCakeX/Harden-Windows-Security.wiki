@@ -10,33 +10,36 @@
 
 <br>
 
-# Using the PowerShell WDAC-Module (Recommended)
-
-[Module Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module)
-
-### This will create the SignedAndReputable WDAC policy
-
-```PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
-Import-Module .\WDAC-Module.ps1 -Force
-New-ConfigWDAC -Create_Lightly_Managed_WDAC_Policy
-```
+**Choose ***one*** of the 3 methods below**
 
 <br>
 
-### This will Create + Deploy the SignedAndReputable WDAC policy on the system
+## Method 1: Using the PowerShell Module `New-ConfigWDAC` (Recommended)
+
+[Module Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC)
+
+### Get the module ready
 
 ```PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
-Import-Module .\WDAC-Module.ps1 -Force
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/New-ConfigWDAC/New-ConfigWDAC.ps1" -OutFile "New-ConfigWDAC.ps1"
+Import-Module .\New-ConfigWDAC.ps1 -Force
+```
+
+### Create the SignedAndReputable WDAC policy
+
+```PowerShell
+New-ConfigWDAC -Create_Lightly_Managed_WDAC_Policy
+```
+
+### Create + Deploy the SignedAndReputable WDAC policy on the system
+
+```PowerShell
 New-ConfigWDAC -Deploy_Lightly_Managed_WDAC_Policy
 ```
 
 <br>
 
-# Using PowerShell manually
-
-<br>
+## Method 2: Using PowerShell (Manual)
 
 1. Copy the `AllowMicrosoft.xml` example policy from `"C:\Windows\schemas\CodeIntegrity\ExamplePolicies\AllowMicrosoft.xml"` to a different location.
 
@@ -96,7 +99,7 @@ Set-CiPolicyIdInfo -FilePath $AllowMicrosoftPolicyPath -ResetPolicyID
 5. Merge [Microsoft Recommended Block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules) (allow all file rules and audit mode removed), with the Base policy we made earlier, using this command:
 
 ```PowerShell
-Merge-CIPolicy -PolicyPaths .\AllowMicrosoft.xml,MSFTRecommendedBlockRules.XML -OutputFilePath .\Merged.xml
+Merge-CIPolicy -PolicyPaths .\AllowMicrosoft.xml, '.\Microsoft recommended block rules.XML' -OutputFilePath .\SignedAndReputable.xml
 ```
 
 > `.\AllowMicrosoft.xml` [is mentioned first,](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/merge-windows-defender-application-control-policies) so that the merged policy will inherit its info.
@@ -111,16 +114,15 @@ Set-HVCIOptions -Strict -FilePath <Path to Merged.xml>
 
 <br>
 
-7. You can test it at this point by converting it to `.cip` file and deploying it or go to the next step to sign it for the final deployment.
+7. You can test it at this point by deploying it, or go to the next step to sign it for the final deployment.
 
-## Time to cryptographically Sign your WDAC Policy
+### Time to cryptographically Sign your WDAC Policy
 
 [Refer to this page to see how to Sign and deploy the WDAC policy file you created](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)).
 
 <br>
 
-
-# Using WDAC Policy Wizard
+## (Method 3): Using WDAC Policy Wizard (Alternative)
 
 [Download and use](https://webapp-wdac-wizard.azurewebsites.net/) WDAC Policy Wizard. It provides GUI for creating and managing WDAC policy files and makes everything easy. It was created by the Microsoft WDAC feature team as part of an ongoing effort to provide enhancing tooling for professionals leveraging WDAC technologies. It also comes in `.MSIX` format which is awesome.
 
@@ -142,21 +144,21 @@ In the next section, check the box next to this option:
 
 - [x] Merge with Recommended User Mode Block Rules
 
-[___Read more about the logic behind this and Microsoft recommended block rules___](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes#about-microsoft-recommended-block-rules)
+[*Read more about the logic behind this and Microsoft recommended block rules*](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes#about-microsoft-recommended-block-rules)
 
 Select Next and create the policy and `.cip` binary file.
 
 <br>
 
-You can test it at this point by converting it to `.cip` file and deploying it or go to the next step to sign it for the final deployment.
+You can test it at this point by deploying it, or go to the next step to sign it for the final deployment.
 
-## Time to cryptographically Sign your WDAC Policy
+### Time to cryptographically Sign your WDAC Policy
 
 [Refer to this page to see how to Sign and deploy the WDAC policy file you created](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)).
 
 <br>
 
-# Prepare the system for ISG
+## Prepare the system for ISG
 
 In order for ISG to work properly, we need to [run this command](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#enable-the-necessary-services-to-allow-wdac-to-use-the-isg-correctly-on-the-client) in an elevated PowerShell console:
 
@@ -174,7 +176,7 @@ sc.exe config appidsvc start= auto
 
 <br>
 
-# Create supplemental policies to allow more programs
+## Create supplemental policies to allow more programs
 
 [You can use WDAC Policy Wizard](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-supplemental-policy) or PowerShell cmdlets to create supplemental policies.
 
@@ -183,6 +185,7 @@ Using PowerShell, you can [use a command like this](https://learn.microsoft.com/
 ```PowerShell
 New-CIPolicy -FilePath .\SupplementalPolicy.xml -ScanPath 'C:\Folder' -Level PcaCertificate -Fallback FilePublisher, Publisher, SignedVersion, FileName, Hash -UserPEs -MultiplePolicyFormat -UserWriteablePaths
 ```
+
 <br>
 
 Then you have to reset both the PolicyID and BasePolicyID values and also convert it to multi-policy format.
@@ -223,7 +226,7 @@ CITool --refresh
 
 <br>
 
-# Security Considerations
+## Security Considerations
 
 One of the differences between using **ISG in a WDAC policy** vs using **Smart App Control** (which also use ISG) is that WDAC policy + ISG rule option passes along reputation from app installers to the binaries they write to disk, it can over-authorize files in some cases. For example, if the installer launches the app upon completion, any files the app writes during that first run will also be allowed.
 
