@@ -7,7 +7,7 @@ Application control is a crucial line of defense for protecting enterprises give
 # Windows Defender Application Control (WDAC) wiki posts
 
 * [Introduction](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction)
-* [WDAC-Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module)
+* [`New-ConfigWDAC`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC)
 * [WDAC for Lightly Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices)
 * [WDAC for Fully Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)
 * [WDAC for Fully Managed Devices (2nd variant)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices-(2nd-variant))
@@ -31,9 +31,9 @@ You need to [read this official document](https://learn.microsoft.com/en-us/wind
 
 <br>
 
-# WDAC Module
+# `New-ConfigWDAC` Module
 
-### I've created a WDAC module that automates a lot of tasks, [All of the information about it available in here.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module)
+### I've created a WDAC module called `New-ConfigWDAC` that automates a lot of tasks, [All of the information about it available in here.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC)
 
 <br>
 
