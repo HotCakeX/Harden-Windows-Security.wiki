@@ -2,7 +2,7 @@
 
 * Windows Defender Application Control (WDAC)
   - [Introduction](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction)
-  - [WDAC-Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module)
+  - [`New-ConfigWDAC`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC)
   - [WDAC for Lightly Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices)
   - [WDAC for Fully Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)
   - [WDAC for Fully Managed Devices (2nd variant)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices-(2nd-variant))
