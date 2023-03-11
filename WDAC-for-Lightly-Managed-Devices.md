@@ -12,7 +12,7 @@
 
 # Using the PowerShell WDAC-Module (Recommended)
 
-[Module Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction#wdac-module)
+[Module Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module)
 
 ### This will create the SignedAndReputable WDAC policy
 
