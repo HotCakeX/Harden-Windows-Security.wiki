@@ -7,11 +7,12 @@ Application control is a crucial line of defense for protecting enterprises give
 # Windows Defender Application Control (WDAC) wiki posts
 
 * [Introduction](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction)
+* [WDAC-Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module)
 * [WDAC for Lightly Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices)
 * [WDAC for Fully Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)
 * [WDAC for Fully Managed Devices (2nd variant)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices-(2nd-variant))
 * [WDAC Notes](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes)
-* [How to Create and Deploy a Signed WDAC Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
+* [__How to Create and Deploy a Signed WDAC Policy__](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
 
 <br>
 
@@ -32,34 +33,7 @@ You need to [read this official document](https://learn.microsoft.com/en-us/wind
 
 # WDAC Module
 
-#### I've created a WDAC module that automates a lot of tasks, [you can always find it in here.](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/WDAC-Module.ps1)
-
-### How to use it:
-
-```PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
-Import-Module .\WDAC-Module.ps1 -Force
-New-ConfigWDAC -<Press Tab for auto parameter completion>
-```
-
-<br>
-
-### Here is the list of parameters the module supports:
-
-<br>
-
-| Parameter Name  | What it does |
-| ------------- | ------------- |
-| Get_Recommended_Block_Rules  | Creates a WDAC policy file called `Microsoft recommended block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules.md) for [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), with allow all rules removed, no audit mode, uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)  |
-| Get_Recommended_Driver_Block_Rules  | Creates a WDAC policy file called `Microsoft recommended driver block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules.md) for [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules), with allow all rules removed, no audit mode, uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)  |
-| Merge_Both_Block_Rules_With_Allow_Microsoft  | Gets the 2 Microsoft recommended block rules, removes their allow all rules and merges them with AllowMicrosoft default policy. The created file is called `AllowMicrosoftPlusBlockRules.XML`. The Policy doesn't have Audit rule option and uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)  |
-| Install_Latest_Driver_BlockRules  | With the help of PowerShell, uses [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) to deploy the latest version of Microsoft recommended driver block rules |
-| Create_Scheduled_Task_Auto_Driver_BlockRules_Update  | Creates a scheduled task that runs every 7 days to automatically perform the [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) for updating Microsoft recommended driver block rules |
-| Create_WDAC_Policy_From_Audit_Logs  | Creates a WDAC policy using the Audit event logs generated [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)  |
-| Prep_System_For_MSFT_Only_Audit  | Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)  |
-| Create_Lightly_Managed_WDAC_Policy  | Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). Outputs a file called `SignedAndReputable.xml`   |
-| Deploy_Lightly_Managed_WDAC_Policy  | Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). Outputs a file called `SignedAndReputable.xml`, converts it to `.cip` policy binary file deploys it by copying it to `C:\Windows\System32\CodeIntegrity\CiPolicies\Active`  |
-
+### I've created a WDAC module that automates a lot of tasks, [All of the information about it available in here.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module)
 
 <br>
 
