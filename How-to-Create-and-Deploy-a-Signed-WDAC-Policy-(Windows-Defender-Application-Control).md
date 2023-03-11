@@ -250,9 +250,9 @@ The [Personal Information Exchange (.pfx)](https://learn.microsoft.com/en-us/win
 
 <br>
 
-## [Use `-sign_deploy_policy` parameter of my WDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module#-sign_deploy_policy) to easily sign and deploy a WDAC policy.
+## [Uee `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to easily sign and deploy a WDAC policy
 
-__Otherwise keep reading for the manual workflow__
+`New-ConfigWDAC` [module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) with the `-Sign_Deploy_Policy` [parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) can automate the entire process of signing and deploying a signed WDAC policy. **alternatively, keep reading for the manual workflow.**
 
 <br>
 
