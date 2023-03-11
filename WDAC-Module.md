@@ -25,7 +25,7 @@ New-ConfigWDAC -<Press Tab for auto parameter completion>
 | ------------- | ------------- |
 | Get_Recommended_Block_Rules  | Creates a WDAC policy file called `Microsoft recommended block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules.md) for [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), with allow all rules removed, no audit mode, uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)  |
 | Get_Recommended_Driver_Block_Rules  | Creates a WDAC policy file called `Microsoft recommended driver block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules.md) for [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules), with allow all rules removed, no audit mode, uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)  |
-| Create_AllowMicrosoft_With_Rec_BlockRules  | Gets the Microsoft recommended block rules, remove its allow all rules and merges it with AllowMicrosoft default policy. The created file is called `AllowMicrosoftPlusBlockRules.XML`. The Policy doesn't have Audit rule option and uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)  |
+| Create_AllowMicrosoft_With_Rec_BlockRules  | Gets the Microsoft recommended block rules, removes its allow all rules and merges it with AllowMicrosoft default policy. The created file is called `AllowMicrosoftPlusBlockRules.XML`. The Policy doesn't have Audit rule option and uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)  |
 | Deploy_AllowMicrosoft_With_Rec_BlockRules | Deploys the AllowMicrosoftPlusBlockRules policy |
 | Deploy_Latest_Driver_BlockRules  | With the help of PowerShell, uses [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) to deploy the latest version of Microsoft recommended driver block rules |
 | Create_Scheduled_Task_Auto_Driver_BlockRules_Update  | Creates a scheduled task that runs every 7 days to automatically perform the [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) for updating Microsoft recommended driver block rules |
@@ -33,13 +33,38 @@ New-ConfigWDAC -<Press Tab for auto parameter completion>
 | Prep_System_For_MSFT_Only_Audit  | Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)  |
 | Create_Lightly_Managed_WDAC_Policy  | Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). Outputs a file called `SignedAndReputable.xml`   |
 | Deploy_Lightly_Managed_WDAC_Policy  | Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). Outputs a file called `SignedAndReputable.xml`, converts it to `.cip` policy binary file deploys it by copying it to `C:\Windows\System32\CodeIntegrity\CiPolicies\Active`  |
-| Sign_Deploy_Policy | Signs and Deploys a WDAC policy - Needs 3 mandatory arguments: `$WDACPolicyPath`,`$CertPath`,`$CertCN` and Accepts 1 optional argument `$SignToolExePath` |
+| Sign_Deploy_Policy | [Signs and Deploys a WDAC policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)) - Needs 3 mandatory arguments: `$WDACPolicyPath`,`$CertPath`,`$CertCN` and Accepts 1 optional argument `$SignToolExePath` |
 
 <h2><br></h2>
 
+### -Create_AllowMicrosoft_With_Rec_BlockRules
+
+Gets the Microsoft recommended block rules, removes its allow all rules and merges it with AllowMicrosoft default policy. The created file is called `AllowMicrosoftPlusBlockRules.XML`. The Policy doesn't have Audit rule option and uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions). It also uses the following rule options:
+
+| Rule option | Description |
+| ------------- | ------------- |
+|   |  |
+|  |  |
+|   |  |
+|   |  |
+|   |  |
+
+<br>
+
 ### -Sign_Deploy_Policy
 
-Used to sign and deploy a WDAC policy. You can use it in 2 different ways.
+Used to sign and deploy a WDAC policy.
+
+
+| Parameter | description |
+| ------------- | ------------- |
+| WDACPolicyPath  | Path to the WDAC Policy XML file that you want to deploy |
+| CertPath | Path to the `.cer` certificate that you want to use to sign the WDAC policy |
+| CertCN  | The installed certificate's common name |
+
+<br>
+
+##### You can use it in 2 different ways:
 
 1. If Windows SDK Signing Tools for Desktop Apps components is installed in the default location `C:\Program Files (x86)\Windows Kits`
 
@@ -57,7 +82,7 @@ New-ConfigWDAC -Sign_Policy -WDACPolicyPath <Path To WDAC Policy XML> -CertPath 
 
 <br>
 
-All of the arguments must be type string, so enclose them in single or double quotes, __unless__ you intend to supply the values for each parameter separately like this (even if the values include spaces):
+All of the arguments must be type string, so enclose them in single or double quotes, __unless__ you intend to supply the values for each parameter separately like this (works even if the values include spaces):
 
 ```PowerShell
 PS C:\Users\Admin\Desktop> New-ConfigWDAC -Sign_Policy
