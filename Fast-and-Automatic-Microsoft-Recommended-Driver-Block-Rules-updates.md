@@ -20,13 +20,13 @@ Remove-Item .\VulnerableDriverBlockList.zip -Force
 
 <br>
 
-### You can use the WDAC Module I created to create a scheduled task in Windows that will **automatically** run the script above every 7 days.
+## Use the `New-ConfigWDAC` Module
 
-##### [Module info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction#wdac-module)
+You can [use the `New-ConfigWDAC` Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) to create a scheduled task in Windows that will **automatically** run the script above every 7 days.
 
 ```PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
-Import-Module .\WDAC-Module.ps1 -Force
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/New-ConfigWDAC/New-ConfigWDAC.ps1" -OutFile "New-ConfigWDAC.ps1"
+Import-Module .\New-ConfigWDAC.ps1 -Force
 New-ConfigWDAC -Create_Scheduled_Task_Auto_Driver_BlockRules_Update
 ```
 
