@@ -6,11 +6,11 @@
 
 * Since this scenario includes using explicit Allow rules for files and certificates/singers, there is no need to use/include [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) or [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), because anything not allowed by the policies we are going to make are automatically denied/blocked.
 
-* [We use WDAC-Module to automate most of the tasks.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module)
+* [We use `New-ConfigWDAC` Module to automate most of the tasks.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC)
 
 <br>
 
-# Prepare a Virtual Machine
+## Prepare a Virtual Machine
 
 Install Hyper-V role from optional Windows features if you haven't already.
 
@@ -24,7 +24,7 @@ Install Hyper-V role from optional Windows features if you haven't already.
 
 <br>
 
-# Prepare a Base policy
+## Prepare a Base policy
 
 * Copy the `AllowMicrosoft.xml` [example policy](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies) located in `%OSDrive%\Windows\schemas\CodeIntegrity\ExamplePolicies\AllowMicrosoft.xml`, to another location like desktop.
 
@@ -36,17 +36,19 @@ Install Hyper-V role from optional Windows features if you haven't already.
 
 * Restart the system to activate it.
 
-#### Run this PowerShell command to automate all of the steps above
+### Use the `New-ConfigWDAC` Module to automate all of the steps above
 
 ```PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
-Import-Module .\WDAC-Module.ps1 -Force
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/New-ConfigWDAC/New-ConfigWDAC.ps1" -OutFile "New-ConfigWDAC.ps1"
+Import-Module .\New-ConfigWDAC.ps1 -Force
 New-ConfigWDAC -Prep_System_For_MSFT_Only_Audit
 ```
 
 <br>
 
-After restarting the VM, Install all of the programs that you want to create trust for in the VM. These are the programs that you want to allow to run and be installed on the target system once you've deployed the WDAC policy.
+## Generate Audit event logs on the system
+
+Install all of the programs that you want to allow in the WDAC policy, on the VM. These are the programs that you want to allow to run and be installed on the target system once you've deployed the WDAC policy.
 
 Installing 3rd party non-Microsoft programs, while `AllowMicrosoft` policy in Audit mode is deployed on the VM, generates event logs for each of the programs and their files. These event logs are exactly what we need to identify and create Allow rules for the detected files.
 
@@ -54,20 +56,19 @@ Installing 3rd party non-Microsoft programs, while `AllowMicrosoft` policy in Au
 
 <br>
 
-# Generate supplemental policy
+## Generate supplemental policy from the Audit event logs
 
-Use [WDAC-Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module) with the following parameter:
+Use [`New-ConfigWDAC` Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) with the following parameter:
 
 ```PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
-Import-Module .\WDAC-Module.ps1 -Force
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/New-ConfigWDAC/New-ConfigWDAC.ps1" -OutFile "New-ConfigWDAC.ps1"
+Import-Module .\New-ConfigWDAC.ps1 -Force
 New-ConfigWDAC -Create_WDAC_Policy_From_Audit_Logs
 ```
 
 <br>
 
 It will automate the following tasks for you:
-
 
 * Creates a working directory called "WDAC" in the current User's folder and copies `AllowMicrosoft.xml` file from `C:\Windows\schemas\CodeIntegrity\ExamplePolicies\` to "WDAC" folder, then resets its policy ID.
 
@@ -82,7 +83,7 @@ It will automate the following tasks for you:
 
 <br>
 
-# Files in the WDAC folder:
+## Files in the WDAC folder
 
 ### Important files
 
@@ -109,7 +110,7 @@ So, after deploying the `AllowMicrosoft` and `SupplementalPolicy` on a system, o
 
 <br>
 
-# Deploy the WDAC policy
+## Deploy the WDAC policy
 
 **You must Sign the WDAC policy** if you want to deploy it on a system where user has Administrator privileges because an Administrator can easily disable and/or delete the WDAC policy that you deployed.
 
@@ -117,9 +118,6 @@ Even if you are deploying it on systems where users only have Standard privilege
 
 [**Refer to this Wiki page for all the information about how to Sign and Deploy a Signed WDAC policy.**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
 
-Once you have your `.cip` policy binary files, you can deploy all of them (Base policy and supplemental policies) at once by copying them to `C:\Windows\System32\CodeIntegrity\CiPolicies\Active` or use [other deployment methods explained in the Microsoft documents.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control-deployment-guide)
+Once you have your `.cip` policy binary files, you can [deploy](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control-deployment-guide) all of them (Base policy and supplemental policies) at once.
 
 <br>
-
-
-
