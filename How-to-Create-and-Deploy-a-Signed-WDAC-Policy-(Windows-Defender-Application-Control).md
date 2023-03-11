@@ -250,6 +250,12 @@ The [Personal Information Exchange (.pfx)](https://learn.microsoft.com/en-us/win
 
 <br>
 
+## [Use `-sign_deploy_policy` parameter of my WDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module#-sign_deploy_policy) to easily sign and deploy a WDAC policy.
+
+__Otherwise keep reading for the manual workflow__
+
+<br>
+
 Assuming you put the `.cer` certificate file called `WDACSigning.cer` and the `.xml` WDAC policy file called `policy.xml` in the same directory, run this in PowerShell ([Following Microsoft's guide](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-signed-policies-to-protect-windows-defender-application-control-against-tampering#verify-and-deploy-the-signed-policy)):
 
 <br>
