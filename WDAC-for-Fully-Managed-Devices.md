@@ -6,7 +6,7 @@
 
 * Since this scenario includes using explicit Allow rules for files and certificates/singers, there is no need to use/include [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) or [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), because anything not allowed by the policies we are going to make are automatically denied/blocked.
 
-* [We use WDAC-Module to automate most of the tasks.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction#wdac-module)
+* [We use WDAC-Module to automate most of the tasks.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module)
 
 <br>
 
@@ -56,7 +56,7 @@ Installing 3rd party non-Microsoft programs, while `AllowMicrosoft` policy in Au
 
 # Generate supplemental policy
 
-Use [WDAC-Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction#wdac-module) with the following parameter:
+Use [WDAC-Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Module) with the following parameter:
 
 ```PowerShell
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
