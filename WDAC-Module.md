@@ -2,6 +2,10 @@
 
 #### I've created a WDAC module that automates a lot of tasks, [you can always find it in here.](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/WDAC-Module.ps1)
 
+* ___[Requires PowerShell 7.3.3 and above](https://github.com/PowerShell/PowerShell/releases)___
+
+<br>
+
 ### How to use it
 
 ```PowerShell
