@@ -1,6 +1,6 @@
-# WDAC (Windows Defender Application Control) Module
+# `New-ConfigWDAC` (Windows Defender Application Control) Module
 
-#### I've created a WDAC module that automates a lot of tasks, [you can always find it in here.](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/WDAC-Module.ps1)
+#### I've created a WDAC module called `New-ConfigWDAC` that automates a lot of tasks, [you can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/New-ConfigWDAC/New-ConfigWDAC.ps1) and [PowerShell Gallery](https://www.powershellgallery.com/packages/New-ConfigWDAC).
 
 * ___[Requires PowerShell 7.3.3 and above](https://github.com/PowerShell/PowerShell/releases)___
 
@@ -8,10 +8,19 @@
 
 ### How to use it
 
+#### Using PowerShell Gallery's source
+
+```PowerShell
+Install-Module -Name New-ConfigWDAC -Force
+New-ConfigWDAC -<Press Tab for auto parameter completion>
+```
+
+#### Using GitHub repository's source:
+
 ```PowerShell
 Set-ExecutionPolicy Bypass -Scope Process -Force
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/WDAC-Module.ps1" -OutFile "WDAC-Module.ps1"
-Import-Module .\WDAC-Module.ps1 -Force
+Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/New-ConfigWDAC/New-ConfigWDAC.ps1" -OutFile "New-ConfigWDAC.ps1"
+Import-Module .\New-ConfigWDAC.ps1 -Force
 New-ConfigWDAC -<Press Tab for auto parameter completion>
 ```
 
