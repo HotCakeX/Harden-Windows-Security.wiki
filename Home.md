@@ -1,9 +1,8 @@
-### Welcome to the Harden-Windows-Security wiki!
-
+# Welcome to the Harden-Windows-Security wiki
 
 <br>
 
-# Table of contents
+## Table of contents
 
 * Windows Defender Application Control (WDAC)
   - [Introduction](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction)
@@ -22,6 +21,3 @@
 * [Hyper V](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Hyper-V)
 * [Overrides for Microsoft Security Baseline](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Overrides-for-Microsoft-Security-Baseline)
 <br>
-
-
-
