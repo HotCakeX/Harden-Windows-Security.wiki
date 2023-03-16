@@ -166,5 +166,5 @@ Create a supplementary policy - Needs 4 mandatory arguments:
 
 * `ScanLocation`(String)
 * `BasePolicyPath`(String)
-* `SuppPolicyName`(String)
-* `DeploySuppPolicy`(Boolean - $True/$False)
+* `SuppPolicyName`(String) - Choose a custom name for your Supplemental policy.
+* `DeploySuppPolicy`(Boolean - $True/$False) - enter $True if you want to deploy it right away, enter $false if you want to deploy it manually.
