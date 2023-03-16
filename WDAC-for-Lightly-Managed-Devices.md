@@ -28,13 +28,13 @@ Import-Module .\New-ConfigWDAC.ps1 -Force
 ### Create the SignedAndReputable WDAC policy
 
 ```PowerShell
-New-ConfigWDAC -Create_Lightly_Managed_WDAC_Policy
+New-ConfigWDAC -Make_Lightly_Managed_Policy
 ```
 
 ### Create + Deploy the SignedAndReputable WDAC policy on the system
 
 ```PowerShell
-New-ConfigWDAC -Deploy_Lightly_Managed_WDAC_Policy
+New-ConfigWDAC -Deploy_Lightly_Managed_Policy
 ```
 
 <br>
@@ -177,6 +177,14 @@ sc.exe config appidsvc start= auto
 <br>
 
 ## Create supplemental policies to allow more programs
+
+### [Use `New-ConfigWDAC` module to create supplemental policy](New-ConfigWDAC):
+
+```PowerShell
+New-ConfigWDAC -Make_SupplementalPolicy -ScanLocation <Path to directory for scan> -BasePolicyPath <Path to base policy> -SuppPolicyName <custom name> -DeploySuppPolicy <$True/$False>
+```
+
+<br>
 
 [You can use WDAC Policy Wizard](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-supplemental-policy) or PowerShell cmdlets to create supplemental policies.
 
