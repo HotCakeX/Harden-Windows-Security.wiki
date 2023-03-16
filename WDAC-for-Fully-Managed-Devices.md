@@ -36,7 +36,7 @@ Install Hyper-V role from optional Windows features if you haven't already.
 
 * Restart the system to activate it.
 
-### Use the `New-ConfigWDAC` Module to automate all of the steps above
+### [Use the `New-ConfigWDAC` Module to automate all of the steps above](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-prep_system_for_msft_only_audit)
 
 ```PowerShell
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/New-ConfigWDAC/New-ConfigWDAC.ps1" -OutFile "New-ConfigWDAC.ps1"
@@ -63,7 +63,7 @@ Use [`New-ConfigWDAC` Module](https://github.com/HotCakeX/Harden-Windows-Securit
 ```PowerShell
 Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/New-ConfigWDAC/New-ConfigWDAC.ps1" -OutFile "New-ConfigWDAC.ps1"
 Import-Module .\New-ConfigWDAC.ps1 -Force
-New-ConfigWDAC -Create_WDAC_Policy_From_Audit_Logs
+New-ConfigWDAC -MakePolicy_From_AuditLogs
 ```
 
 <br>
