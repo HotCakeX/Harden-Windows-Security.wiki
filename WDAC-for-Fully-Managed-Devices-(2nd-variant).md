@@ -19,7 +19,7 @@ In the file explorer's search bar, type `.7z`, if you find any files with that e
 Assuming the `installers` folder is located in `C:\` drive, run this PowerShell command:
 
 ```PowerShell
-New-CIPolicy -FilePath .\Policy_LeafCertificate_FallBack_SignedVersion_FileName_FilePublisher_Hash.xml -ScanPath "C:\installers" -Level LeafCertificate -Fallback SignedVersion, FileName, FilePublisher, Hash -UserPEs -MultiplePolicyFormat -UserWriteablePaths
+New-CIPolicy -FilePath .\SupplementalPolicy.xml -ScanPath "C:\installers" -Level PcaCertificate -Fallback FilePublisher, Publisher, SignedVersion, FileName, Hash -UserPEs -MultiplePolicyFormat -UserWriteablePaths
 ```
 
 It can take anywhere between few seconds to few minutes depending on the number of installers and extracted files the cmdlet needs to scan.
@@ -32,10 +32,10 @@ Copy the `AllowMicrosoft.xml` example policy located in `%OSDrive%\Windows\schem
 
 <br>
 
-Run this [PowerShell comand to merge](https://learn.microsoft.com/en-us/powershell/module/configci/merge-cipolicy) it with the policy file we created for application installers:
+Run this [PowerShell command to merge](https://learn.microsoft.com/en-us/powershell/module/configci/merge-cipolicy) it with the policy file we created for application installers:
 
 ```PowerShell
-Merge-CIPolicy -PolicyPaths <Path to AllowMicrosoft.xml policy file>, <Path to Policy_LeafCertificate_FallBack_SignedVersion_FileName_FilePublisher_Hash.xml policy file> -OutputFilePath .\FinalPolicy.xml
+Merge-CIPolicy -PolicyPaths <Path to AllowMicrosoft.xml policy file>, <Path to .\SupplementalPolicy.xml policy file> -OutputFilePath .\FinalPolicy.xml
 ```
 
 <br>
