@@ -252,7 +252,7 @@ The [Personal Information Exchange (.pfx)](https://learn.microsoft.com/en-us/win
 
 ## [Uee `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to easily sign and deploy a WDAC policy
 
-`New-ConfigWDAC` [module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) with the `-Sign_Deploy_Policy` [parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) can automate the entire process of signing and deploying a signed WDAC policy. **alternatively, keep reading for the manual workflow.**
+### `New-ConfigWDAC` [module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) with the `-Sign_Deploy_Policy` [parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) can automate the entire process of signing and deploying a signed WDAC policy. **alternatively, keep on reading for the manual workflow.**
 
 <br>
 
@@ -269,6 +269,8 @@ Add-SignerRule -FilePath .\policy.xml -CertificatePath .\WDACSigning.cer -Update
 <br>
 
 * Make sure you **add** the `-Supplemental` parameter to the command above when signing a base WDAC policy that is going to have supplemental policies later on. That parameter can only be used for a base policy.
+
+* **Using `-Supplemental` parameter with `Add-SignerRule` cmdlet on a Supplemental policy will cause boot failure after deploying it, because that parameter should only be used when adding singer rules to a base policy.**
 
 <br>
 
