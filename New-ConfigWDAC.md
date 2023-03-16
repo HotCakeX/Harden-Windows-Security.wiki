@@ -1,21 +1,21 @@
 # `New-ConfigWDAC` (Windows Defender Application Control) Module
 
-#### I've created a WDAC module called `New-ConfigWDAC` that automates a lot of tasks, [you can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/New-ConfigWDAC/New-ConfigWDAC.ps1) and [PowerShell Gallery](https://www.powershellgallery.com/packages/New-ConfigWDAC).
+ I've created a WDAC module called `New-ConfigWDAC` that automates a lot of tasks, [you can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/New-ConfigWDAC/New-ConfigWDAC.ps1) and [PowerShell Gallery](https://www.powershellgallery.com/packages/New-ConfigWDAC).
 
 * ___[Requires PowerShell 7.3.3 and above](https://github.com/PowerShell/PowerShell/releases)___
 
 <br>
 
-### How to use it
+## How to use it
 
-#### Using PowerShell Gallery's source
+### Using PowerShell Gallery's source (recommended)
 
 ```PowerShell
 Install-Module -Name New-ConfigWDAC -Force
 New-ConfigWDAC -<Press Tab for auto parameter completion>
 ```
 
-#### Using GitHub repository's source:
+### Using GitHub repository's source
 
 ```PowerShell
 Set-ExecutionPolicy Bypass -Scope Process -Force
@@ -26,31 +26,23 @@ New-ConfigWDAC -<Press Tab for auto parameter completion>
 
 <br>
 
-### Here is the list of parameters the module supports
+## Here is the list of parameters the module supports
 
-<br>
+### -Get_Recommended_Block_Rules
 
-| Parameter Name  | What it does |
-| ------------- | ------------- |
-| Get_Recommended_Block_Rules  | Creates a WDAC policy file called `Microsoft recommended block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules.md) for [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), with allow all rules removed, no audit mode, uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)  |
-| Get_Recommended_Driver_Block_Rules  | Creates a WDAC policy file called `Microsoft recommended driver block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules.md) for [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules), with allow all rules removed, no audit mode, uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)  |
-| Create_AllowMicrosoft_With_Rec_BlockRules  | Gets the Microsoft recommended block rules, removes its allow all rules and merges it with AllowMicrosoft default policy. The created file is called `AllowMicrosoftPlusBlockRules.XML`. The Policy doesn't have Audit rule option and uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)  |
-| Deploy_AllowMicrosoft_With_Rec_BlockRules | Deploys the AllowMicrosoftPlusBlockRules policy |
-| Deploy_Latest_Driver_BlockRules  | With the help of PowerShell, uses [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) to deploy the latest version of Microsoft recommended driver block rules |
-| Create_Scheduled_Task_Auto_Driver_BlockRules_Update  | Creates a scheduled task that runs every 7 days to automatically perform the [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) for updating Microsoft recommended driver block rules |
-| Create_WDAC_Policy_From_Audit_Logs  | Creates a WDAC policy using the Audit event logs generated [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)  |
-| Prep_System_For_MSFT_Only_Audit  | Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)  |
-| Create_Lightly_Managed_WDAC_Policy  | Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). Outputs a file called `SignedAndReputable.xml`   |
-| Deploy_Lightly_Managed_WDAC_Policy  | Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). Outputs a file called `SignedAndReputable.xml`, converts it to `.cip` policy binary file deploys it by copying it to `C:\Windows\System32\CodeIntegrity\CiPolicies\Active`  |
-| Sign_Deploy_Policy | [Signs and Deploys a WDAC policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)) - Needs 3 mandatory arguments: `$WDACPolicyPath`,`$CertPath`,`$CertCN` and Accepts 1 optional argument `$SignToolExePath` |
+Creates a WDAC policy file called `Microsoft recommended block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules.md) for [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), with allow all rules removed, no audit mode, uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)
 
 <h2><br></h2>
 
-### -Create_AllowMicrosoft_With_Rec_BlockRules
+### -Get_Recommended_Driver_Block_Rules
 
-Gets the Microsoft recommended block rules, removes its allow all rules and merges it with AllowMicrosoft default policy.
+Creates a WDAC policy file called `Microsoft recommended driver block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules.md) for [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules), with allow all rules removed, no audit mode, uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)
 
-The created file is called `AllowMicrosoftPlusBlockRules.XML`. The Policy doesn't have Audit rule option and uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions). It also uses the following rule options:
+<h2><br></h2>
+
+### -MakeAllowMicrosoft_With_RecBlockRules
+
+Gets the Microsoft recommended block rules, removes its allow all rules and merges it with AllowMicrosoft default policy. The created file is called `AllowMicrosoftPlusBlockRules.XML`. The Policy doesn't have Audit rule option and uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions), it uses the following rule options:
 
 <br>
 
@@ -68,12 +60,64 @@ The created file is called `AllowMicrosoftPlusBlockRules.XML`. The Policy doesn'
 | 19 | Enabled:Dynamic Code Security |
 | 20 | Enabled:Revoked Expired As Unsigned |
 
-<br>
+<h2><br></h2>
+
+### -Deploy_AllowMicrosoft_With_Rec_BlockRules
+
+Deploys the AllowMicrosoftPlusBlockRules policy.
+
+<h2><br></h2>
+
+### -Deploy_Latest_Driver_BlockRules
+
+With the help of PowerShell, uses [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) to deploy the latest version of Microsoft recommended driver block rules.
+
+<h2><br></h2>
+
+### -Make_Scheduled_Task_Auto_Driver_BlockRules_Update
+
+Creates a scheduled task that runs every 7 days to automatically perform the [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) for updating Microsoft recommended driver block rules.
+
+<h2><br></h2>
+
+### -MakePolicy_From_AuditLogs
+
+Creates a WDAC policy using the Audit event logs generated [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices).
+
+<h2><br></h2>
+
+### -Prep_System_For_MSFT_Only_Audit
+
+Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices),
+
+<h2><br></h2>
+
+### -Make_Lightly_Managed_Policy
+
+Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). Outputs a file called `SignedAndReputable.xml`
+
+<h2><br></h2>
+
+### -Deploy_Lightly_Managed_Policy
+
+Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). Outputs a file called `SignedAndReputable.xml`, converts it to `.cip` policy binary file and deploys it by copying it to `C:\Windows\System32\CodeIntegrity\CiPolicies\Active`.
+
+<h2><br></h2>
 
 ### -Sign_Deploy_Policy
 
-Used to sign and deploy a WDAC policy.
+[Signs and Deploys a WDAC policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)) - Needs 4 mandatory arguments:
 
+* `$WDACPolicyPath`(String)
+* `$CertPath`(String)
+* `$CertCN`(String)
+* `$IsSupplemental`(Boolean - $True/$False)
+
+and Accepts 1 optional argument:
+
+* `$SignToolExePath`(String)
+
+Used to sign and deploy a WDAC policy.
 
 | Parameter | description |
 | ------------- | ------------- |
@@ -84,7 +128,7 @@ Used to sign and deploy a WDAC policy.
 
 <br>
 
-##### You can use it in 2 different ways:
+#### You can use it in 2 different ways
 
 1. If Windows SDK Signing Tools for Desktop Apps components is installed in the default location `C:\Program Files (x86)\Windows Kits`
 
@@ -113,3 +157,14 @@ WDACPolicyPath: C:\Users\Admin\Desktop\test Signing\AllowMicrosoftPlusBlockRules
 CertPath: C:\Users\Admin\Desktop\test Signing\Certificate.cer
 CertCN: WDACSigning
 ```
+
+<h2><br></h2>
+
+### -Make_SupplementalPolicy
+
+Create a supplementary policy - Needs 4 mandatory arguments:
+
+* `ScanLocation`(String)
+* `BasePolicyPath`(String)
+* `SuppPolicyName`(String)
+* `DeploySuppPolicy`(Boolean - $True/$False)
