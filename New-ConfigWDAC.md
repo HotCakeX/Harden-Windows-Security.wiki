@@ -117,15 +117,6 @@ and Accepts 1 optional argument:
 
 * `$SignToolExePath`(String)
 
-Used to sign and deploy a WDAC policy.
-
-| Parameter | description |
-| ------------- | ------------- |
-| (Mandatory) WDACPolicyPath  | Path to the WDAC Policy XML file that you want to deploy |
-| (Mandatory) CertPath | Path to the `.cer` certificate that you want to use to sign the WDAC policy |
-| (Mandatory) CertCN  | The installed certificate's common name |
-| (Optional) SignToolExePath  | Specify the path to `signtool.exe` if it's not available in the default location |
-
 <br>
 
 #### You can use it in 2 different ways
