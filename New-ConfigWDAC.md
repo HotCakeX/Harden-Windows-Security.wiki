@@ -235,7 +235,7 @@ Requires 3 mandatory parameters:
 * `-PolicyPaths <String[]`
   * Path to XML files of the currently deployed policies that you want to remove, can be multiple.
 * `[-SignToolPath <String>]`
-  * Works like above.
+  * [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
 * `-CertCN <String>`
   * Commom name of the certificate used to sign the deployed WDAC policies.
 
