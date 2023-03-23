@@ -1,6 +1,6 @@
 # `New-ConfigWDAC` (Windows Defender Application Control) Module
 
- I've created an advanced PowerShell module called `New-ConfigWDAC` that automates a lot of tasks related to Windows Defender Application Control, [you can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/New-ConfigWDAC/New-ConfigWDAC.ps1) and [PowerShell Gallery](https://www.powershellgallery.com/packages/New-ConfigWDAC).
+An advanced PowerShell module called `New-ConfigWDAC` that automates a lot of tasks related to Windows Defender Application Control, [you can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/New-ConfigWDAC/New-ConfigWDAC.ps1) and [PowerShell Gallery](https://www.powershellgallery.com/packages/New-ConfigWDAC).
 
 * ___[Requires PowerShell 7.3.3 and above](https://github.com/PowerShell/PowerShell/releases)___
 
@@ -22,35 +22,35 @@ New-ConfigWDAC -<Press Tab for auto parameter completion>
 ### SYNTAX
 
 ```powershell
-    New-ConfigWDAC [[-Get_RecommendedBlockRules]] [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-Get_RecommendedBlockRules]] 
     
-    New-ConfigWDAC [[-Get_RecommendedDriverBlockRules]] [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-Get_RecommendedDriverBlockRules]] 
     
-    New-ConfigWDAC [[-Make_AllowMSFT_WithReccBlockRules]] [-Deployit] [-TestMode] [-RequireEVSigners] [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-Make_AllowMSFT_WithReccBlockRules]] [-Deployit] [-TestMode] [-RequireEVSigners] 
     
-    New-ConfigWDAC [[-Deploy_LatestDriverBlockRules]] [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-Deploy_LatestDriverBlockRules]] 
     
-    New-ConfigWDAC [[-Make_ScheduledTask_AutoUpdate_DriverBlockRules]] [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-Make_ScheduledTask_AutoUpdate_DriverBlockRules]] 
     
-    New-ConfigWDAC [[-Make_PolicyFromAuditLogs]] [-Deployit] [-TestMode] [-RequireEVSigners] [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-Make_PolicyFromAuditLogs]] [-Deployit] [-TestMode] [-RequireEVSigners] 
     
-    New-ConfigWDAC [[-Prep_SystemFor_MSFTOnlyAudit]] [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-Prep_SystemFor_MSFTOnlyAudit]] 
     
-    New-ConfigWDAC [[-Make_LightlyManagedPolicy]] [-Deployit] [-TestMode] [-RequireEVSigners] [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-Make_LightlyManagedPolicy]] [-Deployit] [-TestMode] [-RequireEVSigners] 
     
-    New-ConfigWDAC [[-ListActivePolicies]] [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-ListActivePolicies]] 
     
-    New-ConfigWDAC [[-VerifyWDACStatus]] [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-VerifyWDACStatus]] 
     
-    New-ConfigWDAC [[-Sign_Deploy_Policy]] -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-Sign_Deploy_Policy]] -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> 
     
-    New-ConfigWDAC [[-Make_SupplementalPolicy]] -ScanLocation <String> -SuppPolicyName <String> [-Deployit] -PolicyPaths <String[]> [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-Make_SupplementalPolicy]] -ScanLocation <String> -SuppPolicyName <String> [-Deployit] -PolicyPaths <String[]> 
     
-    New-ConfigWDAC [[-RemoveSignedPolicy]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-RemoveSignedPolicy]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> 
     
-    New-ConfigWDAC [[-AfterRebootRemoval]] -PolicyPaths <String[]> [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-AfterRebootRemoval]] -PolicyPaths <String[]> 
     
-    New-ConfigWDAC [[-RemoveUNsignedPolicy]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>] [-WhatIf] [-Confirm] [<CommonParameters>]
+    New-ConfigWDAC [[-RemoveUNsignedPolicy]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>] 
     
     
 REMARKS
@@ -65,19 +65,19 @@ REMARKS
 
 ### -Get_RecommendedBlockRules
 
-Creates a WDAC policy file called `Microsoft recommended block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules.md) for [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), with allow all rules removed, no audit mode, uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)
+Creates a WDAC policy file called `Microsoft recommended block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules.md) for [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), with "AllowAll" rules and audit mode rule option removed. Also set [HVCI to strict](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
 
 <h2><br></h2>
 
 ### -Get_RecommendedDriverBlockRules
 
-Creates a WDAC policy file called `Microsoft recommended driver block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules.md) for [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules), with allow all rules removed, no audit mode, uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)
+Creates a WDAC policy file called `Microsoft recommended driver block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules.md) for [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules), with "AllowAll" rules and audit mode rule option removed. Also set [HVCI to strict](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
 
 <h2><br></h2>
 
 ### -Make_AllowMSFT_WithReccBlockRules
 
-Gets the Microsoft recommended block rules, removes its allow all rules and merges it with AllowMicrosoft default policy. The created file is called `AllowMicrosoftPlusBlockRules.XML`. The Policy doesn't have Audit rule option and uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions), it uses the following rule options:
+Calls the `-Get_RecommendedBlockRules` parameter to get the Microsoft recommended block rules, and merges them with `AllowMicrosoft default policy`. The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) and has the following [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
 
 <br>
 
@@ -96,7 +96,14 @@ Gets the Microsoft recommended block rules, removes its allow all rules and merg
 
 <br>
 
-It has 3 optional parameters:
+#### The outputs of the parameter are:
+
+* `AllowMicrosoftPlusBlockRules.XML` policy file
+* `{GUID}.cip` for the policy above
+
+<br>
+
+#### It has 3 optional parameters:
 
 * `[-Deployit]`
   - When used, it will automatically deploy the `AllowMicrosoftPlusBlockRules` policy after creation.
@@ -113,7 +120,7 @@ It has 3 optional parameters:
 
 ### -Deploy_LatestDriverBlockRules
 
-With the help of PowerShell, uses [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) to deploy the latest version of Microsoft recommended driver block rules.
+With the help of PowerShell, uses [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) to deploy the latest version of [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules).
 
 <h2><br></h2>
 
