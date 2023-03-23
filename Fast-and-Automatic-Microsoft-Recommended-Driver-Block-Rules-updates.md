@@ -6,34 +6,32 @@
 
 [This is the GitHub source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules.md) for the XML content shown on the Microsoft document website. You can see when the last time it was changed was, read the change history and commit messages. The script below **automates** the required [steps explained on the document](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) to download and deploy the recommended driver block rules. Make sure you are using the latest version of Windows.
 
-## Use the `New-ConfigWDAC` Module
+## Use the [`New-ConfigWDAC`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_scheduledtask_autoupdate_driverblockrules) Module
 
 You can [use the `New-ConfigWDAC` Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) to create a scheduled task in Windows that will **automatically** run the script below every 7 days.
 
 ```PowerShell
 Install-Module -Name New-ConfigWDAC -Force
-New-ConfigWDAC -Make_Scheduled_Task_Auto_Driver_BlockRules_Update
+New-ConfigWDAC -Make_ScheduledTask_AutoUpdate_DriverBlockRules
 ```
 
-<h2><br></h2>
-
+<details>
+<summary>The script</summary>
 
 ```PowerShell
-try { 
+try {
     Invoke-WebRequest -Uri "https://aka.ms/VulnerableDriverBlockList" -OutFile VulnerableDriverBlockList.zip -ErrorAction Stop
 }
-catch {
-    exit 
-}
+catch
+{ exit }
 Expand-Archive .\VulnerableDriverBlockList.zip -DestinationPath "VulnerableDriverBlockList" -Force
 Rename-Item .\VulnerableDriverBlockList\SiPolicy_Enforced.p7b -NewName "SiPolicy.p7b" -Force
-Copy-Item .\VulnerableDriverBlockList\SiPolicy.p7b -Destination "C:\Windows\System32\CodeIntegrity"
-$job = Start-Job -Name "Job1" -ScriptBlock { citool --refresh }
-Start-Sleep -s 15
-Stop-Job $job
+Copy-Item .\VulnerableDriverBlockList\SiPolicy.p7b -Destination "C:\Windows\System32\CodeIntegrity"; citool --refresh -json
 Remove-Item .\VulnerableDriverBlockList -Recurse -Force
 Remove-Item .\VulnerableDriverBlockList.zip -Force
 ```
+
+</details>
 
 <br>
 
