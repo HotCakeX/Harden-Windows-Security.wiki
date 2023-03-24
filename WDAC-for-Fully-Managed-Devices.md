@@ -4,9 +4,9 @@
 
 * This page helps you create and deploy a WDAC policy for fully managed devices using Event Viewer audit logs. [***There are more ways to do this.***](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-policy-for-fully-managed-devices) Devices can either be centrally managed via MDM, Intune etc. or they can be home devices, devices that are private and don't belong to any organization, or the computer of someone that you want to keep 100% safe and secure [so that even the device's owner can't willingly or forcefully compromise themselves,](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)) the possibilities are endless.
 
-* Since this scenario includes using explicit Allow rules for files and certificates/singers, there is no need to use/include [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) or [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), because anything not allowed by the policies we are going to make are automatically denied/blocked.
+* This scenario includes using explicit Allow rules for files and certificates/singers, anything not allowed by the policies we are going to make are automatically denied/blocked.
 
-* [We use `New-ConfigWDAC` Module to automate most of the tasks.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC)
+* This scenario uses [`-Prep_SystemFor_MSFTOnlyAudit`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-prep_systemfor_msftonlyaudit) and [`-Make_PolicyFromAuditLogs`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_policyfromauditlogs) parameters.
 
 <br>
 
@@ -26,23 +26,14 @@ Install Hyper-V role from optional Windows features if you haven't already.
 
 ## Prepare a Base policy
 
-* Copy the `AllowMicrosoft.xml` [example policy](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies) located in `%OSDrive%\Windows\schemas\CodeIntegrity\ExamplePolicies\AllowMicrosoft.xml`, to another location like desktop.
-
-* Set `3 Enabled:Audit Mode` [rule option](https://learn.microsoft.com/en-us/powershell/module/configci/set-ruleoption) and activate Audit mode for `AllowMicrosoft.xml` Policy.
-
-* Reset the Policy ID.
-
-* Convert the XML policy to `.cip` binary and put it in `"C:\Windows\System32\CodeIntegrity\CiPolicies\Active"`
-
-* Restart the system to activate it.
-
-### [Use the `New-ConfigWDAC` Module to automate all of the steps above](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-prep_system_for_msft_only_audit)
+### [Using the `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-prep_systemfor_msftonlyaudit)
 
 ```PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/New-ConfigWDAC/New-ConfigWDAC.ps1" -OutFile "New-ConfigWDAC.ps1"
-Import-Module .\New-ConfigWDAC.ps1 -Force
-New-ConfigWDAC -Prep_System_For_MSFT_Only_Audit
+Install-Module -Name New-ConfigWDAC -Force
+New-ConfigWDAC -Prep_SystemFor_MSFTOnlyAudit
 ```
+
+It deploys the the default AllowMicrosoft policy in audit mode. After running the command, restart your system.
 
 <br>
 
@@ -58,52 +49,31 @@ Installing 3rd party non-Microsoft programs, while `AllowMicrosoft` policy in Au
 
 ## Generate supplemental policy from the Audit event logs
 
-Use [`New-ConfigWDAC` Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) with the following parameter:
+Use [`New-ConfigWDAC` Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_policyfromauditlogs) with the following parameter:
 
 ```PowerShell
-Invoke-WebRequest -Uri "https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/New-ConfigWDAC/New-ConfigWDAC.ps1" -OutFile "New-ConfigWDAC.ps1"
-Import-Module .\New-ConfigWDAC.ps1 -Force
-New-ConfigWDAC -MakePolicy_From_AuditLogs
+New-ConfigWDAC -Make_PolicyFromAuditLogs
 ```
+
+[__There are more optional parameter you can use.__](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_policyfromauditlogs)
 
 <br>
 
 It will automate the following tasks for you:
 
-* Creates a working directory called "WDAC" in the current User's folder and copies `AllowMicrosoft.xml` file from `C:\Windows\schemas\CodeIntegrity\ExamplePolicies\` to "WDAC" folder, then resets its policy ID.
+* Creates a working directory called "WDAC" in the current User's folder and uses the default Allow Microsoft policy as base policy, unless you specify [`[-IncludeBlockRules]` parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_policyfromauditlogs).
 
-* [Uses audit events to create WDAC policy file](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/audit-windows-defender-application-control-policies) with the Level `PcaCertificate` and Fallbacks `FilePublisher, Publisher, SignedVersion, FileName, Hash`, for files that currently exist on the disk.
-* Creates Hash rules for files that Event viewer logged but are no longer available on the disk, thus can't be detected by the previous step.
-* Creates a policy XML file that has no rules, uses it as a template to store the Rules and Rule Refs created in the previous step.
-* Converts the new policy file from Base policy mode to supplemental policy mode of the base policy, AllowMicrosoft.
+* [Uses audit events to create WDAC policy file](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/audit-windows-defender-application-control-policies) with the Level `SignedVersion` and Fallbacks `FilePublisher, Hash`, for files that currently exist on the disk.
+
+* Creates Hash rules for files that Event viewer logged but are no longer available on the disk, thus can't be detected by the previous step. Stores them in a new policy file.
+
 * Merges the policy file generated from Audit event logs (Files that currently exist on the disk) with the one that contains hash rules (Files that are no longer on the disk), and creates the final Supplemental policy file.
-* Sets rule options for both AllowMicrosoft and Supplemental policies.
-* Sets [HVCI to Strict](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
+
 * Converts the final Supplemental policy and base policy to `.cip` binary files, ready to be deployed.
 
 <br>
 
-## Files in the WDAC folder
-
-### Important files
-
-* `AllowMicrosoft.xml`: The default official policy copied from Windows folder, in Enforcement mode.
-* `SupplementalPolicy.xml`: The supplemental policy created using the script.
-* `{GUID}.cip`: Binary file for `AllowMicrosoft` Policy, ready for deployment.
-* `{GUID}.cip`: Binary file for `SupplementalPolicy` policy, ready for deployment.
-
-<br>
-
-### Informational files
-
-* `WDAC_From_AuditEvents.xml`: The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
-* `FileRulesAndFileRefs.txt`: Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
-* `DeletedFilesHashes.XML`: policy file that contains File Rules and Rule refs for the files that no longer exist on the disk.
-* `Warnings.txt`: Warnings about files that are no longer available on the disk, auto-generated when you run `New-CIPolicy` cmdlet in audit mode to capture Event logs.
-
-<br>
-
-So, after deploying the `AllowMicrosoft` and `SupplementalPolicy` on a system, only these programs will be allowed to run and anything else will be blocked:
+After deploying the base and supplemental policies on a system, only these programs will be allowed to run and anything else will be blocked:
 
 1. Programs signed by the Microsoft product root certificate.
 2. Programs you installed on the VM during the audit mode.
