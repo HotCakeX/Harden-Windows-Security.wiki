@@ -46,6 +46,14 @@ Deny rules are ignored in supplemental policies by WDAC. Since supplemental poli
 
 <br>
 
+### Signing a Supplemental policy
+
+When adding details of the certificate to the WDAC Policy Make sure you **add** the `-Supplemental` switch parameter to the [`add-signerrule`]((https://learn.microsoft.com/en-us/powershell/module/configci/add-signerrule)) cmdlet when signing a base WDAC policy that is going to have supplemental policies later on. That parameter can only be used for a base policy.
+
+* **Using `-Supplemental` parameter with `Add-SignerRule` cmdlet on a Supplemental policy will cause boot failure after deploying it, because that parameter should only be used when adding singer rules to a base policy.**
+
+<br>
+
 # How Deny rules for files and certificates/signers are specified
 
 <br>
@@ -212,3 +220,9 @@ If merging into an existing policy that includes an explicit allowlist, you shou
 > [Citation:](https://github.com/MicrosoftDocs/WDAC-Toolkit/discussions/217#discussioncomment-5104749) If you only manage Windows 11 22H2 systems (and above), then you don't need the recommended driver block rules in your WDAC policy. Otherwise, you should have the driver block rules in your policy. In either scenario, you should have the recommended user mode rules.
 
 > [Citation:](https://github.com/MicrosoftDocs/WDAC-Toolkit/discussions/216#discussioncomment-5104866) ISG does not include the recommended blocklist(s).
+
+<br>
+
+* [Set the hypervisor Code Integrity option for the WDAC policy XML file to `Strict`](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) only after using `Add-SignerRule` cmdlet, because after running `Add-SignerRule` cmdlet, the `<HvciOptions>` resets to `0`.
+
+* Using [`Signtool.exe`]((https://learn.microsoft.com/en-us/dotnet/framework/tools/signtool-exe)) with `-fd certHash` will default to the algorithm used on the signing certificate. For example, if the certificate has `SHA512` hashing algorithm, the file that is being signed will use the same algorithm.
