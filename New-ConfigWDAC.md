@@ -10,8 +10,21 @@ An advanced PowerShell module called `New-ConfigWDAC` that automates a lot of ta
 
 ### Using PowerShell Gallery's source (run as Admin)
 
+#### Install the module
+
 ```PowerShell
 Install-Module -Name New-ConfigWDAC -Force
+```
+
+#### If it's installed, make sure it's up to date
+
+```PowerShell
+Update-Module -Name New-ConfigWDAC -Force
+```
+
+#### Start using it
+
+```PowerShell
 New-ConfigWDAC -<Press Tab for auto parameter completion>
 ```
 
@@ -32,7 +45,7 @@ New-ConfigWDAC [[-Deploy_LatestDriverBlockRules]]
     
 New-ConfigWDAC [[-Make_ScheduledTask_AutoUpdate_DriverBlockRules]] 
     
-New-ConfigWDAC [[-Make_PolicyFromAuditLogs]] [-Deployit] [-TestMode] [-RequireEVSigners] [-Debugmode] 
+New-ConfigWDAC [[-Make_PolicyFromAuditLogs]] [-Deployit] [-TestMode] [-RequireEVSigners] [-Debugmode] [-IncludeBlockRules] 
     
 New-ConfigWDAC [[-Prep_SystemFor_MSFTOnlyAudit]] 
     
@@ -42,17 +55,15 @@ New-ConfigWDAC [[-ListActivePolicies]]
     
 New-ConfigWDAC [[-VerifyWDACStatus]] 
     
-New-ConfigWDAC [[-Sign_Deploy_Policy]] -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> 
+New-ConfigWDAC [[-Sign_Deploy_Policy]] [-CertPath] <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> 
     
 New-ConfigWDAC [[-Make_SupplementalPolicy]] -ScanLocation <String> -SuppPolicyName <String> [-Deployit] -PolicyPaths <String[]> 
     
 New-ConfigWDAC [[-RemoveSignedPolicy]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> 
     
-New-ConfigWDAC [[-AfterRebootRemoval]] -PolicyPaths <String[]> 
-    
 New-ConfigWDAC [[-RemoveUNsignedPolicy]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>] 
- 
-    
+
+
 REMARKS
     To see the syntax, type: "get-help New-ConfigWDAC"
     To see the examples, type: "Get-Help New-ConfigWDAC -Examples"
@@ -237,7 +248,7 @@ Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC
 * `-PolicyPaths <String[]>`
   - Accepts multiple policies; it can Sign and Deploy multiple policies at the same time.
 * `CertCN <String>`
-  - Common name of the certificate.
+  - Common name of the certificate - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the `-CertPath` is specified and the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
 and Accepts 1 optional parameter:
 
@@ -289,18 +300,7 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 * `[-SignToolPath <String>]`
   * [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
 * `-CertCN <String>`
-  * Commom name of the certificate used to sign the deployed WDAC policies.
-
-<h2><br></h2>
-
-### -AfterRebootRemoval
-
-After using `-RemoveSignedPolicy` parameter and restarting, it's time to use this parameter `-AfterRebootRemoval` to safely and completely remove the Signed WDAC policies from the system. [Uses the official procedure](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/disable-windows-defender-application-control-policies).
-
-#### Requires 1 mandatory parameter
-
-* `-PolicyPaths <String[]>`
-  - Path to XML files of the currently deployed Signed policies to remove, can be multiple.
+  * Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
 <h2><br></h2>
 
