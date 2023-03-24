@@ -72,7 +72,7 @@ After installation is over, open the notifications in the Server Manager, (there
 
 In the Deployment Configuration window that will be opened, select "Add a new forest" and in the Root domain name, enter a domain name.
 
-It can be anything, even `Bing.com`, but for our usage let's use `CAServer.com`. On the next step, set a password for DSRM (Directory Services Restore Mode), It needs to have uppercase, lowercase and numbers (e.g. Bing6969), write this password down somewhere, like in Sticky notes app on your host.
+It can be anything, even `Bing.com`, but for our usage let's use `CAServer.com`. On the next step, set a password for DSRM (Directory Services Restore Mode), It needs to have uppercase, lowercase and numbers (e.g., Bing6969), write this password down somewhere, like in Sticky notes app on your host.
 
 Next, choose a NetBIOS domain name, the default one will be OK. Confirm and proceed with the rest of the steps by selecting Next and at the end select Install. Wait for the installation to finish. It will restart the Server once the Installation is finished.
 
@@ -126,7 +126,7 @@ Install-AdcsCertificationAuthority -CAType EnterpriseRootCa -CryptoProviderName 
 
 ```
 
-Restart the server because it is required and Server Manager says it too
+Restart the server because it is required, and Server Manager says it too.
 
 ```PowerShell
 Restart-Computer
@@ -253,7 +253,7 @@ The [Personal Information Exchange (.pfx)](https://learn.microsoft.com/en-us/win
 
 <br>
 
-## [Uee `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to sign and deploy WDAC policies
+## [Use `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to sign and deploy WDAC policies
 
 <br>
 
@@ -275,7 +275,7 @@ You need the `signtool.exe` to sign the `.cip` policy binary files.
 
 <br>
 
-## [Uee `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to remove signed and deployed WDAC policies
+## [Use `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to remove signed and deployed WDAC policies
 
 ```PowerShell
 New-ConfigWDAC [[-RemoveSignedPolicy]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> 
