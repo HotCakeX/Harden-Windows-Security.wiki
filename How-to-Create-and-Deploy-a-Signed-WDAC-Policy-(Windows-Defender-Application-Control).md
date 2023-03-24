@@ -195,7 +195,7 @@ As the [Microsoft's guide](https://learn.microsoft.com/en-us/windows/security/th
 <h1><br></h1>
 
 <details>
-<summary> If we want to use a 2nd PC to do this, as suggested in Microsoft document </summary>
+<summary> If we want to use a 2nd PC to do this, as described in Microsoft document (Not necessary) </summary>
 
 ### Additional steps to perform on Windows Server
 
