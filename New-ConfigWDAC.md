@@ -145,7 +145,7 @@ Creates a scheduled task that runs every 7 days to automatically perform [the of
 
 Creates a WDAC policy using the Audit event logs generated [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices).
 
-#### Has 4 optional parameters
+#### Has 5 optional parameters
 
 * `[-Deployit]`
   - When used, it will automatically remove the WDAC policy deployed using `-Prep_SystemFor_MSFTOnlyAudit` parameter, the default AllowMicrosoft policy in audit mode, and then deploys the policy created from Audit even logs and Default AllowMicrosoft policy, both in enforced mode.
@@ -163,6 +163,9 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
     - `FileRulesAndFileRefs.txt` -  The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
     - `DeletedFilesHashes.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
     - `AuditLogsPolicy_NoDeletedFiles.xml` - Policy file that contains File Rules and Rule refs for the files that no longer exist on the disk.
+
+* `[-IncludeBlockRules]`
+  - When used, the module will call `-Make_AllowMSFT_WithReccBlockRules` parameter and uses its output as the base policy.
 
 #### The outputs of the parameter are
 
