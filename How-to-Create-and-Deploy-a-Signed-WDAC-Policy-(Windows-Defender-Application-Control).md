@@ -7,6 +7,7 @@
 * [Refer to Microsoft's website](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control-design-guide) or [my other wiki posts](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction) If you want to learn about WDAC itself and how to create a customized WDAC for your own environment.
 
 * Always test and deploy your WDAC policy in Audit mode first to make sure it works correctly, before deploying the Signed version of it.
+  - The [`New-ConfigWDAC`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) module has an optional parameter called `[-TestMode]` that will deploy the policies with `Boot Audit on Failure` and `Advanced Boot Options Menu` policy rule options.
 
 <br>
 
@@ -191,10 +192,10 @@ These are some optional ***deviations*** from the [official guide](https://learn
 
 As the [Microsoft's guide](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control) suggests, you need to go to security tab to verify account access of the user(s) requesting the certificate, **but since we are requesting and creating our certificate on the same CA server, we don't need to change anything there.**
 
-<br>
-<br>
+<h1><br></h1>
 
-# If we want to use a 2nd PC to do this, as suggested in Microsoft document
+<details>
+<summary> If we want to use a 2nd PC to do this, as suggested in Microsoft document </summary>
 
 ### Additional steps to perform on Windows Server
 
@@ -236,6 +237,8 @@ To request the certificate and enroll it, you can follow [the official Microsoft
 
 <br>
 
+</details>
+
 <br>
 
 # Create a Signed WDAC policy
@@ -252,85 +255,19 @@ The [Personal Information Exchange (.pfx)](https://learn.microsoft.com/en-us/win
 
 ## [Uee `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to easily sign and deploy a WDAC policy
 
-### `New-ConfigWDAC` [module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) with the `-Sign_Deploy_Policy` [parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) can automate the entire process of signing and deploying a signed WDAC policy. **alternatively, keep on reading for the manual workflow.**
-
-<br>
-
-Assuming you put the `.cer` certificate file called `WDACSigning.cer` and the `.xml` WDAC policy file called `policy.xml` in the same directory, run this in PowerShell ([Following Microsoft's guide](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-signed-policies-to-protect-windows-defender-application-control-against-tampering#verify-and-deploy-the-signed-policy)):
-
-<br>
-
-[To add the details of the certificate to the WDAC Policy](https://learn.microsoft.com/en-us/powershell/module/configci/add-signerrule)
+`New-ConfigWDAC` [module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) with the `-Sign_Deploy_Policy` [parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) can automate the entire process of signing and deploying a signed WDAC policy.
 
 ```PowerShell
-Add-SignerRule -FilePath .\policy.xml -CertificatePath .\WDACSigning.cer -Update -User -Kernel
+New-ConfigWDAC [[-Sign_Deploy_Policy]] [-CertPath] <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
 ```
 
-<br>
+### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy)**
 
-* Make sure you **add** the `-Supplemental` parameter to the command above when signing a base WDAC policy that is going to have supplemental policies later on. That parameter can only be used for a base policy.
-
-* **Using `-Supplemental` parameter with `Add-SignerRule` cmdlet on a Supplemental policy will cause boot failure after deploying it, because that parameter should only be used when adding singer rules to a base policy.**
-
-<br>
-
-[Set the hypervisor Code Integrity option for the WDAC policy file to `Strict`](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions). We need to do this even if we did it previously, because after running `Add-SignerRule` cmdlet, the `<HvciOptions>` resets to `0`.
-
-```PowerShell
-Set-HVCIOptions -Strict -FilePath <Path to FinalPolicy.xml policy file>
-```
-
-<br>
-
-To remove the `<Option>Enabled:Unsigned System Integrity Policy</Option>` from the WDAC policy
-
-```PowerShell
-Set-RuleOption -FilePath .\policy.xml -Option 6 -Delete
-```
-
-<br>
-
-To convert the WDAC policy file to a binary `.cip` file so that it can be consumed by the WDAC engine in Windows.
-
-**You must replace** the GUID in the command below with the one inside your own `.xml` WDAC policy file. Open it in Edge browser and copy the GUID value between the `<PolicyID> ... </PolicyID>`.
-
-```PowerShell
-ConvertFrom-CIPolicy .\policy.xml "{89BD18CC-6CC3-4EFF-BE87-DD11134705D3}.cip"
-```
-
-<br>
-
-Use the `signtool.exe` to sign the `.cip` policy binary file
+You need the `signtool.exe` to sign the `.cip` policy binary files.
 
 * [Download the latest Windows SDK **installer**](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) (we don't need ISO because it includes all the tools), run it and only select `Windows SDK Signing Tools for Desktop Apps` to install. After that go to `C:\Program Files (x86)\Windows Kits\10\bin`, navigate the folders based on version and hardware architecture and you will find `signtool.exe` in there. You can even copy the executable to the location where WDAC policy and certificate is since it's portable, or save it to another folder for later usage on another system where SDK is not installed.
 
 * *SignTool is also included in the [Windows ADK](https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install) but the one in SDK is the newest and recommended place to get it.*
-
-* *Use [the Call operator](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators#call-operator-) `&` in the commands below.*
-
-<br>
-
-```PowerShell
-& <Path to signtool.exe> sign -v -n "Certificate's common name" -p7 . -p7co 1.3.6.1.4.1.311.79.1 -fd sha256 <Path to .cip binary file>
-```
-
-<br>
-
-If you used the deviation methods and created the certificate using the stronger `SHA512` hashing algorithm, you can [use this command](https://learn.microsoft.com/en-us/dotnet/framework/tools/signtool-exe) instead. `-fd` Specifies the file digest algorithm to use for creating file signatures. Specifying the string `certHash` will default to the algorithm used on the signing certificate.
-
-```PowerShell
-& <Path to signtool.exe> sign -v -n "Certificate's common name" -p7 . -p7co 1.3.6.1.4.1.311.79.1 -fd certHash <Path to .cip binary file>
-```
-
-When complete, the commands should output a signed policy file with a `.p7` extension. You must rename the file to `{GUID}.cip` where `{GUID}` is the `<PolicyId>` from your original WDAC policy XML.
-
-<br>
-
-# Deploy Signed WDAC Policy
-
-* [Use the official guide for information and deployment](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deployment/deploy-wdac-policies-with-script#deploying-signed-policies)
-
-* [You can use the Extras section below to interact with the EFI partition in an unofficial way](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)#extras-how-to-interact-with-the-hidden-efi-partition)
 
 <br>
 
