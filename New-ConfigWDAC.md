@@ -273,7 +273,7 @@ Create a supplementary policy for a base policy. The created policy uses [strict
 ### Requires 3 mandatory parameters
 
 * `-ScanLocation <String>`
-  * The directory or drive that you want to scan for files that will be allowed to run by the Supplemental policy.
+  * The directory or drive that you want to scan for files that will be allowed to run by the Supplemental policy. The scan will run with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels.
 
 * `-SuppPolicyName <String>`
   - Add a descriptive name for the Supplemental policy.
@@ -329,9 +329,13 @@ __Hint:__ First use `-ListActivePolicies` parameter to list the deployed policie
 
 ## -AllowNewApp_AuditEvents
 
-While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked. After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders (with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels) along with Event viewer Code integrity operational Audit logs. The Audit logs that will be included in the scan are only the ones created from the time you ran the module with `-AllowNewApp_AuditEvents` parameter till the time you finished app installations and browsed for folders to scan.
+While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
-A new supplemental policy will be created, it will be signed and deployed on the system. the base policy that was set to Audit mode will also revert back to enforced mode.
+ After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders (with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels) along with Event viewer Code integrity operational Audit logs (`Hash` Level only).
+
+ The Audit logs that will be included in the scan are only the ones created from the time you ran the module with `-AllowNewApp_AuditEvents` parameter till the time you finished app installations and browsed for folders to scan.
+
+A new supplemental policy will be created, it will be signed and deployed on the system. The base policy that was initially set to Audit mode will also revert back to enforced mode.
 
 The entire process happens without the need for reboot.
 
@@ -356,9 +360,11 @@ The entire process happens without the need for reboot.
 
 ## -AllowNewApp
 
-While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked. After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels.
+While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
-A new supplemental policy will be created, it will be signed and deployed on the system. the base policy that was set to Audit mode will also revert back to enforced mode.
+After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels.
+
+A new supplemental policy will be created, it will be signed and deployed on the system. the base policy that was initially set to Audit mode will also revert back to enforced mode.
 
 The entire process happens without the need for reboot.
 
