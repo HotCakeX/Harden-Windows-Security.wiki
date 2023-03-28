@@ -78,21 +78,21 @@ REMARKS
 
 <br>
 
-### -Get_BlockRules
+## -Get_BlockRules
 
 Creates a WDAC policy file called `Microsoft recommended block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules.md) for [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), with "AllowAll" rules and audit mode rule option removed. Also set [HVCI to strict](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
 
-<h2><br></h2>
+<br>
 
-### -Get_DriverBlockRules
+## -Get_DriverBlockRules
 
 Creates a WDAC policy file called `Microsoft recommended driver block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules.md) for [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules), with "AllowAll" rules and audit mode rule option removed. Also set [HVCI to strict](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
 
-<h2><br></h2>
+<br>
 
-### -Make_AllowMSFT_WithBlockRules
+## -Make_AllowMSFT_WithBlockRules
 
-Calls the `-Get_RecommendedBlockRules` parameter to get the Microsoft recommended block rules, and merges them with `AllowMicrosoft default policy`. The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) and has the following [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
+Calls the `-Get_BlockRules` parameter to get the Microsoft recommended block rules, and merges them with `AllowMicrosoft default policy`. The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) and has the following [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
 
 <br>
 
@@ -111,14 +111,14 @@ Calls the `-Get_RecommendedBlockRules` parameter to get the Microsoft recommende
 
 <br>
 
-#### The outputs of the parameter are
+### The outputs of the parameter are
 
 * `AllowMicrosoftPlusBlockRules.XML` policy file
 * `{GUID}.cip` for the policy above
 
 <br>
 
-#### Has 3 optional parameters
+### Has 3 optional parameters
 
 * `[-Deployit]`
   - When used, it will automatically deploy the `AllowMicrosoftPlusBlockRules` policy after creation.
@@ -131,28 +131,28 @@ Calls the `-Get_RecommendedBlockRules` parameter to get the Microsoft recommende
 
     - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
 
-<h2><br></h2>
+<br>
 
-### -Deploy_LatestDriverBlockRules
+## -Deploy_LatestDriverBlockRules
 
 With the help of PowerShell, uses [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) to deploy the latest version of [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules).
 
-<h2><br></h2>
+<br>
 
-### -Set_AutoUpdateDriverBlockRules
+## -Set_AutoUpdateDriverBlockRules
 
 Creates a scheduled task that runs every 7 days to automatically perform [the official method](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) for updating Microsoft recommended driver block rules.
 
-<h2><br></h2>
+<br>
 
-### -Make_PolicyFromAuditLogs
+## -Make_PolicyFromAuditLogs
 
 Creates a WDAC policy using the Audit event logs generated [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices).
 
-#### Has 5 optional parameters
+### Has 4 optional parameters
 
 * `[-Deployit]`
-  - When used, it will automatically remove the WDAC policy deployed using `-Prep_SystemFor_MSFTOnlyAudit` parameter, the default AllowMicrosoft policy in audit mode, and then deploys the policy created from Audit even logs and Default AllowMicrosoft policy, both in enforced mode.
+  - When used, it will automatically remove the WDAC policy deployed using `-Prep_MSFTOnlyAudit` parameter, and then deploys the supplemental policy created from Audit event logs along with base policy created using `-Make_AllowMSFT_WithBlockRules` parameter, both in enforced mode.
 
 * `[-TestMode]`
   - When used, the created/deployed policy will have `Enabled:Boot Audit on Failure` and `Enabled:Advanced Boot Options Menu` [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
@@ -168,12 +168,9 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
     - `DeletedFilesHashes.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
     - `AuditLogsPolicy_NoDeletedFiles.xml` - Policy file that contains File Rules and Rule refs for the files that no longer exist on the disk.
 
-* `[-IncludeBlockRules]`
-  - When used, the module will call `-Make_AllowMSFT_WithReccBlockRules` parameter and uses its output as the base policy.
+### The outputs of the parameter are
 
-#### The outputs of the parameter are
-
-* `AllowMicrosoft.xml`: The default AllowMicrosoft policy copied from Windows folder, [it shares these policy rule options.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_allowmsft_withreccblockrules)
+* `AllowMicrosoftPlusBlockRules.xml`: base policy created using [`-Make_AllowMSFT_WithBlockRules` parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_allowmsft_withreccblockrules)
 
 * `SupplementalPolicy.xml`: The supplemental policy created using the script.
 
@@ -181,15 +178,15 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
 
 * `{GUID}.cip`: Binary file for SupplementalPolicy policy, ready for deployment.
 
-<h2><br></h2>
+<br>
 
-### -Prep_MSFTOnlyAudit
+## -Prep_MSFTOnlyAudit
 
 Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices), by deploying the default AllowMicrosoft policy in Audit mode.
 
-<h2><br></h2>
+<br>
 
-### -Make_LightPolicy
+## -Make_LightPolicy
 
 Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) and has the following [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
 
@@ -212,7 +209,7 @@ Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX
 
 <br>
 
-#### Has 3 optional parameters
+### Has 3 optional parameters
 
 * `[-Deployit]`
   - When used, it will automatically deploy the `SignedAndReputable.xml` policy file after creation.
@@ -225,30 +222,30 @@ Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX
 
     - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
 
-#### The outputs of the parameter are
+### The outputs of the parameter are
 
 * `SignedAndReputable.xml`
 * `{GUID}.cip`
 
-<h2><br></h2>
+<br>
 
-### -ListActivePolicies
+## -ListActivePolicies
 
 List the non-System WDAC Policies using [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands).
 
-<h2><br></h2>
+<br>
 
-### -VerifyWDACStatus
+## -VerifyWDACStatus
 
 Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes#how-to-verify-the-status-of-user-mode-and-kernel-mode-wdac-on-a-system) of User-mode and Kernel-mode application control.
 
-<h2><br></h2>
+<br>
 
-### -Sign_Deploy_Policy
+## -Sign_Deploy_Policy
 
-#### [Signs and Deploys a WDAC policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
+### [Signs and Deploys a WDAC policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
 
-#### Requires 3 mandatory parameters
+### Requires 3 mandatory parameters
 
 * `-CertPath <String>`
   - Path to the certificate `.cer` file.
@@ -261,19 +258,19 @@ and Accepts 1 optional parameter:
 
 * `[-SignToolPath <String>]`
 
-#### You can use it in 2 different ways
+### You can use it in 2 different ways
 
 1. If [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) Signing Tools for Desktop Apps components is installed in the default location `C:\Program Files (x86)\Windows Kits`, then `[-SignToolPath <String>]` parameter isn't necessary.
 
 2. If Windows SDK Signing Tools for Desktop Apps components is not installed in the default location or you want to manually browse for the `signtool.exe`, then make sure you use the `[-SignToolPath <String>]` parameter.
 
-<h2><br></h2>
+<br>
 
-### -Make_SuppPolicy
+## -Make_SuppPolicy
 
 Create a supplementary policy for a base policy. The created policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
 
-#### Requires 3 mandatory parameters
+### Requires 3 mandatory parameters
 
 * `-ScanLocation <String>`
   * The directory or drive that you want to scan for files that will be allowed to run by the Supplemental policy.
@@ -284,23 +281,23 @@ Create a supplementary policy for a base policy. The created policy uses [strict
 * `-PolicyPaths <String[]>`
   - Browse for the Base policy file that this Supplemental policy belongs to.
 
-#### Accepts 1 optional parameter
+### Accepts 1 optional parameter
 
 * `[-Deployit]`
   - When used, it will automatically deploy the Supplemental policy after creation.
 
-#### The outputs of the parameter are
+### The outputs of the parameter are
 
 * `SupplementalPolicy<Custom Name>.xml`
 * `{GUID}.cip`
 
-<h2><br></h2>
+<br>
 
-### -RemoveSignedPolicy
+## -RemoveSignedPolicy
 
 Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/disable-windows-defender-application-control-policies) to Re-Deploy the Signed WDAC policies with `6 Enabled:Unsigned System Integrity Policy` rule option.
 
-#### Requires 3 mandatory parameters
+### Requires 3 mandatory parameters
 
 * `-PolicyPaths <String[]`
   * Path to XML files of the currently deployed policies that you want to remove, can be multiple.
@@ -309,13 +306,13 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 * `-CertCN <String>`
   * Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
-<h2><br></h2>
+<br>
 
-### -RemoveUNsignedPolicy
+## -RemoveUNsignedPolicy
 
 Removes __Unsigned__ deployed WDAC policies.
 
-#### Has 2 parameters
+### Has 2 parameters
 
 * `[-PolicyIDs <String[]>]`
 * `[-PolicyNames <String[]>]`
@@ -328,9 +325,9 @@ For example, you can specify 2 policies by IDs and 3 policies by names, and it w
 
 __Hint:__ First use `-ListActivePolicies` parameter to list the deployed policies on the screen.
 
-<h2><br></h2>
+<br>
 
-### -AllowNewApp_AuditEvents
+## -AllowNewApp_AuditEvents
 
 While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked. After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders (with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels) along with Event viewer Code integrity operational Audit logs. The Audit logs that will be included in the scan are only the ones created from the time you ran the module with `-AllowNewApp_AuditEvents` parameter till the time you finished app installations and browsed for folders to scan.
 
@@ -338,22 +335,22 @@ A new supplemental policy will be created, it will be signed and deployed on the
 
 The entire process happens without the need for reboot.
 
-#### Requires 4 mandatory parameters
+### Requires 4 mandatory parameters
 
 * `-CertPath <String>`
 * `-SuppPolicyName <String>`
 * `-PolicyPaths <String[]>`
 * `-CertCN <String>`
 
-#### Has 2 optional parameters
+### Has 2 optional parameters
 
 * `-SignToolPath <String>`
   * [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
 * `-Debugmode`
 
-<h2><br></h2>
+<br>
 
-### -AllowNewApp
+## -AllowNewApp
 
 While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked. After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels.
 
@@ -363,18 +360,19 @@ The entire process happens without the need for reboot.
 
 This method is arguably more secure than using `-AllowNewApp_AuditEvents` parameter since it strictly scans specified user defined folders.
 
-#### Requires 4 mandatory parameters
+### Requires 4 mandatory parameters
 
 * `-CertPath <String>`
 * `-SuppPolicyName <String>`
 * `-PolicyPaths <String[]>`
 * `-CertCN <String>`
 
-#### Has 1 optional parameter
+### Has 1 optional parameter
 
 * `-SignToolPath <String>`
   * [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
 
+<br>
 <br>
 
 ## Feedback and Feature request
