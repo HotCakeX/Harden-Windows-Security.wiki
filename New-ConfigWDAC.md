@@ -170,7 +170,7 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
 
 ### The outputs of the parameter are
 
-* `AllowMicrosoftPlusBlockRules.xml`: base policy created using [`-Make_AllowMSFT_WithBlockRules` parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_allowmsft_withreccblockrules)
+* `AllowMicrosoftPlusBlockRules.xml`: base policy created using [`-Make_AllowMSFT_WithBlockRules` parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_allowmsft_withblockrules)
 
 * `SupplementalPolicy.xml`: The supplemental policy created using the script.
 
@@ -182,7 +182,7 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
 
 ## -Prep_MSFTOnlyAudit
 
-Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices), by deploying the default AllowMicrosoft policy in Audit mode.
+Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices), by deploying the default AllowMicrosoft policy in Audit mode. Restart the system after running this to start generating audit event logs for code integrity operational.
 
 <br>
 
@@ -231,7 +231,7 @@ Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX
 
 ## -ListActivePolicies
 
-List the non-System WDAC Policies using [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands).
+Lists the non-System WDAC Policies using [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands).
 
 <br>
 
@@ -338,9 +338,13 @@ The entire process happens without the need for reboot.
 ### Requires 4 mandatory parameters
 
 * `-CertPath <String>`
+  - Path to the certificate `.cer` file.
 * `-SuppPolicyName <String>`
+  - Add a descriptive name for the Supplemental policy.
 * `-PolicyPaths <String[]>`
+  - Browse for the Base policy file that this Supplemental policy belongs to.
 * `-CertCN <String>`
+  * Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
 ### Has 2 optional parameters
 
@@ -363,9 +367,13 @@ This method is arguably more secure than using `-AllowNewApp_AuditEvents` parame
 ### Requires 4 mandatory parameters
 
 * `-CertPath <String>`
+  - Path to the certificate `.cer` file.
 * `-SuppPolicyName <String>`
+  - Add a descriptive name for the Supplemental policy.
 * `-PolicyPaths <String[]>`
+  - Browse for the Base policy file that this Supplemental policy belongs to.
 * `-CertCN <String>`
+  * Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
 ### Has 1 optional parameter
 
