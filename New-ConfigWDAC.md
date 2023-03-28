@@ -336,7 +336,15 @@ While a Signed WDAC policy is already deployed on the system, rebootlessly turn 
 
 A new supplemental policy will be created, it will be signed and deployed on the system. the base policy that was set to Audit mode will also revert back to enforced mode.
 
-There entire process happens without the need for reboot.
+The entire process happens without the need for reboot.
+
+#### Requires 3 mandatory parameters
+
+* -CertPath <String>
+* -SuppPolicyName <String>
+* -PolicyPaths <String[]>
+* [-SignToolPath <String>]
+* -CertCN <String>
 
 <h2><br></h2>
 
@@ -346,7 +354,7 @@ While a Signed WDAC policy is already deployed on the system, rebootlessly turn 
 
 A new supplemental policy will be created, it will be signed and deployed on the system. the base policy that was set to Audit mode will also revert back to enforced mode.
 
-There entire process happens without the need for reboot.
+The entire process happens without the need for reboot.
 
 This method is arguably more secure than using `-AllowNewApp_AuditEvents` parameter since it strictly scans specified user defined folders.
 
