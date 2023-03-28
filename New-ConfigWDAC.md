@@ -338,13 +338,18 @@ A new supplemental policy will be created, it will be signed and deployed on the
 
 The entire process happens without the need for reboot.
 
-#### Requires 3 mandatory parameters
+#### Requires 4 mandatory parameters
 
-* -CertPath <String>
-* -SuppPolicyName <String>
-* -PolicyPaths <String[]>
-* [-SignToolPath <String>]
-* -CertCN <String>
+* `-CertPath <String>`
+* `-SuppPolicyName <String>`
+* `-PolicyPaths <String[]>`
+* `-CertCN <String>`
+
+#### Has 2 optional parameters
+
+* `-SignToolPath <String>`
+  * [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
+* `-Debugmode`
 
 <h2><br></h2>
 
@@ -357,6 +362,18 @@ A new supplemental policy will be created, it will be signed and deployed on the
 The entire process happens without the need for reboot.
 
 This method is arguably more secure than using `-AllowNewApp_AuditEvents` parameter since it strictly scans specified user defined folders.
+
+#### Requires 4 mandatory parameters
+
+* `-CertPath <String>`
+* `-SuppPolicyName <String>`
+* `-PolicyPaths <String[]>`
+* `-CertCN <String>`
+
+#### Has 1 optional parameter
+
+* `-SignToolPath <String>`
+  * [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
 
 <br>
 
