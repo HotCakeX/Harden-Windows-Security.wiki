@@ -229,15 +229,15 @@ Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC
 
 ### Requires 3 mandatory parameters
 
-* `-CertPath <String>`: Path to the certificate `.cer` file.
+* `-CertPath <String>`: Path to the certificate `.cer` file. Supports tab completion by showing only `.cer` files.
 
-* `-PolicyPaths <String[]>`: Accepts multiple policies; it can Sign and Deploy multiple policies at the same time.
+* `-PolicyPaths <String[]>`: Accepts multiple policies; it can Sign and Deploy multiple policies at the same time. Supports tab completion by showing only `.xml` files.
 
 * `CertCN <String>`: Common name of the certificate - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the `-CertPath` is specified and the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
 ### Has 1 optional parameter
 
-* `[-SignToolPath <String>]`
+* `[-SignToolPath <String>]`: Supports tab completion by showing only `.exe` files.
 
 ### You can use it in 2 different ways
 
@@ -258,7 +258,7 @@ Create a supplementary policy for a base policy. The created policy uses [strict
 
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
 
-* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to.
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files.
 
 ### Has 1 optional parameter
 
@@ -277,7 +277,7 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 
 ### Requires 3 mandatory parameters
 
-* `-PolicyPaths <String[]`: Path to XML files of the currently deployed policies that you want to remove, can be multiple.
+* `-PolicyPaths <String[]`: Path to XML files of the currently deployed policies that you want to remove, can be multiple. Supports tab completion by showing only `.xml` files.
 
 * `[-SignToolPath <String>]`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
 
@@ -296,7 +296,7 @@ Removes __Unsigned__ deployed WDAC policies.
 
 You can choose either of them or both of them, at the same time, but you do need to use one of them at least.
 
-They support argument completion so you don't have to specify PolicyID or PolicyNames manually, just press TAB key and it will autofill the arguments for you. After each one, you need to enter a comma `,` and then press TAB again to choose another Name/ID.
+They use argument completion with ValidateSet, meaning you can't specify wrong PolicyIDs or PolicyNames, just press TAB key and it will autofill the arguments for you based on the deployed policies. If you want to select multiple items, after each one, enter a comma `,` and then press TAB again to choose another Name/ID.
 
 For example, you can specify 2 policies by IDs and 3 policies by names, and it will automatically remove all of them.
 
@@ -320,11 +320,11 @@ This parameter is specially useful for programs that install dirvers since drive
 
 ### Requires 4 mandatory parameters
 
-* `-CertPath <String>`: Path to the certificate `.cer` file.
+* `-CertPath <String>`: Path to the certificate `.cer` file. Supports tab completion by showing only `.cer` files.
 
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
 
-* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to.
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files.
 
 * `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
@@ -353,11 +353,11 @@ This method might _arguably_ be more secure than using `-AllowNewApp_AuditEvents
 
 ### Requires 4 mandatory parameters
 
-* `-CertPath <String>`: Path to the certificate `.cer` file.
+* `-CertPath <String>`: Path to the certificate `.cer` file. Supports tab completion by showing only `.cer` files.
 
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
 
-* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to.
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files.
 
 * `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
