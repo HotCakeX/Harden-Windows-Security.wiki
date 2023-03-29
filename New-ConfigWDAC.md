@@ -163,10 +163,10 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
   - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
 
 * `[-Debugmode]`: When used, the module will output 3 additional files for debugging purposes:
-  - `FileRulesAndFileRefs.txt` -  The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
-  - `DeletedFilesHashes.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
-  - `AuditLogsPolicy_NoDeletedFiles.xml` - Policy file that contains File Rules and Rule refs for the files that no longer exist on the disk.
-
+  - `FileRulesAndFileRefs.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
+  - `DeletedFilesHashes.xml` - Policy file that contains File Rules and Rule refs for the files that no longer exist on the disk.
+  - `AuditLogsPolicy_NoDeletedFiles.xml` - The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
+  
 <br>
 
 ### The outputs of the parameter are
@@ -332,7 +332,10 @@ This parameter is specially useful for programs that install dirvers since drive
 
 * `-SignToolPath <String>`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
 
-* `-Debugmode`
+* `[-Debugmode]`: When used, the module will output these additional files for debugging purposes:
+  - `FileRulesAndFileRefs.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
+  - `EventsSupplementalPolicy.xml` - The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
+  - `ProgramDir_ScanResults*.xml` - Policy file(s) that belong to the user provided folder(s) to scan based on the specified Level and Fallback parameters.
 
 <br>
 
