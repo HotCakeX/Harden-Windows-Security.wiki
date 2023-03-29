@@ -120,16 +120,13 @@ Calls the `-Get_BlockRules` parameter to get the Microsoft recommended block rul
 
 ### Has 3 optional parameters
 
-* `[-Deployit]`
-  - When used, it will automatically deploy the `AllowMicrosoftPlusBlockRules` policy after creation.
+* `[-Deployit]`: When used, it will automatically deploy the `AllowMicrosoftPlusBlockRules` policy after creation.
 
-* `[-TestMode]`
-  - When used, the created/deployed policy will have `Enabled:Boot Audit on Failure` and `Enabled:Advanced Boot Options Menu` [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
+* `[-TestMode]`: When used, the created/deployed policy will have `Enabled:Boot Audit on Failure` and `Enabled:Advanced Boot Options Menu` [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
 
-* `[-RequireEVSigners]`
-  - When used, the created/deployed policy will have [`Require EV Signers`](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
+* `[-RequireEVSigners]`: When used, the created/deployed policy will have [`Require EV Signers`](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
 
-    - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
+  - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
 
 <br>
 
@@ -157,22 +154,20 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
 
 ### Has 4 optional parameters
 
-* `[-Deployit]`
-  - When used, it will automatically remove the WDAC policy deployed using `-Prep_MSFTOnlyAudit` parameter, and then deploys the supplemental policy created from Audit event logs along with base policy created using `-Make_AllowMSFT_WithBlockRules` parameter, both in enforced mode.
+* `[-Deployit]`: When used, it will automatically remove the WDAC policy deployed using `-Prep_MSFTOnlyAudit` parameter, and then deploys the supplemental policy created from Audit event logs along with base policy created using `-Make_AllowMSFT_WithBlockRules` parameter, both in enforced mode.
 
-* `[-TestMode]`
-  - When used, the created/deployed policy will have `Enabled:Boot Audit on Failure` and `Enabled:Advanced Boot Options Menu` [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
+* `[-TestMode]`: When used, the created/deployed policy will have `Enabled:Boot Audit on Failure` and `Enabled:Advanced Boot Options Menu` [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
 
-* `[-RequireEVSigners]`
-  - When used, the created/deployed policy will have [`Require EV Signers`](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
+* `[-RequireEVSigners]`: When used, the created/deployed policy will have [`Require EV Signers`](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
 
-    - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
+  - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
 
-* `[-Debugmode]`
-  - When used, the module will output 3 additional files for debugging purposes:
-    - `FileRulesAndFileRefs.txt` -  The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
-    - `DeletedFilesHashes.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
-    - `AuditLogsPolicy_NoDeletedFiles.xml` - Policy file that contains File Rules and Rule refs for the files that no longer exist on the disk.
+* `[-Debugmode]`: When used, the module will output 3 additional files for debugging purposes:
+  - `FileRulesAndFileRefs.txt` -  The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
+  - `DeletedFilesHashes.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
+  - `AuditLogsPolicy_NoDeletedFiles.xml` - Policy file that contains File Rules and Rule refs for the files that no longer exist on the disk.
+
+<br>
 
 ### The outputs of the parameter are
 
@@ -201,16 +196,13 @@ Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX
 
 ### Has 3 optional parameters
 
-* `[-Deployit]`
-  - When used, it will automatically deploy the `SignedAndReputable.xml` policy file after creation.
+* `[-Deployit]`: When used, it will automatically deploy the `SignedAndReputable.xml` policy file after creation.
 
-* `[-TestMode]`
-  - When used, the created/deployed policy will have `Enabled:Boot Audit on Failure` and `Enabled:Advanced Boot Options Menu` [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
+* `[-TestMode]`: When used, the created/deployed policy will have `Enabled:Boot Audit on Failure` and `Enabled:Advanced Boot Options Menu` [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
 
-* `[-RequireEVSigners]`
-  - When used, the created/deployed policy will have [`Require EV Signers`](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
+* `[-RequireEVSigners]`: When used, the created/deployed policy will have [`Require EV Signers`](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
 
-    - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
+  - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
 
 ### The outputs of the parameter are
 
@@ -237,14 +229,13 @@ Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC
 
 ### Requires 3 mandatory parameters
 
-* `-CertPath <String>`
-  - Path to the certificate `.cer` file.
-* `-PolicyPaths <String[]>`
-  - Accepts multiple policies; it can Sign and Deploy multiple policies at the same time.
-* `CertCN <String>`
-  - Common name of the certificate - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the `-CertPath` is specified and the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
+* `-CertPath <String>`: Path to the certificate `.cer` file.
 
-and Accepts 1 optional parameter:
+* `-PolicyPaths <String[]>`: Accepts multiple policies; it can Sign and Deploy multiple policies at the same time.
+
+* `CertCN <String>`: Common name of the certificate - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the `-CertPath` is specified and the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
+
+### Has 1 optional parameter
 
 * `[-SignToolPath <String>]`
 
@@ -265,16 +256,13 @@ Create a supplementary policy for a base policy. The created policy uses [strict
 * `-ScanLocation <String>`
   * The directory or drive that you want to scan for files that will be allowed to run by the Supplemental policy. The scan will run with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels.
 
-* `-SuppPolicyName <String>`
-  - Add a descriptive name for the Supplemental policy.
+* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
 
-* `-PolicyPaths <String[]>`
-  - Browse for the Base policy file that this Supplemental policy belongs to.
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to.
 
-### Accepts 1 optional parameter
+### Has 1 optional parameter
 
-* `[-Deployit]`
-  - When used, it will automatically deploy the Supplemental policy after creation.
+* `[-Deployit]`: When used, it will automatically deploy the Supplemental policy after creation.
 
 ### The outputs of the parameter are
 
@@ -289,12 +277,11 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 
 ### Requires 3 mandatory parameters
 
-* `-PolicyPaths <String[]`
-  * Path to XML files of the currently deployed policies that you want to remove, can be multiple.
-* `[-SignToolPath <String>]`
-  * [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
-* `-CertCN <String>`
-  * Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
+* `-PolicyPaths <String[]`: Path to XML files of the currently deployed policies that you want to remove, can be multiple.
+
+* `[-SignToolPath <String>]`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
+
+* `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
 <br>
 
@@ -333,19 +320,18 @@ This parameter is specially useful for programs that install dirvers since drive
 
 ### Requires 4 mandatory parameters
 
-* `-CertPath <String>`
-  - Path to the certificate `.cer` file.
-* `-SuppPolicyName <String>`
-  - Add a descriptive name for the Supplemental policy.
-* `-PolicyPaths <String[]>`
-  - Browse for the Base policy file that this Supplemental policy belongs to.
-* `-CertCN <String>`
-  * Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
+* `-CertPath <String>`: Path to the certificate `.cer` file.
+
+* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
+
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to.
+
+* `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
 ### Has 2 optional parameters
 
-* `-SignToolPath <String>`
-  * [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
+* `-SignToolPath <String>`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
+
 * `-Debugmode`
 
 <br>
@@ -364,19 +350,17 @@ This method might _arguably_ be more secure than using `-AllowNewApp_AuditEvents
 
 ### Requires 4 mandatory parameters
 
-* `-CertPath <String>`
-  - Path to the certificate `.cer` file.
-* `-SuppPolicyName <String>`
-  - Add a descriptive name for the Supplemental policy.
-* `-PolicyPaths <String[]>`
-  - Browse for the Base policy file that this Supplemental policy belongs to.
-* `-CertCN <String>`
-  * Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
+* `-CertPath <String>`: Path to the certificate `.cer` file.
+
+* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
+
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to.
+
+* `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
 ### Has 1 optional parameter
 
-* `-SignToolPath <String>`
-  * [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
+* `-SignToolPath <String>`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
 
 <br>
 <br>
