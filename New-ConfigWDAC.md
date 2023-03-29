@@ -45,9 +45,9 @@ New-ConfigWDAC [[-Deploy_LatestDriverBlockRules]]
     
 New-ConfigWDAC [[-Set_AutoUpdateDriverBlockRules]]
     
-New-ConfigWDAC [[-Make_PolicyFromAuditLogs]] [-Deployit] [-TestMode] [-RequireEVSigners] [-Debugmode]
-    
 New-ConfigWDAC [[-Prep_MSFTOnlyAudit]]
+    
+New-ConfigWDAC [[-Make_PolicyFromAuditLogs]] [-Deployit] [-TestMode] [-RequireEVSigners] [-Debugmode]
     
 New-ConfigWDAC [[-Make_LightPolicy]] [-Deployit] [-TestMode] [-RequireEVSigners]
     
@@ -145,6 +145,12 @@ Creates a scheduled task that runs every 7 days to automatically perform [the of
 
 <br>
 
+## -Prep_MSFTOnlyAudit
+
+Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices), by deploying the default AllowMicrosoft policy in Audit mode. No reboot required.
+
+<br>
+
 ## -Make_PolicyFromAuditLogs
 
 Creates a WDAC policy using the Audit event logs generated [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices).
@@ -180,32 +186,16 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
 
 <br>
 
-## -Prep_MSFTOnlyAudit
-
-Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices), by deploying the default AllowMicrosoft policy in Audit mode. Restart the system after running this to start generating audit event logs for code integrity operational.
-
-<br>
-
 ## -Make_LightPolicy
 
-Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) and has the following [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
+Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). The Policy uses has the same specifications as [AllowMSFT_WithBlockRules](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_allowmsft_withblockrules), with the following additional [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
 
 <br>
 
 | Rule number | Rule option |
 | ------------- | ------------- |
-| 0 | Enabled:UMCI |
-| 2 | Required:WHQL |
-| 5 | Enabled:Inherit Default Policy |
-| 6 | Enabled:Unsigned System Integrity Policy |
-| 11 | Disabled:Script Enforcement |
-| 12 | Required:Enforce Store Applications |
 | 14 | Enabled:Intelligent Security Graph Authorization |
 | 15 | Enabled:Invalidate EAs on Reboot |
-| 16 | Enabled:Update Policy No Reboot |
-| 17 | Enabled:Allow Supplemental Policies |
-| 19 | Enabled:Dynamic Code Security |
-| 20 | Enabled:Revoked Expired As Unsigned |
 
 <br>
 
@@ -339,6 +329,8 @@ A new supplemental policy will be created, it will be signed and deployed on the
 
 The entire process happens without the need for reboot.
 
+This parameter is specially useful for programs that install dirvers since driver files reside in `System32` folder and not in the program's folder. The Audit logs will capture and create allow rules for them.
+
 ### Requires 4 mandatory parameters
 
 * `-CertPath <String>`
@@ -368,7 +360,7 @@ A new supplemental policy will be created, it will be signed and deployed on the
 
 The entire process happens without the need for reboot.
 
-This method is arguably more secure than using `-AllowNewApp_AuditEvents` parameter since it strictly scans specified user defined folders.
+This method might _arguably_ be more secure than using `-AllowNewApp_AuditEvents` parameter since it strictly scans specified user defined folders.
 
 ### Requires 4 mandatory parameters
 
