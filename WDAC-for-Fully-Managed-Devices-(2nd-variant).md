@@ -18,7 +18,7 @@ In the file explorer's search bar, type `.7z`, if you find any files with that e
 
 Assuming the `installers` folder is located in `C:\` drive, run this PowerShell command:
 
-```PowerShell
+```powershell
 New-CIPolicy -FilePath .\SupplementalPolicy.xml -ScanPath "C:\installers" -Level PcaCertificate -Fallback FilePublisher, Publisher, SignedVersion, FileName, Hash -UserPEs -MultiplePolicyFormat -UserWriteablePaths
 ```
 
@@ -34,7 +34,7 @@ Copy the `AllowMicrosoft.xml` example policy located in `%OSDrive%\Windows\schem
 
 Run this [PowerShell command to merge](https://learn.microsoft.com/en-us/powershell/module/configci/merge-cipolicy) it with the policy file we created for application installers:
 
-```PowerShell
+```powershell
 Merge-CIPolicy -PolicyPaths <Path to AllowMicrosoft.xml policy file>, <Path to .\SupplementalPolicy.xml policy file> -OutputFilePath .\FinalPolicy.xml
 ```
 
@@ -46,7 +46,7 @@ Merge-CIPolicy -PolicyPaths <Path to AllowMicrosoft.xml policy file>, <Path to .
 
 [Reset both the PolicyID and BasePolicyID values](https://learn.microsoft.com/en-us/powershell/module/configci/set-cipolicyidinfo#-resetpolicyid) of it and also convert it to multi-policy format.
 
-```PowerShell
+```powershell
 Set-CiPolicyIdInfo -FilePath <Path to FinalPolicy.xml policy file> -ResetPolicyID
 ```
 
@@ -54,7 +54,7 @@ Set-CiPolicyIdInfo -FilePath <Path to FinalPolicy.xml policy file> -ResetPolicyI
 
 Set these [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options) for the final policy:
 
-```PowerShell
+```powershell
 @(0, 2, 6, 11, 12, 16, 17, 18, 19, 20) | ForEach-Object { Set-RuleOption -FilePath <Path to FinalPolicy.xml policy file> -Option $_ }
 ```
 
@@ -62,7 +62,7 @@ Set these [policy rule options](https://learn.microsoft.com/en-us/windows/securi
 
 Delete the following policy rule options from the final policy:
 
-```PowerShell
+```powershell
 @(1, 3, 4, 5, 7, 8, 9, 10, 13, 14, 15) | ForEach-Object { Set-RuleOption -FilePath <Path to FinalPolicy.xml policy file> -Option $_ -Delete }
 ```
 
@@ -70,7 +70,7 @@ Delete the following policy rule options from the final policy:
 
 [Set the hypervisor Code Integrity option for the final merged policy to `Strict`](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions)
 
-```PowerShell
+```powershell
 Set-HVCIOptions -Strict -FilePath <Path to FinalPolicy.xml policy file>
 ```
 
