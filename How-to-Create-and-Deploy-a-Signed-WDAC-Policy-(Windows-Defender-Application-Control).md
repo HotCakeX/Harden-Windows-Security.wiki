@@ -54,17 +54,17 @@ After Windows Server installation has finished, you can create a [Hyper-V standa
 
 <br>
 
-### Rename the server
+## Rename the server
 
 Choose a meaningful name, like `CAServer`. Use this [PowerShell cmdlet](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/rename-computer) to easily do that, it will restart the server to apply the new name.
 
-```PowerShell
+```powershell
 Rename-Computer CAServer -Restart
 ```
 
 <br>
 
-### Using GUI: Install Active Directory Domain Services
+## Using GUI: Install Active Directory Domain Services
 
 From Server Manager => Add Roles and Features => Role-based or feature-based installation => Select the current server you are on => Select Active Directory Domain Services from the list => Select "Add Features" => Continue the rest of the steps by selecting Next.
 
@@ -78,17 +78,17 @@ Next, choose a NetBIOS domain name, the default one will be OK. Confirm and proc
 
 <br>
 
-### Using PowerShell: Install Active Directory Domain Services
+## Using PowerShell: Install Active Directory Domain Services
 
 Install (AD DS) role
 
-```PowerShell
+```powershell
 Install-windowsfeature -name AD-Domain-Services -IncludeManagementTools
 ```
 
 Install a forest and set a forest password
 
-```PowerShell
+```powershell
 $password = ConvertTo-SecureString 'Bing6969' -AsPlainText -Force
 
 Install-ADDSForest -DomainName CAServer.com -DomainNetbiosName CASERVER0 -SafeModeAdministratorPassword $password -InstallDNS:$false -Force
@@ -97,7 +97,7 @@ Install-ADDSForest -DomainName CAServer.com -DomainNetbiosName CASERVER0 -SafeMo
 <br>
 <br>
 
-### Using GUI: Install Active Directory Certification Service and set up an Enterprise root CA (Certificate Authority)
+## Using GUI: Install Active Directory Certification Service and set up an Enterprise root CA (Certificate Authority)
 
 From Server Manager => Add Roles and Features => Role-based or feature-based installation => Select the current server we are on => Select Active Directory Certification Service => Select Next for the rest of the steps and finally select install.
 
@@ -111,42 +111,42 @@ On the Cryptography section, for Cryptographic Provider choose `RSA#Microsoft So
 
 <br>
 
-### Using PowerShell: Install Active Directory Certification Services and set up an Enterprise root CA
+## Using PowerShell: Install Active Directory Certification Services and set up an Enterprise root CA
 
 Install Active Directory Certificate Services
 
-```PowerShell
+```powershell
 Install-WindowsFeature Adcs-Cert-Authority -IncludeAllSubFeature
 ```
 
 Install a new Enterprise CA
 
-```PowerShell
+```powershell
 Install-AdcsCertificationAuthority -CAType EnterpriseRootCa -CryptoProviderName "RSA#Microsoft Software Key Storage Provider" -KeyLength 4096 -HashAlgorithmName SHA512 -ValidityPeriod Years -ValidityPeriodUnits 50 -Force
 
 ```
 
 Restart the server because it is required, and Server Manager says it too.
 
-```PowerShell
+```powershell
 Restart-Computer
 ```
 
 Lastly do this so that Certification Authority option will be added to Server Manager => Tools and its GUI will become accessible and visible
 
-```PowerShell
+```powershell
 Add-WindowsFeature Adcs-Cert-Authority -IncludeManagementTools
 ```
 
 <br>
 
-### Configure the Validity period of the issued certificates on the server
+## Configure the Validity period of the issued certificates on the server
 
 [Microsoft official guide for this](https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/change-certificates-expiration-date)
 
 We Increase the validity period of the certificates issued by the CA to 30 years:
 
-```PowerShell
+```powershell
 certutil -setreg ca\ValidityPeriod "Years" 
 certutil -setreg ca\ValidityPeriodUnits "30"
 ```
@@ -155,14 +155,14 @@ certutil -setreg ca\ValidityPeriodUnits "30"
 
 You can verify and confirm the results using these commands:
 
-```PowerShell
+```powershell
 certutil -getreg ca\ValidityPeriod 
 certutil -getreg ca\ValidityPeriodUnits
 ```
 
 <br>
 
-### Follow the official guide to create certificate template and generate the signing certificate
+## Follow the official guide to create certificate template and generate the signing certificate
 
 Now open Certification Authority, you can do so by searching for it in Windows search or from Server Manager => Tools.
 Once you open it, you can follow [the official guide from Microsoft](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control) to create the certificate template for WDAC policy signing and then request and create a certificate.
@@ -223,7 +223,7 @@ Now use the Edit button for DNS server assignment, set it to Manual, toggle the 
 
 Open an elevated PowerShell and [enter this](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/add-computer) to join the Active Directory domain:
 
-```PowerShell
+```powershell
 Add-Computer -DomainName <Domain> -Restart
 ```
 
@@ -253,13 +253,13 @@ The [Personal Information Exchange (.pfx)](https://learn.microsoft.com/en-us/win
 
 <br>
 
-## [Use `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to sign and deploy WDAC policies
+## [Use New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to sign and deploy WDAC policies
 
 <br>
 
 `New-ConfigWDAC` [module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) with the `-Sign_Deploy_Policy` [parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) can automate the entire process of signing and deploying a signed WDAC policy.
 
-```PowerShell
+```powershell
 New-ConfigWDAC [[-Sign_Deploy_Policy]] [-CertPath] <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
 ```
 
@@ -275,9 +275,9 @@ You need the `signtool.exe` to sign the `.cip` policy binary files.
 
 <br>
 
-## [Use `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to remove signed and deployed WDAC policies
+## [Use New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to remove signed and deployed WDAC policies
 
-```PowerShell
+```powershell
 New-ConfigWDAC [[-RemoveSignedPolicy]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> 
 ```
 
@@ -287,7 +287,7 @@ New-ConfigWDAC [[-RemoveSignedPolicy]] -PolicyPaths <String[]> [-SignToolPath <S
 
 After running the command above and restarting the system, you need to run this command and restart for a 2nd time, to finish completely removing the signed policies from the system.
 
-```PowerShell
+```powershell
 New-ConfigWDAC [[-RemoveUNsignedPolicy]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
 ```
 
@@ -297,13 +297,13 @@ New-ConfigWDAC [[-RemoveUNsignedPolicy]] [-PolicyIDs <String[]>] [-PolicyNames <
 
 # System Behavior
 
-### Activation Process
+## Activation Process
 
 After we copy the signed WDAC policy file `.cip` to the `EFI` and Windows folder, and restart one time, we can see in System Information that WDAC user-mode is being enforced and when you try to install an application not permitted by the deployed policy, it will be successfully blocked. At this point, since we are using UEFI Secure Boot, the **Anti Tampering** protection of the **Signed WDAC** kicks in and starts protecting WDAC policy against any tampering. We need to reboot the system one more time at least, [to verify everything](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-signed-policies-to-protect-windows-defender-application-control-against-tampering#verify-and-deploy-the-signed-policy) and make sure there is no boot failure.
 
 <br>
 
-### If Someone forcefully deletes the deployed WDAC policy file
+## If Someone forcefully deletes the deployed WDAC policy file
 
 * Deleting the `.cip` policy file from `C:\Windows\System32\CodeIntegrity\CiPolicies\Active` and then restarting the system multiple times won't have any effect at all on the status of WDAC. It will continue to work, and enforcement status will be shown in System Information. **This is how it protects itself against rogue administrators.**
 
@@ -323,18 +323,20 @@ After we copy the signed WDAC policy file `.cip` to the `EFI` and Windows folder
 
 <br>
 
-### When we activate Smart App Control
+## When we activate Smart App Control
 
 After completely deploying the Signed WDAC policy, if we turn on Smart App Control, which is [a variation of WDAC](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies), then it will take control of the Windows Defender Application Control User Mode Policy. After turning off Smart App Control, the signed WDAC policy will automatically take the control. So, after deploying the Signed WDAC policy, Smart App Control can either be turned on or turned off, either way, the signed WDAC policy will not be disabled and will turn on as soon as Smart App Control is turned off.
 
 <br>
 <br>
 
-# Extras: How to interact with the hidden EFI partition
+# Extras
+
+## How to interact with the hidden EFI partition
 
 Using [Diskpart](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskpart), Open an elevated PowerShell console and run these commands **one by one**:
 
-```PowerShell
+```powershell
 diskpart
 list disk
 # double check to make sure it's the correct disk if you have more than 1
@@ -351,17 +353,17 @@ The `EFI` partition will be available in This PC with letter `Z`, but you can't 
 
 <br>
 
-# Extras: How to find the FQDN (Fully Qualified Domain Name) of the Windows Server
+## How to find the FQDN (Fully Qualified Domain Name) of the Windows Server
 
 Using PowerShell
 
-```PowerShell
+```powershell
 (Get-ADComputer $(hostname)).DNSHostName
 ```
 
 or
 
-```PowerShell
+```powershell
 "$env:computername.$env:userdnsdomain"
 ```
 
