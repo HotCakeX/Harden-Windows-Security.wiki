@@ -12,19 +12,19 @@ An advanced PowerShell module called `New-ConfigWDAC` that automates a lot of ta
 
 #### Install the module
 
-```PowerShell
+```powershell
 Install-Module -Name New-ConfigWDAC -Force
 ```
 
 #### If it's installed, make sure it's up to date
 
-```PowerShell
+```powershell
 Update-Module -Name New-ConfigWDAC -Force
 ```
 
 #### Start using it
 
-```PowerShell
+```powershell
 New-ConfigWDAC -<Press Tab for auto parameter completion>
 ```
 
