@@ -62,7 +62,7 @@ When adding the details of the certificate to the WDAC Policy Make sure you **ad
 
 First, Block/Deny File rules are specified in `<FileRules>` element which is directly under `<SiPolicy>` element in the XML file. Deny rules are created by having `<Deny ID="ID_DENY_"` at the beginning of their lines, for example:
 
-```XML
+```xml
 <Deny ID="ID_DENY_AGENT64_SHA1" FriendlyName=<Textual Description/Name> Hash=<Hash Numbers> />
 ```
 
@@ -70,7 +70,7 @@ First, Block/Deny File rules are specified in `<FileRules>` element which is dir
 
 Second, there are File Reference rules for each Deny rule that only mentions them by ID, and these are exactly the same as Allow rules because only Rule IDs are mentioned and nothing about the nature of the rule itself. These are located in:
 
-```XML
+```xml
 <SiPolicy>
     <SigningScenarios>
         <SigningScenario>
@@ -90,7 +90,7 @@ Second, there are File Reference rules for each Deny rule that only mentions the
 
 Denied certificates/singers are first mentioned in `<SiPolicy` => `<Signers>` with the following syntax:
 
-```XML
+```xml
 <Signer ID="ID_SIGNER_VERISIGN_2010" Name="VeriSign Class 3 Code Signing 2010 CA">
 ... Other possible attributes ...
 </Signer>
@@ -100,7 +100,7 @@ Unlike file rules, this first part doesn't specify whether the certificate/singe
 
 In order to specify whether a certificate/singer should be denied/blocked or allowed, the ID of each signer must be specified in the second part of the XML policy file:
 
-```XML
+```xml
 <SigningScenarios>
     <SigningScenario Value="131" ID="ID_SIGNINGSCENARIO_<Some generic String>" FriendlyName="<Name>">
         <ProductSigners>
@@ -120,7 +120,7 @@ In order to specify whether a certificate/singer should be denied/blocked or all
 
 ## Using PowerShell
 
-```PowerShell
+```powershell
 Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard | select -Property *codeintegrity* | fl
 ```
 
@@ -139,7 +139,7 @@ Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\D
 
 ## [Using the built-in CiTool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands)
 
-```PowerShell
+```powershell
 CITool --refresh
 ```
 
@@ -159,13 +159,13 @@ It consists of 2 elements:
 
 This one has certificates/singers of kernel mode drivers
 
-```XML
+```xml
 <SigningScenario Value="131" ID="ID_SIGNINGSCENARIO_DRIVERS_1" FriendlyName="Driver Signing Scenarios">
 ```
 
 While this has certificates/singers of user-mode binaries and files
 
-```XML
+```xml
 <SigningScenario Value="12" ID="ID_SIGNINGSCENARIO_WINDOWS" FriendlyName="User Mode Signing Scenarios">
 ```
 
@@ -183,7 +183,6 @@ The `Value` and `ID` of them needs to stay the same but the `FriendlyName` can b
 
 ## Microsoft recommended block rules
 
-
 From [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules) document, copy the WDAC policy XML at the end (you might need to expand that section to view it), use a text editor like [VS Code](https://code.visualstudio.com/) to edit it as recommended:
 
 The blocklist policy includes "Allow all" rules for both kernel and user mode that make it safe to deploy as a standalone WDAC policy. We can even deploy it side-by-side with AllowMicrosoft policy, by keeping its allow rules in place. [Refer to this document about how multiple base policies work.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies)
@@ -194,12 +193,12 @@ On Windows versions 1903 and above, Microsoft recommends converting this policy 
 
 If merging into an existing policy that includes an explicit allowlist, you should first remove the two "Allow all" rules and their corresponding FileRuleRefs:
 
-```XML
+```xml
 <Allow ID="ID_ALLOW_A_1" FriendlyName="Allow Kernel Drivers" FileName="*" />
 <Allow ID="ID_ALLOW_A_2" FriendlyName="Allow User mode components" FileName="*" />
 ```
 
-```XML
+```xml
 <FileRuleRef RuleID="ID_ALLOW_A_1" />
 <FileRuleRef RuleID="ID_ALLOW_A_2" />
 ```
