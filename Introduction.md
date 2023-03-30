@@ -31,7 +31,7 @@ You need to [read this official document](https://learn.microsoft.com/en-us/wind
 
 <br>
 
-# `New-ConfigWDAC` Module
+# New-ConfigWDAC Module
 
 **I've created a WDAC module called `New-ConfigWDAC` that automates a lot of tasks, [All of the information about it available in here.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC)**
 
