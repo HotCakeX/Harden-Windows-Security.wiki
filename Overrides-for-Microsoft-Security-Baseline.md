@@ -86,7 +86,7 @@ Microsoft Security Baseline sets their status to disabled.
 
 Policy path:
 
-```PowerShell
+```powershell
 Computer Configuration\Windows Settings\
 ```
 
