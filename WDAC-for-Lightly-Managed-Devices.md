@@ -16,19 +16,19 @@
 
 ### Install the module
 
-```PowerShell
+```powershell
 Install-Module New-configWDAC -Force
 ```
 
 ### Create the SignedAndReputable WDAC policy
 
-```PowerShell
+```powershell
 New-ConfigWDAC -Make_LightPolicy
 ```
 
 ### Create + Deploy the SignedAndReputable WDAC policy on the system
 
-```PowerShell
+```powershell
 New-ConfigWDAC -Make_LightPolicy -Deployit
 ```
 
@@ -76,7 +76,7 @@ You can test it at this point by deploying it, or go to the next step to sign it
 
 In order for ISG to work properly, we need to [run this command](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#enable-the-necessary-services-to-allow-wdac-to-use-the-isg-correctly-on-the-client) in an elevated PowerShell console:
 
-```PowerShell
+```powershell
 appidtel start
 ```
 
@@ -84,7 +84,7 @@ appidtel start
 
 [Also run this command](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/applocker/configure-the-application-identity-service) to set the `Application Identity` (`AppIDSvc`) service startup to automatic. It's a protected service so can't be disabled or modified using Services snap-in.
 
-```PowerShell
+```powershell
 sc.exe config appidsvc start= auto
 ```
 
@@ -94,7 +94,7 @@ sc.exe config appidsvc start= auto
 
 Use [`New-ConfigWDAC`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) module to create supplemental policy
 
-```PowerShell
+```powershell
 New-ConfigWDAC [[-Make_SuppPolicy]] -ScanLocation <String> -SuppPolicyName <String> [-Deployit] -PolicyPaths <String[]>
 ```
 
