@@ -14,7 +14,7 @@
 
 Install Hyper-V role from optional Windows features if you haven't already.
 
-```PowerShell
+```powershell
  if((get-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM).state -eq 'disabled'){enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All -norestart}
  ```
 
@@ -28,7 +28,7 @@ Install Hyper-V role from optional Windows features if you haven't already.
 
 ### [Using the `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-prep_systemfor_msftonlyaudit)
 
-```PowerShell
+```powershell
 Install-Module -Name New-ConfigWDAC -Force
 New-ConfigWDAC -Prep_MSFTOnlyAudit
 ```
@@ -51,11 +51,11 @@ Installing 3rd party non-Microsoft programs, while `AllowMicrosoft` policy in Au
 
 Use [`New-ConfigWDAC` Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_policyfromauditlogs) with the following parameter:
 
-```PowerShell
+```powershell
 New-ConfigWDAC -Make_PolicyFromAuditLogs
 ```
 
-[__There are more optional parameter you can use.__](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_policyfromauditlogs)
+[**There are more optional parameter you can use.**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_policyfromauditlogs)
 
 <br>
 
