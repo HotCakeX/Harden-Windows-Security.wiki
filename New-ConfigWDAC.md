@@ -1,4 +1,4 @@
-# `New-ConfigWDAC` (Windows Defender Application Control) Module
+# New-ConfigWDAC (Windows Defender Application Control) Module
 
 An advanced PowerShell module called `New-ConfigWDAC` that automates a lot of tasks related to Windows Defender Application Control, [you can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/New-ConfigWDAC/New-ConfigWDAC.ps1) and [PowerShell Gallery](https://www.powershellgallery.com/packages/New-ConfigWDAC).
 
