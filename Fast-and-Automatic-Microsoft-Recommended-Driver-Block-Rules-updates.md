@@ -6,11 +6,11 @@
 
 [This is the GitHub source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules.md) for the XML content shown on the Microsoft document website. You can see when the last time it was changed was, read the change history and commit messages. The script below **automates** the required [steps explained on the document](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) to download and deploy the recommended driver block rules. Make sure you are using the latest version of Windows.
 
-## Use the [`New-ConfigWDAC`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_scheduledtask_autoupdate_driverblockrules) Module
+## Use the [New-ConfigWDAC](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_scheduledtask_autoupdate_driverblockrules) Module
 
 You can [use the `New-ConfigWDAC` Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) to create a scheduled task in Windows that will **automatically** run the script below every 7 days.
 
-```PowerShell
+```powershell
 Install-Module -Name New-ConfigWDAC -Force
 New-ConfigWDAC -Make_ScheduledTask_AutoUpdate_DriverBlockRules
 ```
@@ -18,7 +18,7 @@ New-ConfigWDAC -Make_ScheduledTask_AutoUpdate_DriverBlockRules
 <details>
 <summary>The script</summary>
 
-```PowerShell
+```powershell
 try {
     Invoke-WebRequest -Uri "https://aka.ms/VulnerableDriverBlockList" -OutFile VulnerableDriverBlockList.zip -ErrorAction Stop
 }
