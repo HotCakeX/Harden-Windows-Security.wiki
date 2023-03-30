@@ -32,6 +32,8 @@ New-ConfigWDAC -<Press Tab for auto parameter completion>
 
 ## Here is the list of parameters the module supports with the syntaxes
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Auto%20Completer%20menu.apng)
+
 ### SYNTAX
 
 ```powershell
@@ -219,11 +221,15 @@ Lists the non-System WDAC Policies using [CITool](https://learn.microsoft.com/en
 
 ## -VerifyWDACStatus
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Verify%20WDAC.apng)
+
 Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes#how-to-verify-the-status-of-user-mode-and-kernel-mode-wdac-on-a-system) of User-mode and Kernel-mode application control.
 
 <br>
 
 ## -Sign_Deploy_Policy
+
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Sign%20and%20Deploy.apng)
 
 ### [Signs and Deploys a WDAC policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
 
