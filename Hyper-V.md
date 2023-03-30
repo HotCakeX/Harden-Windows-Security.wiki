@@ -4,7 +4,7 @@
 * Shielding a VM is for keeping bad actors or malware out of the VM, not for keeping malware inside VM. i.e., Shielding a VM is for keeping the VM secure, not for keeping the host secure.
 * You can use the command below to get details about your Hyper-V host, including checks whether your host runs in local/standalone mode or is part of a [Guarded Fabric](https://learn.microsoft.com/en-us/windows-server/security/guarded-fabric-shielded-vm/guarded-fabric-and-shielded-vms)
 
-```PowerShell
+```powershell
 HgsClientConfiguration
 ```
 
@@ -37,7 +37,7 @@ You can Import/Export the certificates using GUI, but here I'm going to show how
 
 ### Export all the available Host Guardian service certificates with private keys and extended properties
 
-```PowerShell
+```powershell
 $CertificatePassword = ConvertTo-SecureString -String "hotcakex" -Force -AsPlainText
 Get-Item "Cert:\LocalMachine\Shielded VM Local Certificates\*" | ForEach-Object {
 Export-PfxCertificate -Cert $_ -FilePath ".\$($_.Issuer)-$($_.Thumbprint).pfx" -Password $CertificatePassword -CryptoAlgorithmOption AES256_SHA256}
@@ -47,7 +47,7 @@ Export-PfxCertificate -Cert $_ -FilePath ".\$($_.Issuer)-$($_.Thumbprint).pfx" -
 
 ### Import the certificates with private keys
 
-```PowerShell
+```powershell
 $ShieldedCertsPath = 'Cert:\LocalMachine\Shielded VM Local Certificates'; if (-NOT (Test-Path $ShieldedCertsPath)) { New-Item -Path 'Cert:\LocalMachine\Shielded VM Local Certificates' }
 $CertificatePassword = ConvertTo-SecureString -String "hotcakex" -Force -AsPlainText
 $CertificateLocation = "C:\Users\Admin\OneDrive\Desktop\Hyper-V Guardian certificates\*.pfx"
@@ -83,7 +83,7 @@ https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/user-guide/n
 
 The command is this
 
-```PowerShell
+```powershell
 Set-VMProcessor -VMName <VMName> -ExposeVirtualizationExtensions $true
 ```
 
@@ -91,12 +91,12 @@ but in order to automatically enable nested virtualization for all VMs, this is 
 
 > All of the VMs must be in Off state when enabling nested virtualization
 
-```PowerShell
+```powershell
 (Get-VM).name | ForEach-Object {Set-VMProcessor -VMName $_ -ExposeVirtualizationExtensions $true}
 ```
 
 This is how to verify nested virtualization is enabled for all of your VMs
 
-```PowerShell
+```powershell
 (Get-VM).name | ForEach-Object {get-VMProcessor -VMName $_} | Select-Object -Property VMName,ExposeVirtualizationExtensions
 ```
