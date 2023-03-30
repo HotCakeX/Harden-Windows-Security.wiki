@@ -35,13 +35,13 @@ When you unzip the Microsoft Security Baseline file, you will find this folder s
 
 Quoting from the PDF file supplied by LGPO:
 
-> LGPO.exe is a command-line utility that is designed to help automate management of Local Group Policy. It can import and apply settings from Registry Policy (Registry.pol) files, security templates, Advanced Auditing backup files, as well as from formatted “LGPO text” files and Policy Analyzer '.PolicyRules' XML files.
+> LGPO.exe is a command-line utility that is designed to help automate management of Local Group Policy. It can import and apply settings from Registry Policy (Registry.pol) files, security templates, Advanced Auditing backup files, as well as from formatted "LGPO text" files and Policy Analyzer '.PolicyRules' XML files.
 >
 > It can export local policy to a GPO backup. It can export the contents of a Registry Policy file to the 'LGPO textformat' that can then be edited, and can build a Registry Policy file from an LGPO text file. (The syntax for LGPO text files is described later in this document.)
 >
-> LGPO.exe has four command-line forms: for importing and applying settings to local policy – including to Multiple Local Group Policy Objects (MLGPO)1 ; for creating a GPO backup; for parsing a Registry Policy file and outputting “LGPO” text; for producing a Registry Policy file from an LGPO text file.
+> LGPO.exe has four command-line forms: for importing and applying settings to local policy – including to Multiple Local Group Policy Objects (MLGPO)1 ; for creating a GPO backup; for parsing a Registry Policy file and outputting "LGPO" text; for producing a Registry Policy file from an LGPO text file.
 >
-> All output is written to LGPO.exe’s standard output, and all diagnostic and error information is written to its standard error. Both can be redirected to files using standard command shell operations. To support batch file use, LGPO.exe’s exit code is 0 on success and non-zero on any error.
+> All output is written to LGPO.exe's standard output, and all diagnostic and error information is written to its standard error. Both can be redirected to files using standard command shell operations. To support batch file use, LGPO.exe's exit code is 0 on success and non-zero on any error.
 
 <br>
 
@@ -57,19 +57,19 @@ Quoting from the PDF file supplied by LGPO:
 
 Use this command to back up the currently set local group policies to drive `C`
 
-```PowerShell
+```powershell
 .\LGPO.exe /b C:
 ```
 
 #### How to Import Group Policy Objects from a backup, created using LGPO.exe, to the local system
 
-```PowerShell
+```powershell
 .\LGPO.exe /g 'Path to the backup'
 ```
 
 Example:
 
-```PowerShell
+```powershell
 .\LGPO.exe /g 'C:\{841474E6-33EC-418C-B884-EA0F7C8195DB}'
 ```
 
@@ -79,7 +79,7 @@ _(This only contains everything in `Computer (Machine) Configuration -> Administ
 
 [Registry Policy File Format](https://learn.microsoft.com/en-us/previous-versions/windows/desktop/policy/registry-policy-file-format)
 
-```PowerShell
+```powershell
 .\LGPO.exe /m <Path to registry.pol file>
 ```
 
@@ -89,7 +89,7 @@ _(This only contains everything in Computer (Machine) Configuration -> Windows S
 
 [Security policy settings](https://learn.microsoft.com/en-us/windows/security/threat-protection/security-policy-settings/security-policy-settings)
 
-```PowerShell
+```powershell
 .\LGPO.exe /s ".\GPOX\DomainSysvol\GPO\Machine\microsoft\windows nt\SecEdit\GptTmpl.inf"
 ```
 
@@ -103,7 +103,7 @@ Quoting from the PDF file supplied by Policy Analyzer:
 >
 > It can also compare one or more GPOs against local effective state. You can export all its findings to a Microsoft Excel spreadsheet.
 >
-> Policy Analyzer lets you treat a set of GPOs as a single unit, and represents all settings in one or more GPOs in a single “.PolicyRules” XML file. You can also use .PolicyRules files with LGPO.exe v3.0 to apply those GPOs to a computer’s local policy, instead of having to copy GPO backups around.
+> Policy Analyzer lets you treat a set of GPOs as a single unit, and represents all settings in one or more GPOs in a single ".PolicyRules" XML file. You can also use .PolicyRules files with LGPO.exe v3.0 to apply those GPOs to a computer's local policy, instead of having to copy GPO backups around.
 
 [What is the Policy Analyzer tool?](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-security-configuration-framework/security-compliance-toolkit-10#what-is-the-policy-analyzer-tool)
 
@@ -115,11 +115,11 @@ Quoting from the PDF file supplied by Policy Analyzer:
 
 In Policy Analyzer, there is an option called `Compare to Effective State`. Quoting from the PDF file that ships with Policy Analyzer program regarding that option:
 
-> Enable one or more of the Policy Rule sets’ checkboxes and click “Compare to Effective State” to compare the selected baselines against the local computer’s current configured state. The operation will require UAC elevation if any of the selected baselines include security template or advanced auditing settings that require elevation to retrieve.
+> Enable one or more of the Policy Rule sets' checkboxes and click "Compare to Effective State" to compare the selected baselines against the local computer's current configured state. The operation will require UAC elevation if any of the selected baselines include security template or advanced auditing settings that require elevation to retrieve.
 >
-> The Policy Viewer will show the combined settings from all the selected Policy Rule sets in one column under the heading “Baseline(s),” and the corresponding current settings on the local computer and the logged-on user in a separate column under the heading “Effective state.”
+> The Policy Viewer will show the combined settings from all the selected Policy Rule sets in one column under the heading "Baseline(s)," and the corresponding current settings on the local computer and the logged-on user in a separate column under the heading "Effective state."
 >
-> The effective state settings are also saved to a new .PolicyRules file with a name combining “EffectiveState_,” the current computer name, and the current date and time in the format “yyyyMMdd- HHmmss.” For example, “EffectiveState_WKS51279_20200210-183947.PolicyRules.”
+> The effective state settings are also saved to a new .PolicyRules file with a name combining "EffectiveState_," the current computer name, and the current date and time in the format "yyyyMMdd- HHmmss." For example, "EffectiveState_WKS51279_20200210-183947.PolicyRules."
 
 <br>
 
@@ -190,7 +190,7 @@ _You can also use [Virus Total website](https://www.virustotal.com/gui/home/uplo
 
 This command gets the information about all installed provisioning packages on your system.
 
-```PowerShell
+```powershell
 Get-ProvisioningPackage -AllInstalledPackages
 ```
 
@@ -202,11 +202,11 @@ Get-ProvisioningPackage -AllInstalledPackages
 
 [Link to Microsoft Employee's comment](https://www.reddit.com/r/Intune/comments/pc4btv/comment/hai3o3s/?utm_source=share&utm_medium=web2x&context=3)
 
-Download Windows Configuration Designer from [Microsoft Store](https://apps.microsoft.com/store/detail/windows-configuration-designer/9NBLGGH4TX22) or from [Windows ADK](https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install) or from [Windows insiders ADK](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewADK), to easily[ create provisioning packages](https://learn.microsoft.com/en-us/windows/configuration/provisioning-packages/provisioning-create-package) for your device(s)
+Download Windows Configuration Designer from [Microsoft Store](https://apps.microsoft.com/store/detail/windows-configuration-designer/9NBLGGH4TX22) or from [Windows ADK](https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install) or from [Windows insiders ADK](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewADK), to easily [create provisioning packages](https://learn.microsoft.com/en-us/windows/configuration/provisioning-packages/provisioning-create-package) for your device(s)
 
 You can use [gpresult](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/gpresult) to see more info about Group Policies on your computer
 
-```PowerShell
+```powershell
 # What policies are applied to your computer:
 gpresult /z
 # or
