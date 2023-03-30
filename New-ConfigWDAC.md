@@ -82,17 +82,23 @@ REMARKS
 
 ## -Get_BlockRules
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Get%20Block%20Rules.apng)
+
 Creates a WDAC policy file called `Microsoft recommended block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules.md) for [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules), with "AllowAll" rules and audit mode rule option removed. Also set [HVCI to strict](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
 
 <br>
 
 ## -Get_DriverBlockRules
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Get%20Driver%20block%20rules.apng)
+
 Creates a WDAC policy file called `Microsoft recommended driver block rules.XML` from [the official source](https://github.com/MicrosoftDocs/windows-itpro-docs/blob/public/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules.md) for [Microsoft recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules), with "AllowAll" rules and audit mode rule option removed. Also set [HVCI to strict](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
 
 <br>
 
 ## -Make_AllowMSFT_WithBlockRules
+
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Make%20Microsoft%20plus%20block%20rules.apng)
 
 Calls the `-Get_BlockRules` parameter to get the Microsoft recommended block rules, and merges them with `AllowMicrosoft default policy`. The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) and has the following [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
 
