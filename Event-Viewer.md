@@ -14,7 +14,7 @@ Or you can activate that Audit using this command, but it will only temporarily 
 
 <br>
 
-```PowerShell
+```powershell
 Auditpol /set /category:"System" /SubCategory:"Filtering Platform Packet Drop" /success:enable /failure:enable
 ```
 
@@ -26,7 +26,7 @@ For example, if you visit a website or access a server that is hosted in one of 
 
 <br>
 
-```PowerShell
+```powershell
 foreach ($event in Get-WinEvent -FilterHashtable @{LogName = 'Security'; ID = 5152 }) {
     $xml = [xml]$event.toxml();
     $xml.event.eventdata.data | 
