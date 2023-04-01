@@ -12,7 +12,8 @@ An advanced PowerShell module called `New-ConfigWDAC` that automates a lot of ta
 ## Features
 
 * Uses the official documented methods on Microsoft website only
-* Checks for new version when you run it and will update itself automatically if necessary. (This can be bypassed if `-SkipVersionCheck` is used, ___Not recommended___)
+* Checks for new version when you run it and will update itself automatically if necessary.
+  - (This can be bypassed if `-SkipVersionCheck` is used, but ___Not recommended___)
 
 ## How to use it
 
@@ -158,6 +159,10 @@ Creates a scheduled task that runs every 7 days to automatically perform [the of
 
 Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices), by deploying the default AllowMicrosoft policy in Audit mode. No reboot required.
 
+### Has 1 optional parameter
+
+* `[-LogSize <Int64>]` - Specify the log size for `Microsoft-Windows-CodeIntegrity/Operational` events. The values must be in the form of <Digit + Data measurement unit>. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
+
 <br>
 
 ## -Make_PolicyFromAuditLogs
@@ -178,6 +183,8 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
   - `FileRulesAndFileRefs.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
   - `DeletedFilesHashes.xml` - Policy file that contains File Rules and Rule refs for the files that no longer exist on the disk.
   - `AuditLogsPolicy_NoDeletedFiles.xml` - The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
+
+* `[-LogSize <Int64>]` - Specify the log size for `Microsoft-Windows-CodeIntegrity/Operational` events. The values must be in the form of <Digit + Data measurement unit>. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
   
 <br>
 
@@ -344,7 +351,7 @@ This parameter is specially useful for programs that install dirvers since drive
 
 * `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
-### Has 2 optional parameters
+### Has 3 optional parameters
 
 * `-SignToolPath <String>`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
 
@@ -352,6 +359,8 @@ This parameter is specially useful for programs that install dirvers since drive
   - `FileRulesAndFileRefs.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
   - `EventsSupplementalPolicy.xml` - The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
   - `ProgramDir_ScanResults*.xml` - Policy file(s) that belong to the user provided folder(s) to scan based on the specified Level and Fallback parameters.
+
+* `[-LogSize <Int64>]` - Specify the log size for `Microsoft-Windows-CodeIntegrity/Operational` events. The values must be in the form of <Digit + Data measurement unit>. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
 
 <br>
 
