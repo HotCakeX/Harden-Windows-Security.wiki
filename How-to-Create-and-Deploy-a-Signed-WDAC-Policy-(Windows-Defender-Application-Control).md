@@ -7,7 +7,7 @@
 * [Refer to Microsoft's website](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control-design-guide) or [my other wiki posts](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction) If you want to learn about WDAC itself and how to create a customized WDAC for your own environment.
 
 * Always test and deploy your WDAC policy in Audit mode first to make sure it works correctly, before deploying the Signed version of it.
-  - The [`New-ConfigWDAC`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) module has an optional parameter called `[-TestMode]` that will deploy the policies with `Boot Audit on Failure` and `Advanced Boot Options Menu` policy rule options.
+  - The [New-ConfigWDAC](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) module has an optional parameter called `[-TestMode]` that will deploy the policies with `Boot Audit on Failure` and `Advanced Boot Options Menu` policy rule options.
 
 <br>
 
@@ -29,9 +29,10 @@ But if you aren't familiar, keep reading as I've thoroughly explained every step
 
 # Prerequisites
 
-* Latest Windows Server, it's free for 180 days for evaluation and comes in ISO and VHDX formats. Preferably use Windows Server insider vNext because it has the newest features and visual upgrades.
-  - [Download Windows Server 2022](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022) from [Microsoft Evaluation Center](https://www.microsoft.com/en-us/evalcenter)
-  - [Download Windows Server insider vNext](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewserver)
+Latest Windows Server, it's free for 180 days for evaluation and comes in ISO and VHDX formats. Preferably use Windows Server insider vNext because it has the newest features and visual upgrades.
+
+* [Download Windows Server 2022](https://www.microsoft.com/en-us/evalcenter/evaluate-windows-server-2022) from [Microsoft Evaluation Center](https://www.microsoft.com/en-us/evalcenter)
+* [Download Windows Server insider vNext](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewserver)
 
 <br>
 
@@ -253,17 +254,17 @@ The [Personal Information Exchange (.pfx)](https://learn.microsoft.com/en-us/win
 
 <br>
 
-## [Use New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to sign and deploy WDAC policies
+## Use [New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-Sign_Deploy_Policies) to sign and deploy WDAC policies
 
 <br>
 
-`New-ConfigWDAC` [module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) with the `-Sign_Deploy_Policy` [parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) can automate the entire process of signing and deploying a signed WDAC policy.
+[New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) with the `-Sign_Deploy_Policies` [parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-Sign_Deploy_Policies) can automate the entire process of signing and deploying a signed WDAC policy.
 
 ```powershell
-New-ConfigWDAC [[-Sign_Deploy_Policy]] [-CertPath] <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+New-ConfigWDAC [[-Sign_Deploy_Policies]] [-CertPath] <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
 ```
 
-### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy)**
+### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-Sign_Deploy_Policies)**
 
 <br>
 
@@ -275,23 +276,23 @@ You need the `signtool.exe` to sign the `.cip` policy binary files.
 
 <br>
 
-## [Use New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-sign_deploy_policy) to remove signed and deployed WDAC policies
+## Use [New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-Sign_Deploy_Policies) to remove signed and deployed WDAC policies
 
 ```powershell
-New-ConfigWDAC [[-RemoveSignedPolicy]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> 
+New-ConfigWDAC [[-RemoveSignedPolicies]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> 
 ```
 
-### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-removesignedpolicy)**
+### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-RemoveSignedPolicies)**
 
 <br>
 
 After running the command above and restarting the system, you need to run this command and restart for a 2nd time, to finish completely removing the signed policies from the system.
 
 ```powershell
-New-ConfigWDAC [[-RemoveUNsignedPolicy]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
+New-ConfigWDAC [[-RemovePolicies]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
 ```
 
-### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-removeunsignedpolicy)**
+### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-RemovePolicies)**
 
 <br>
 
