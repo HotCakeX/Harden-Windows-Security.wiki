@@ -26,14 +26,15 @@ Install Hyper-V role from optional Windows features if you haven't already.
 
 ## Prepare a Base policy
 
-### [Using the `New-ConfigWDAC` module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-prep_systemfor_msftonlyaudit)
+### [Using the New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC)
 
 ```powershell
-Install-Module -Name New-ConfigWDAC -Force
 New-ConfigWDAC -Prep_MSFTOnlyAudit
 ```
 
 It deploys the the default AllowMicrosoft policy in audit mode. After running the command, restart your system.
+
+#### [Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-prep_msftonlyaudit)
 
 <br>
 
