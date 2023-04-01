@@ -310,7 +310,7 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 
 ## -RemovePolicies
 
-Removes Unsigned deployed WDAC policies as well as Signed deployed Supplemental WDAC policies
+Removes Unsigned deployed WDAC policies as well as [Signed deployed Supplemental WDAC policies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes#removing-supplemental-policies)
 
 ### Has 2 parameters
 
