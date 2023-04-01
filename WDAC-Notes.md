@@ -54,9 +54,19 @@ When adding the details of the certificate to the WDAC Policy Make sure you **ad
 
 <br>
 
-# How Deny rules for files and certificates/signers are specified
+## Removing Supplemental policies
+
+Whether the deployed supplemental policy is unsigned or signed, you can remove it just like any unsigned policy using CITool.
 
 <br>
+
+## What if you Deploy Unsigned Supplemental policy on Signed system?
+
+If you deploy an unsigned supplemental policy on a system where all policies including base and supplemental, are signed, the deployed unsigned supplemental policy will be ignored.
+
+<br>
+
+# How Deny rules for files and certificates/signers are specified
 
 ## Denied File Rules
 
