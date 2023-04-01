@@ -37,37 +37,37 @@ New-ConfigWDAC -<Press Tab for auto parameter completion>
 ### SYNTAX
 
 ```powershell
-New-ConfigWDAC [[-Get_BlockRules]]
+New-ConfigWDAC [[-Get_BlockRules]] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-Get_DriverBlockRules]]
+New-ConfigWDAC [[-Get_DriverBlockRules]] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-Make_AllowMSFT_WithBlockRules]] [-Deployit] [-TestMode] [-RequireEVSigners]
+New-ConfigWDAC [[-Make_AllowMSFT_WithBlockRules]] [-SkipVersionCheck] [-Deployit] [-TestMode] [-RequireEVSigners]
     
-New-ConfigWDAC [[-Deploy_LatestDriverBlockRules]]
+New-ConfigWDAC [[-Deploy_LatestDriverBlockRules]] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-Set_AutoUpdateDriverBlockRules]]
+New-ConfigWDAC [[-Set_AutoUpdateDriverBlockRules]] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-Prep_MSFTOnlyAudit]]
+New-ConfigWDAC [[-Prep_MSFTOnlyAudit]] [-SkipVersionCheck] [-LogSize <Int64>]
     
-New-ConfigWDAC [[-Make_PolicyFromAuditLogs]] [-Deployit] [-TestMode] [-RequireEVSigners] [-Debugmode]
+New-ConfigWDAC [[-Make_PolicyFromAuditLogs]] [-SkipVersionCheck] [-Deployit] [-TestMode] [-RequireEVSigners] [-Debugmode] [-LogSize <Int64>]
     
-New-ConfigWDAC [[-Make_LightPolicy]] [-Deployit] [-TestMode] [-RequireEVSigners]
+New-ConfigWDAC [[-Make_LightPolicy]] [-SkipVersionCheck] [-Deployit] [-TestMode] [-RequireEVSigners]
     
-New-ConfigWDAC [[-ListActivePolicies]]
+New-ConfigWDAC [[-ListActivePolicies]] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-VerifyWDACStatus]]
+New-ConfigWDAC [[-VerifyWDACStatus]] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-Sign_Deploy_Policy]] [-CertPath] <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+New-ConfigWDAC [[-Sign_Deploy_Policy]] [-SkipVersionCheck] -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
     
-New-ConfigWDAC [[-Make_SuppPolicy]] -ScanLocation <String> -SuppPolicyName <String> [-Deployit] -PolicyPaths <String[]>
+New-ConfigWDAC [[-Make_SuppPolicy]] [-SkipVersionCheck] -ScanLocation <String> -SuppPolicyName <String> [-Deployit] -PolicyPaths <String[]>
     
-New-ConfigWDAC [[-RemoveSignedPolicy]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+New-ConfigWDAC [[-RemoveSignedPolicy]] [-SkipVersionCheck] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
     
-New-ConfigWDAC [[-RemoveUNsignedPolicy]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
+New-ConfigWDAC [[-RemoveUNsignedPolicy]] [-SkipVersionCheck] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
     
-New-ConfigWDAC [[-AllowNewApp_AuditEvents]] [-CertPath] <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-Debugmode]
+New-ConfigWDAC [[-AllowNewApp_AuditEvents]] [-SkipVersionCheck] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-Debugmode] [-LogSize <Int64>]
     
-New-ConfigWDAC [[-AllowNewApp]] [-CertPath] <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+New-ConfigWDAC [[-AllowNewApp]] [-SkipVersionCheck] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
 
 
 REMARKS
