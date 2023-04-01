@@ -1,28 +1,28 @@
 # New-ConfigWDAC (Windows Defender Application Control) Module
 
-An advanced PowerShell module called `New-ConfigWDAC` that automates a lot of tasks related to Windows Defender Application Control, [you can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/New-ConfigWDAC/New-ConfigWDAC.ps1) and [PowerShell Gallery](https://www.powershellgallery.com/packages/New-ConfigWDAC).
+An advanced PowerShell module called `New-ConfigWDAC` that automates a lot of tasks related to Windows Defender Application Control, [you can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/tree/main/New-ConfigWDAC) and [PowerShell Gallery](https://www.powershellgallery.com/packages/New-ConfigWDAC).
 
-* ___[Requires PowerShell 7.3.3 and above](https://github.com/PowerShell/PowerShell/releases)___
+## Requirements
 
-* ___Requires Windows 11 version 22H2 and above___
+* [PowerShell 7.3.3 and above](https://github.com/PowerShell/PowerShell/releases)
+* Windows 11 version 22H2 and above
+* Administrator Privileges
+* Internet Connection
+
+## Features
+
+* Uses the official documented methods on Microsoft website only
+* Checks for new version when you run it and will update itself automatically if necessary. (This can be bypassed if `-SkipVersionCheck` is used, ___Not recommended___)
 
 ## How to use it
 
-### Using PowerShell Gallery's source (run as Admin)
-
-#### Install the module
+### Install the module
 
 ```powershell
 Install-Module -Name New-ConfigWDAC -Force
 ```
 
-#### If it's installed, make sure it's up to date
-
-```powershell
-Update-Module -Name New-ConfigWDAC -Force
-```
-
-#### Start using it
+### Start using it
 
 ```powershell
 New-ConfigWDAC -<Press Tab for auto parameter completion>
@@ -41,33 +41,33 @@ New-ConfigWDAC [[-Get_BlockRules]] [-SkipVersionCheck]
     
 New-ConfigWDAC [[-Get_DriverBlockRules]] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-Make_AllowMSFT_WithBlockRules]] [-SkipVersionCheck] [-Deployit] [-TestMode] [-RequireEVSigners]
+New-ConfigWDAC [[-Make_AllowMSFT_WithBlockRules]] [-Deployit] [-TestMode] [-RequireEVSigners] [-SkipVersionCheck]
     
 New-ConfigWDAC [[-Deploy_LatestDriverBlockRules]] [-SkipVersionCheck]
     
 New-ConfigWDAC [[-Set_AutoUpdateDriverBlockRules]] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-Prep_MSFTOnlyAudit]] [-SkipVersionCheck] [-LogSize <Int64>]
+New-ConfigWDAC [[-Prep_MSFTOnlyAudit]] [-LogSize <Int64>] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-Make_PolicyFromAuditLogs]] [-SkipVersionCheck] [-Deployit] [-TestMode] [-RequireEVSigners] [-Debugmode] [-LogSize <Int64>]
+New-ConfigWDAC [[-Make_PolicyFromAuditLogs]] [-Deployit] [-TestMode] [-RequireEVSigners] [-Debugmode] [-LogSize <Int64>] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-Make_LightPolicy]] [-SkipVersionCheck] [-Deployit] [-TestMode] [-RequireEVSigners]
+New-ConfigWDAC [[-Make_LightPolicy]] [-Deployit] [-TestMode] [-RequireEVSigners] [-SkipVersionCheck]
     
 New-ConfigWDAC [[-ListActivePolicies]] [-SkipVersionCheck]
     
 New-ConfigWDAC [[-VerifyWDACStatus]] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-Sign_Deploy_Policy]] [-SkipVersionCheck] -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+New-ConfigWDAC [[-Sign_Deploy_Policies]] -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-SkipVersionCheck]
     
-New-ConfigWDAC [[-Make_SuppPolicy]] [-SkipVersionCheck] -ScanLocation <String> -SuppPolicyName <String> [-Deployit] -PolicyPaths <String[]>
+New-ConfigWDAC [[-Make_SuppPolicy]] -ScanLocation <String> -SuppPolicyName <String> [-Deployit] -PolicyPaths <String[]> [-SkipVersionCheck]
     
-New-ConfigWDAC [[-RemoveSignedPolicy]] [-SkipVersionCheck] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+New-ConfigWDAC [[-RemoveSignedPolicies]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-SkipVersionCheck]
     
-New-ConfigWDAC [[-RemoveUNsignedPolicy]] [-SkipVersionCheck] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
+New-ConfigWDAC [[-RemovePolicies]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-AllowNewApp_AuditEvents]] [-SkipVersionCheck] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-Debugmode] [-LogSize <Int64>]
+New-ConfigWDAC [[-AllowNewApps_AuditEvents]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-Debugmode] [-LogSize <Int64>] [-SkipVersionCheck]
     
-New-ConfigWDAC [[-AllowNewApp]] [-SkipVersionCheck] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+New-ConfigWDAC [[-AllowNewApps]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-SkipVersionCheck]
 
 
 REMARKS
@@ -237,7 +237,7 @@ Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC
 
 <br>
 
-## -Sign_Deploy_Policy
+## -Sign_Deploy_Policies
 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Sign%20and%20Deploy.apng)
 
@@ -287,7 +287,7 @@ Create a supplementary policy for a base policy. The created policy uses [strict
 
 <br>
 
-## -RemoveSignedPolicy
+## -RemoveSignedPolicies
 
 Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/disable-windows-defender-application-control-policies) to Re-Deploy the Signed WDAC policies with `6 Enabled:Unsigned System Integrity Policy` rule option.
 
@@ -301,9 +301,9 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 
 <br>
 
-## -RemoveUNsignedPolicy
+## -RemovePolicies
 
-Removes __Unsigned__ deployed WDAC policies.
+Removes Unsigned deployed WDAC policies as well as Signed deployed Supplemental WDAC policies
 
 ### Has 2 parameters
 
@@ -320,13 +320,13 @@ __Hint:__ First use `-ListActivePolicies` parameter to list the deployed policie
 
 <br>
 
-## -AllowNewApp_AuditEvents
+## -AllowNewApps_AuditEvents
 
 While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
  After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders (with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels) along with Event viewer Code integrity operational Audit logs (`Hash` Level only).
 
- The Audit logs that will be included in the scan are only the ones created from the time you ran the module with `-AllowNewApp_AuditEvents` parameter till the time you finished app installations and browsed for folders to scan.
+ The Audit logs that will be included in the scan are only the ones created from the time you ran the module with `-AllowNewApps_AuditEvents` parameter till the time you finished app installations and browsed for folders to scan.
 
 A new supplemental policy will be created, it will be signed and deployed on the system. The base policy that was initially set to Audit mode will also revert back to enforced mode.
 
@@ -355,7 +355,7 @@ This parameter is specially useful for programs that install dirvers since drive
 
 <br>
 
-## -AllowNewApp
+## -AllowNewApps
 
 While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
@@ -365,7 +365,7 @@ A new supplemental policy will be created, it will be signed and deployed on the
 
 The entire process happens without the need for reboot.
 
-This method might _arguably_ be more secure than using `-AllowNewApp_AuditEvents` parameter since it strictly scans specified user defined folders.
+This method might _arguably_ be more secure than using `-AllowNewApps_AuditEvents` parameter since it strictly scans specified user defined folders.
 
 ### Requires 4 mandatory parameters
 
