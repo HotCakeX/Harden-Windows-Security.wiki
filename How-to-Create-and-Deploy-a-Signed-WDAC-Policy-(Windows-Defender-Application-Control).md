@@ -7,7 +7,7 @@
 * [Refer to Microsoft's website](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control-design-guide) or [my other wiki posts](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction) If you want to learn about WDAC itself and how to create a customized WDAC for your own environment.
 
 * Always test and deploy your WDAC policy in Audit mode first to make sure it works correctly, before deploying the Signed version of it.
-  - The [New-ConfigWDAC](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) module has an optional parameter called `[-TestMode]` that will deploy the policies with `Boot Audit on Failure` and `Advanced Boot Options Menu` policy rule options.
+  - The [WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) module has an optional parameter called `[-TestMode]` that will deploy the policies with `Boot Audit on Failure` and `Advanced Boot Options Menu` policy rule options.
 
 <br>
 
@@ -254,17 +254,17 @@ The [Personal Information Exchange (.pfx)](https://learn.microsoft.com/en-us/win
 
 <br>
 
-## Use [New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-Sign_Deploy_Policies) to sign and deploy WDAC policies
+## Use [WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#deploy-signedwdacconfig) to sign and deploy WDAC policies
 
 <br>
 
-[New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) with the `-Sign_Deploy_Policies` [parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-Sign_Deploy_Policies) can automate the entire process of signing and deploying a signed WDAC policy.
+[WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) with the `-Sign_Deploy_Policies` [parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#deploy-signedwdacconfig) can automate the entire process of signing and deploying a signed WDAC policy.
 
 ```powershell
-New-ConfigWDAC [[-Sign_Deploy_Policies]] [-CertPath] <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+Deploy-SignedWDACConfig -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
 ```
 
-### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-Sign_Deploy_Policies)**
+### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#deploy-signedwdacconfig)**
 
 <br>
 
@@ -276,23 +276,23 @@ You need the `signtool.exe` to sign the `.cip` policy binary files.
 
 <br>
 
-## Use [New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-Sign_Deploy_Policies) to remove signed and deployed WDAC policies
+## Use [WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) to remove signed and deployed WDAC policies
 
 ```powershell
-New-ConfigWDAC [[-RemoveSignedPolicies]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> 
+Remove-WDACConfig [[-RemoveSignedPolicies]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
 ```
 
-### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-RemoveSignedPolicies)**
+### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#remove-wdacconfig--removesignedpolicies)**
 
 <br>
 
 After running the command above and restarting the system, you need to run this command and restart for a 2nd time, to finish completely removing the signed policies from the system.
 
 ```powershell
-New-ConfigWDAC [[-RemovePolicies]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
+Remove-WDACConfig [[-RemovePolicies]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
 ```
 
-### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-RemovePolicies)**
+### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#remove-wdacconfig--removepolicies)**
 
 <br>
 
