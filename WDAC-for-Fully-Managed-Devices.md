@@ -6,7 +6,7 @@
 
 * This scenario includes using explicit Allow rules for files and certificates/singers, anything not allowed by the policies we are going to make are automatically denied/blocked.
 
-* This scenario uses [`-Prep_MSFTOnlyAudit`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-prep_msftonlyaudit) and [`-Make_PolicyFromAuditLogs`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_policyfromauditlogs) parameters.
+* This scenario uses [`-Prep_MSFTOnlyAudit`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--prep_msftonlyaudit) and [`-Make_PolicyFromAuditLogs`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_policyfromauditlogs) parameters.
 
 <br>
 
@@ -26,15 +26,15 @@ Install Hyper-V role from optional Windows features if you haven't already.
 
 ## Prepare a Base policy
 
-### [Using the New-ConfigWDAC module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC)
+### [Using the WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
 
 ```powershell
-New-ConfigWDAC -Prep_MSFTOnlyAudit
+New-WDACConfig -Prep_MSFTOnlyAudit
 ```
 
 It deploys the the default AllowMicrosoft policy in audit mode. After running the command, restart your system.
 
-#### [Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-prep_msftonlyaudit)
+#### [Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--prep_msftonlyaudit)
 
 <br>
 
@@ -50,19 +50,19 @@ Installing 3rd party non-Microsoft programs, while `AllowMicrosoft` policy in Au
 
 ## Generate supplemental policy from the Audit event logs
 
-Use [`New-ConfigWDAC` Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_policyfromauditlogs) with the following parameter:
+Use [`WDACConfig` Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_policyfromauditlogs) with the following parameter:
 
 ```powershell
-New-ConfigWDAC -Make_PolicyFromAuditLogs
+New-WDACConfig -Make_PolicyFromAuditLogs
 ```
 
-[**There are more optional parameter you can use.**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_policyfromauditlogs)
+[**There are more optional parameter you can use.**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_policyfromauditlogs)
 
 <br>
 
 It will automate the following tasks for you:
 
-* Creates a working directory called "WDAC" in the current User's folder and uses the [`Make_AllowMSFT_WithBlockRules` parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_allowmsft_withblockrules) to create AllowMicrosoft with recommended block rules base policy.
+* Creates a working directory called "WDAC" in the current User's folder and uses the [`Make_AllowMSFT_WithBlockRules` parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_allowmsft_withblockrules) to create AllowMicrosoft with recommended block rules base policy.
 
 * [Uses audit events to create WDAC policy file](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/audit-windows-defender-application-control-policies) with the Level `SignedVersion` and Fallbacks `FilePublisher, Hash`, for files that currently exist on the disk.
 
