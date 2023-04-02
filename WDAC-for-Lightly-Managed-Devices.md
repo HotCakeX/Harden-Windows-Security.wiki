@@ -12,18 +12,18 @@
 
 <br>
 
-## Method 1: Using the PowerShell Module [New-ConfigWDAC](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_lightpolicy) (Recommended)
+## Method 1: Using the PowerShell Module [WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_lightpolicy) (Recommended)
 
 ### Create the SignedAndReputable WDAC policy
 
 ```powershell
-New-ConfigWDAC -Make_LightPolicy
+New-WDACConfig -Make_LightPolicy
 ```
 
 ### Create + Deploy the SignedAndReputable WDAC policy on the system
 
 ```powershell
-New-ConfigWDAC -Make_LightPolicy -Deployit
+New-WDACConfig -Make_LightPolicy -Deployit
 ```
 
 <br>
@@ -86,13 +86,13 @@ sc.exe config appidsvc start= auto
 
 ## Create supplemental policies to allow more programs
 
-Use [`New-ConfigWDAC`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC) module to create supplemental policy
+Use [`WDACConfig`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) module to create supplemental policy
 
 ```powershell
-New-ConfigWDAC [[-Make_SuppPolicy]] -ScanLocation <String> -SuppPolicyName <String> [-Deployit] -PolicyPaths <String[]>
+New-WDACConfig [[-Make_SuppPolicy]] -ScanLocation <String> -SuppPolicyName <String> -PolicyPath <String> [-Deployit]
 ```
 
-[**Parameter info**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_supppolicy)
+[**Parameter info**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_supppolicy)
 
 <br>
 
