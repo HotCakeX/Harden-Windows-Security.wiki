@@ -1,6 +1,6 @@
-# New-ConfigWDAC (Windows Defender Application Control) Module
+# WDACConfig (Windows Defender Application Control) Module
 
-An advanced PowerShell module called `New-ConfigWDAC` that automates a lot of tasks related to Windows Defender Application Control, [you can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/tree/main/New-ConfigWDAC) and [PowerShell Gallery](https://www.powershellgallery.com/packages/New-ConfigWDAC).
+An advanced PowerShell module called `WDACConfig` that automates a lot of tasks related to Windows Defender Application Control, [you can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/tree/main/WDACConfig) and [PowerShell Gallery](https://www.powershellgallery.com/packages/WDACConfig/).
 
 ## Requirements
 
@@ -20,13 +20,13 @@ An advanced PowerShell module called `New-ConfigWDAC` that automates a lot of ta
 ### Install the module
 
 ```powershell
-Install-Module -Name New-ConfigWDAC -Force
+Install-Module -Name WDACConfig -Force
 ```
 
 ### Start using it
 
 ```powershell
-New-ConfigWDAC -<Press Tab for auto parameter completion>
+WDACConfig -<Press Tab for auto parameter completion>
 ```
 
 <br>
@@ -38,50 +38,56 @@ New-ConfigWDAC -<Press Tab for auto parameter completion>
 ### SYNTAX
 
 ```powershell
-New-ConfigWDAC [[-Get_BlockRules]] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-Get_DriverBlockRules]] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-Make_AllowMSFT_WithBlockRules]] [-Deployit] [-TestMode] [-RequireEVSigners] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-Deploy_LatestDriverBlockRules]] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-Set_AutoUpdateDriverBlockRules]] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-Prep_MSFTOnlyAudit]] [-LogSize <Int64>] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-Make_PolicyFromAuditLogs]] [-Deployit] [-TestMode] [-RequireEVSigners] [-Debugmode] [-LogSize <Int64>] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-Make_LightPolicy]] [-Deployit] [-TestMode] [-RequireEVSigners] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-ListActivePolicies]] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-VerifyWDACStatus]] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-Sign_Deploy_Policies]] -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-Make_SuppPolicy]] -ScanLocation <String> -SuppPolicyName <String> [-Deployit] -PolicyPaths <String[]> [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-RemoveSignedPolicies]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-RemovePolicies]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-AllowNewApps_AuditEvents]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-Debugmode] [-LogSize <Int64>] [-SkipVersionCheck]
-    
-New-ConfigWDAC [[-AllowNewApps]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-SkipVersionCheck]
+New-WDACConfig [[-Get_BlockRules]]
+ 
+New-WDACConfig [[-Get_DriverBlockRules]]
+ 
+New-WDACConfig [[-Make_AllowMSFT_WithBlockRules]] [-Deployit] [-TestMode] [-RequireEVSigners]
+ 
+New-WDACConfig [[-Deploy_LatestDriverBlockRules]]
+ 
+New-WDACConfig [[-Set_AutoUpdateDriverBlockRules]]
+ 
+New-WDACConfig [[-Prep_MSFTOnlyAudit]] [-LogSize <Int64>]
+ 
+New-WDACConfig [[-Make_PolicyFromAuditLogs]] [-Deployit] [-TestMode] [-RequireEVSigners] [-Debugmode] [-LogSize <Int64>]
+ 
+New-WDACConfig [[-Make_LightPolicy]] [-Deployit] [-TestMode] [-RequireEVSigners]
+ 
+New-WDACConfig [[-Make_SuppPolicy]] -ScanLocation <String> -SuppPolicyName <String> -PolicyPath <String> [-Deployit]
+
+Remove-WDACConfig [[-RemoveSignedPolicies]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+ 
+Remove-WDACConfig [[-RemovePolicies]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
+
+Edit-WDACConfig [[-AllowNewApps_AuditEvents]] -SuppPolicyName <string> -PolicyPaths <string[]> [-Debugmode] [-LogSize <long>]
+ 
+Edit-WDACConfig [[-AllowNewApps]] -SuppPolicyName <string> -PolicyPaths <string[]>
+
+Edit-SignedWDACConfig [[-AllowNewApps_AuditEvents]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-Debugmode] [-LogSize <Int64>]
+ 
+Edit-SignedWDACConfig [[-AllowNewApps]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+
+Deploy-SignedWDACConfig -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+ 
+Confirm-WDACConfig [[-ListActivePolicies]]
+ 
+Confirm-WDACConfig [[-VerifyWDACStatus]]
 
 
-REMARKS
-    To see the syntax, type: "get-help New-ConfigWDAC"
-    To see the examples, type: "Get-Help New-ConfigWDAC -Examples"
-    For more information, type: "Get-Help New-ConfigWDAC -Detailed"
-    For technical information, type: "Get-Help New-ConfigWDAC -Full"
-    For online help, type: "Get-Help New-ConfigWDAC -Online"
+To get help and syntax on PowerShell console, type:
+"Get-Command -Module WDACConfig"
+"Get-Help Confirm-WDACConfig"
+"Get-Help Deploy-SignedWDACConfig"
+"Get-Help Edit-SignedWDACConfig"
+"Get-Help Edit-WDACConfig"
+"Get-Help New-WDACConfig"
+"Get-Help Remove-WDACConfig"
 ```
 
 <br>
 
-## -Get_BlockRules
+## New-WDACConfig -Get_BlockRules
 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Get%20Block%20Rules.apng)
 
@@ -89,7 +95,7 @@ Creates a WDAC policy file called `Microsoft recommended block rules.XML` from [
 
 <br>
 
-## -Get_DriverBlockRules
+## New-WDACConfig -Get_DriverBlockRules
 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Get_DriverBlockRules.apng)
 
@@ -97,7 +103,7 @@ Creates a WDAC policy file called `Microsoft recommended driver block rules.XML`
 
 <br>
 
-## -Make_AllowMSFT_WithBlockRules
+## New-WDACConfig -Make_AllowMSFT_WithBlockRules
 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Make%20Microsoft%20plus%20block%20rules.apng)
 
@@ -139,7 +145,7 @@ Calls the `-Get_BlockRules` parameter to get the Microsoft recommended block rul
 
 <br>
 
-## -Deploy_LatestDriverBlockRules
+## New-WDACConfig -Deploy_LatestDriverBlockRules
 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Deploy_LatestDriverBlockRules.apng)
 
@@ -147,7 +153,7 @@ With the help of PowerShell, uses [the official method](https://learn.microsoft.
 
 <br>
 
-## -Set_AutoUpdateDriverBlockRules
+## New-WDACConfig -Set_AutoUpdateDriverBlockRules
 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Set_AutoUpdateDriverBlockRules.apng)
 
@@ -155,7 +161,7 @@ Creates a scheduled task that runs every 7 days to automatically perform [the of
 
 <br>
 
-## -Prep_MSFTOnlyAudit
+## New-WDACConfig -Prep_MSFTOnlyAudit
 
 Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices), by deploying the default AllowMicrosoft policy in Audit mode. No reboot required.
 
@@ -165,7 +171,7 @@ Prepares the system for generating Audit event logs [for a fully managed device]
 
 <br>
 
-## -Make_PolicyFromAuditLogs
+## New-WDACConfig -Make_PolicyFromAuditLogs
 
 Creates a WDAC policy using the Audit event logs generated [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices).
 
@@ -190,7 +196,7 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
 
 ### The outputs of the parameter are
 
-* `AllowMicrosoftPlusBlockRules.xml`: base policy created using [`-Make_AllowMSFT_WithBlockRules` parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_allowmsft_withblockrules)
+* `AllowMicrosoftPlusBlockRules.xml`: base policy created using [`-Make_AllowMSFT_WithBlockRules` parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#-make_allowmsft_withblockrules)
 
 * `SupplementalPolicy.xml`: The supplemental policy created using the script.
 
@@ -200,9 +206,9 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
 
 <br>
 
-## -Make_LightPolicy
+## New-WDACConfig -Make_LightPolicy
 
-Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). The Policy uses has the same specifications as [AllowMSFT_WithBlockRules](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#-make_allowmsft_withblockrules), with the following additional [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
+Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). The Policy uses has the same specifications as [AllowMSFT_WithBlockRules](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#-make_allowmsft_withblockrules), with the following additional [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
 
 <br>
 
@@ -230,13 +236,13 @@ Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX
 
 <br>
 
-## -ListActivePolicies
+## Confirm-WDACConfig -ListActivePolicies
 
 Lists the non-System WDAC Policies using [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands).
 
 <br>
 
-## -VerifyWDACStatus
+## Confirm-WDACConfig -VerifyWDACStatus
 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Verify%20WDAC.apng)
 
@@ -244,7 +250,7 @@ Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC
 
 <br>
 
-## -Sign_Deploy_Policies
+## Deploy-SignedWDACConfig
 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Sign%20and%20Deploy.apng)
 
@@ -270,7 +276,7 @@ Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC
 
 <br>
 
-## -Make_SuppPolicy
+## New-WDACConfig -Make_SuppPolicy
 
 Create a supplementary policy for a base policy. The created policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
 
@@ -294,7 +300,7 @@ Create a supplementary policy for a base policy. The created policy uses [strict
 
 <br>
 
-## -RemoveSignedPolicies
+## Remove-WDACConfig -RemoveSignedPolicies
 
 Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/disable-windows-defender-application-control-policies) to Re-Deploy the Signed WDAC policies with `6 Enabled:Unsigned System Integrity Policy` rule option.
 
@@ -302,13 +308,13 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 
 * `-PolicyPaths <String[]`: Path to XML files of the currently deployed policies that you want to remove, can be multiple. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
 
-* `[-SignToolPath <String>]`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
+* `[-SignToolPath <String>]`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#you-can-use-it-in-2-different-ways)
 
 * `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
 <br>
 
-## -RemovePolicies
+## Remove-WDACConfig -RemovePolicies
 
 Removes Unsigned deployed WDAC policies as well as [Signed deployed Supplemental WDAC policies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes#removing-supplemental-policies)
 
@@ -327,13 +333,13 @@ __Hint:__ First use `-ListActivePolicies` parameter to list the deployed policie
 
 <br>
 
-## -AllowNewApps_AuditEvents
+## Edit-SignedWDACConfig -AllowNewApps_AuditEvents
 
 While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
- After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders (with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels) along with Event viewer Code integrity operational Audit logs (`Hash` Level only).
+After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders (with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels) along with Event viewer Code integrity operational Audit logs (`Hash` Level only).
 
- The Audit logs that will be included in the scan are only the ones created from the time you ran the module with `-AllowNewApps_AuditEvents` parameter till the time you finished app installations and browsed for folders to scan.
+The Audit logs that will be included in the scan are only the ones created from the time you ran the module with `-AllowNewApps_AuditEvents` parameter till the time you finished app installations and browsed for folders to scan.
 
 A new supplemental policy will be created, it will be signed and deployed on the system. The base policy that was initially set to Audit mode will also revert back to enforced mode.
 
@@ -353,7 +359,7 @@ This parameter is specially useful for programs that install dirvers since drive
 
 ### Has 3 optional parameters
 
-* `-SignToolPath <String>`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
+* `-SignToolPath <String>`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#you-can-use-it-in-2-different-ways)
 
 * `[-Debugmode]`: When used, the module will output these additional files for debugging purposes:
   - `FileRulesAndFileRefs.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
@@ -364,7 +370,7 @@ This parameter is specially useful for programs that install dirvers since drive
 
 <br>
 
-## -AllowNewApps
+## Edit-SignedWDACConfig -AllowNewApps
 
 While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
@@ -388,7 +394,56 @@ This method might _arguably_ be more secure than using `-AllowNewApps_AuditEvent
 
 ### Has 1 optional parameter
 
-* `-SignToolPath <String>`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-ConfigWDAC#you-can-use-it-in-2-different-ways)
+* `-SignToolPath <String>`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#you-can-use-it-in-2-different-ways)
+
+<br>
+
+## Edit-WDACConfig -AllowNewApps_AuditEvents
+
+While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
+
+After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders (with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels) along with Event viewer Code integrity operational Audit logs (`Hash` Level only).
+
+The Audit logs that will be included in the scan are only the ones created from the time you ran the module with `-AllowNewApps_AuditEvents` parameter till the time you finished app installations and browsed for folders to scan.
+
+A new supplemental policy will be created, it will be deployed on the system. The base policy that was initially set to Audit mode will also revert back to enforced mode.
+
+The entire process happens without the need for reboot.
+
+This parameter is specially useful for programs that install dirvers since driver files reside in `System32` folder and not in the program's folder. The Audit logs will capture and create allow rules for them.
+
+### Requires 2 mandatory parameters
+
+* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
+
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
+
+### Has 2 optional parameters
+
+* `[-Debugmode]`: When used, the module will output these additional files for debugging purposes:
+  - `FileRulesAndFileRefs.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
+  - `EventsSupplementalPolicy.xml` - The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
+  - `ProgramDir_ScanResults*.xml` - Policy file(s) that belong to the user provided folder(s) to scan based on the specified Level and Fallback parameters.
+
+* `[-LogSize <Int64>]` - Specify the log size for `Microsoft-Windows-CodeIntegrity/Operational` events. The values must be in the form of <Digit + Data measurement unit>. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
+
+<br>
+
+## Edit-WDACConfig -AllowNewApps
+
+While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
+
+After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels.
+
+A new supplemental policy will be created, it will be deployed on the system. the base policy that was initially set to Audit mode will also revert back to enforced mode.
+
+The entire process happens without the need for reboot.
+
+### Requires 2 mandatory parameters
+
+* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
+
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files.
 
 <br>
 <br>
