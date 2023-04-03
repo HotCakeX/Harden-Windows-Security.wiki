@@ -64,6 +64,8 @@ Edit-WDACConfig [[-AllowNewApps_AuditEvents]] -SuppPolicyName <string> -PolicyPa
  
 Edit-WDACConfig [[-AllowNewApps]] -SuppPolicyName <string> -PolicyPaths <string[]>
 
+Edit-WDACConfig [[-Merge_SupplementalPolicies]] -SuppPolicyName <String> -PolicyPaths <String[]> -SuppPolicyPaths <String[]>
+
 Edit-SignedWDACConfig [[-AllowNewApps_AuditEvents]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-Debugmode] [-LogSize <Int64>]
  
 Edit-SignedWDACConfig [[-AllowNewApps]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
@@ -444,6 +446,18 @@ The entire process happens without the need for reboot.
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
 
 * `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files.
+
+<br>
+
+## Edit-WDACConfig -Merge_SupplementalPolicies
+
+Merge multiple deployed Supplemental policies into 1 and deploy it, remove the individual ones, all happening automatically. Very useful to keep Supplemental policies below 32 since that's the limit.
+
+### Requires 3 mandatory parameters
+
+* `-SuppPolicyName <String>`: Choose a descriptive name for the Supplemental policy that is going to be the merge of multiple policies.
+* `-PolicyPaths <String[]>`: Path to the Base policy XML file the Supplemental policies belong to. Supports argument tab completion by showing only Base policy types.
+* `-SuppPolicyPaths <String[]>`: Path to the Supplemental policies XML files. Supports argument tab completion by showing only Supplemental policy types.
 
 <br>
 <br>
