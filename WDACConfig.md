@@ -17,12 +17,27 @@ An advanced PowerShell module called `WDACConfig` that automates a lot of tasks 
 
 <br>
 
-### VIDEO: How to Configure, Use and Setup WDAC (Windows Defender Application Control) Automatically using WDACConfig PowerShell module - Unsigned WDAC Policies
+### VIDEO: How to Configure, Use and Setup **Unsigned** WDAC (Windows Defender Application Control) Automatically using WDACConfig PowerShell module
+
+<br>
 
 <p align="center">
   <a href="https://youtu.be/Wj3EEiMCqF0">
     <img src="https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/images/YouTubeLogoWDACUnsignedDemo.png" width="700"
-         alt="YouTube Video showcase">
+         alt="YouTube Video showcase Unsigned WDAC Policies">
+  </a>
+  </p>
+
+<br>
+
+### VIDEO: How to Configure, Use and Setup **Signed** WDAC (Windows Defender Application Control) Automatically using WDACConfig PowerShell module
+
+<br>
+
+<p align="center">
+  <a href="https://youtu.be/wAByFp-X-iM">
+    <img src="https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/images/YouTubeLogoWDACSignedDemo.png" width="700"
+         alt="YouTube Video showcase Signed WDAC Policies">
   </a>
   </p>
 
@@ -80,8 +95,10 @@ Edit-WDACConfig [[-AllowNewApps]] -SuppPolicyName <string> -PolicyPaths <string[
 Edit-WDACConfig [[-Merge_SupplementalPolicies]] -SuppPolicyName <String> -PolicyPaths <String[]> -SuppPolicyPaths <String[]>
 
 Edit-SignedWDACConfig [[-AllowNewApps_AuditEvents]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-Debugmode] [-LogSize <Int64>]
- 
+    
 Edit-SignedWDACConfig [[-AllowNewApps]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+    
+Edit-SignedWDACConfig [[-Merge_SupplementalPolicies]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> -SuppPolicyPaths <String[]>
 
 Deploy-SignedWDACConfig -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
  
@@ -406,6 +423,28 @@ This method might _arguably_ be more secure than using `-AllowNewApps_AuditEvent
 * `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
 
 * `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
+
+### Has 1 optional parameter
+
+* `-SignToolPath <String>`: [Works like above.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#you-can-use-it-in-2-different-ways)
+
+<br>
+
+## Edit-SignedWDACConfig -Merge_SupplementalPolicies
+
+Merge multiple deployed __Signed__ Supplemental policies into 1 and deploy it, remove the individual ones, all happening automatically. Very useful to keep Supplemental policies below 32 since that's the limit.
+
+### Requires 5 Mandatory Parameters
+
+* `-CertPath <String>`: Path to the certificate `.cer` file. Supports tab completion by showing only `.cer` files.
+
+* `-SuppPolicyName <String>`: Choose a descriptive name for the Supplemental policy that is going to be the merge of multiple policies.
+
+* `-PolicyPaths <String[]>`: Path to the Base policy XML file the Supplemental policies belong to. Supports argument tab completion by showing only Base policy types.
+
+* `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
+
+* `-SuppPolicyPaths <String[]>`: Path to the Supplemental policies XML files. Supports argument tab completion by showing only Supplemental policy types.
 
 ### Has 1 optional parameter
 
