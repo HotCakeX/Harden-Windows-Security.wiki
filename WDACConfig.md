@@ -15,6 +15,19 @@ An advanced PowerShell module called `WDACConfig` that automates a lot of tasks 
 * Checks for new version when you run it and will update itself automatically if necessary.
   - (This can be bypassed if `-SkipVersionCheck` is used, but ___Not recommended___)
 
+<br>
+
+### VIDEO: How to Configure, Use and Setup WDAC (Windows Defender Application Control) Automatically using WDACConfig PowerShell module - Unsigned WDAC Policies
+
+<p align="center">
+  <a href="https://youtu.be/Wj3EEiMCqF0">
+    <img src="https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/images/YouTubeLogoWDACUnsignedDemo.png" width="700"
+         alt="YouTube Video showcase">
+  </a>
+  </p>
+
+<br>
+
 ## How to use it
 
 ### Install the module
