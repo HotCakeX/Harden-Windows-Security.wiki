@@ -106,6 +106,8 @@ Confirm-WDACConfig [[-ListActivePolicies]]
  
 Confirm-WDACConfig [[-VerifyWDACStatus]]
 
+Confirm-WDACConfig [[-CheckSmartAppControlStatus]]
+
 
 To get help and syntax on PowerShell console, type:
 "Get-Command -Module WDACConfig"
@@ -274,6 +276,8 @@ Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX
 
 Lists the non-System WDAC Policies using [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands).
 
+Shows the number of deployed non-System policies as well as showing how many of them are Base policies.
+
 <br>
 
 ## Confirm-WDACConfig -VerifyWDACStatus
@@ -281,6 +285,12 @@ Lists the non-System WDAC Policies using [CITool](https://learn.microsoft.com/en
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Confirm-WDACConfig%20-VerifyWDACStatus.apng)
 
 Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes#how-to-verify-the-status-of-user-mode-and-kernel-mode-wdac-on-a-system) of User-mode and Kernel-mode application control.
+
+<br>
+
+## Confirm-WDACConfig -CheckSmartAppControlStatus
+
+Checks the status of Smart App Control and reports the results on the console, including the evaluation mode expiration date.
 
 <br>
 
