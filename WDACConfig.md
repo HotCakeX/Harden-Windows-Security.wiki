@@ -94,6 +94,8 @@ Edit-WDACConfig [[-AllowNewApps]] -SuppPolicyName <string> -PolicyPaths <string[
 
 Edit-WDACConfig [[-Merge_SupplementalPolicies]] -SuppPolicyName <String> -PolicyPaths <String[]> -SuppPolicyPaths <String[]>
 
+Edit-WDACConfig [[-UpdateBasePolicy]] -CurrentBasePolicyName <String[]> -NewBasePolicyType <String> [-RequireEVSigners]
+
 Edit-SignedWDACConfig [[-AllowNewApps_AuditEvents]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-Debugmode] [-LogSize <Int64>]
     
 Edit-SignedWDACConfig [[-AllowNewApps]] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
@@ -272,52 +274,6 @@ Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX
 
 <br>
 
-## Confirm-WDACConfig -ListActivePolicies
-
-Lists the non-System WDAC Policies using [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands).
-
-Shows the number of deployed non-System policies as well as showing how many of them are Base policies.
-
-<br>
-
-## Confirm-WDACConfig -VerifyWDACStatus
-
-![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Confirm-WDACConfig%20-VerifyWDACStatus.apng)
-
-Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes#how-to-verify-the-status-of-user-mode-and-kernel-mode-wdac-on-a-system) of User-mode and Kernel-mode application control.
-
-<br>
-
-## Confirm-WDACConfig -CheckSmartAppControlStatus
-
-Checks the status of Smart App Control and reports the results on the console, including the evaluation mode expiration date.
-
-<br>
-
-## Deploy-SignedWDACConfig
-
-### [Signs and Deploys a WDAC policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
-
-### Requires 3 mandatory parameters
-
-* `-CertPath <String>`: Path to the certificate `.cer` file. Supports tab completion by showing only `.cer` files.
-
-* `-PolicyPaths <String[]>`: Accepts multiple policies; it can Sign and Deploy multiple policies at the same time. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
-
-* `CertCN <String>`: Common name of the certificate - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the `-CertPath` is specified and the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
-
-### Has 1 optional parameter
-
-* `[-SignToolPath <String>]`: Supports tab completion by showing only `.exe` files.
-
-### You can use it in 2 different ways
-
-1. If [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) Signing Tools for Desktop Apps components is installed in the default location `C:\Program Files (x86)\Windows Kits`, then `[-SignToolPath <String>]` parameter isn't necessary.
-
-2. If Windows SDK Signing Tools for Desktop Apps components is not installed in the default location or you want to manually browse for the `signtool.exe`, then make sure you use the `[-SignToolPath <String>]` parameter.
-
-<br>
-
 ## New-WDACConfig -Make_SuppPolicy
 
 Create a supplementary policy for a base policy. The created policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
@@ -372,6 +328,85 @@ They use argument completion with ValidateSet, meaning you can't specify wrong P
 For example, you can specify 2 policies by IDs and 3 policies by names, and it will automatically remove all of them.
 
 __Hint:__ First use `-ListActivePolicies` parameter to list the deployed policies on the screen.
+
+<br>
+
+## Edit-WDACConfig -AllowNewApps_AuditEvents
+
+While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
+
+After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders (with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels) along with Event viewer Code integrity operational Audit logs (`Hash` Level only).
+
+The Audit logs that will be included in the scan are only the ones created from the time you ran the module with `-AllowNewApps_AuditEvents` parameter till the time you finished app installations and browsed for folders to scan.
+
+A new supplemental policy will be created, it will be deployed on the system. The base policy that was initially set to Audit mode will also revert back to enforced mode.
+
+The entire process happens without the need for reboot.
+
+This parameter is specially useful for programs that install dirvers since driver files reside in `System32` folder and not in the program's folder. The Audit logs will capture and create allow rules for them.
+
+### Requires 2 mandatory parameters
+
+* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
+
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
+
+### Has 2 optional parameters
+
+* `[-Debugmode]`: When used, the module will output these additional files for debugging purposes:
+  - `FileRulesAndFileRefs.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
+  - `EventsSupplementalPolicy.xml` - The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
+  - `ProgramDir_ScanResults*.xml` - Policy file(s) that belong to the user provided folder(s) to scan based on the specified Level and Fallback parameters.
+
+* `[-LogSize <Int64>]` - Specify the log size for `Microsoft-Windows-CodeIntegrity/Operational` events. The values must be in the form of <Digit + Data measurement unit>. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
+
+<br>
+
+## Edit-WDACConfig -AllowNewApps
+
+While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
+
+After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels.
+
+A new supplemental policy will be created, it will be deployed on the system. the base policy that was initially set to Audit mode will also revert back to enforced mode.
+
+The entire process happens without the need for reboot.
+
+### Requires 2 mandatory parameters
+
+* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
+
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files.
+
+<br>
+
+## Edit-WDACConfig -Merge_SupplementalPolicies
+
+Merge multiple deployed Supplemental policies into 1 and deploy it, remove the individual ones, all happening automatically. Very useful to keep Supplemental policies below 32 since that's the limit.
+
+### Requires 3 mandatory parameters
+
+* `-SuppPolicyName <String>`: Choose a descriptive name for the Supplemental policy that is going to be the merge of multiple policies.
+* `-PolicyPaths <String[]>`: Path to the Base policy XML file the Supplemental policies belong to. Supports argument tab completion by showing only Base policy types.
+* `-SuppPolicyPaths <String[]>`: Path to the Supplemental policies XML files. Supports argument tab completion by showing only Supplemental policy types.
+
+<br>
+
+## Edit-WDACConfig -UpdateBasePolicy
+
+It can rebootlessly change the type of the deployed base policy. It can update the recommended block rules and/or change policy rule options in the deployed base policy.
+
+### Requires 2 mandatory parameters
+
+* `-CurrentBasePolicyName <String[]>`: The name of the currently deployed base policy. It supports tab completion so just press tab to autofill it.
+
+* `-NewBasePolicyType <String>`: The type of the base policy to deploy. It supports tab completion so just press tab to autofill it. Currently supports 2 types of base policies:
+  - [AllowMicrosoft_Plus_Block_Rules](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_allowmsft_withblockrules)
+  - [Lightly_Managed_system_Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_lightpolicy)
+
+### Has 1 optional parameter
+
+* `-RequireEVSigners`: When used, the base policy will have `RequireEVSigners` policy rule option.
 
 <br>
 
@@ -462,64 +497,49 @@ Merge multiple deployed __Signed__ Supplemental policies into 1 and deploy it, r
 
 <br>
 
-## Edit-WDACConfig -AllowNewApps_AuditEvents
+## Deploy-SignedWDACConfig
 
-While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
-
-After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders (with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels) along with Event viewer Code integrity operational Audit logs (`Hash` Level only).
-
-The Audit logs that will be included in the scan are only the ones created from the time you ran the module with `-AllowNewApps_AuditEvents` parameter till the time you finished app installations and browsed for folders to scan.
-
-A new supplemental policy will be created, it will be deployed on the system. The base policy that was initially set to Audit mode will also revert back to enforced mode.
-
-The entire process happens without the need for reboot.
-
-This parameter is specially useful for programs that install dirvers since driver files reside in `System32` folder and not in the program's folder. The Audit logs will capture and create allow rules for them.
-
-### Requires 2 mandatory parameters
-
-* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
-
-* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
-
-### Has 2 optional parameters
-
-* `[-Debugmode]`: When used, the module will output these additional files for debugging purposes:
-  - `FileRulesAndFileRefs.txt` - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
-  - `EventsSupplementalPolicy.xml` - The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
-  - `ProgramDir_ScanResults*.xml` - Policy file(s) that belong to the user provided folder(s) to scan based on the specified Level and Fallback parameters.
-
-* `[-LogSize <Int64>]` - Specify the log size for `Microsoft-Windows-CodeIntegrity/Operational` events. The values must be in the form of <Digit + Data measurement unit>. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
-
-<br>
-
-## Edit-WDACConfig -AllowNewApps
-
-While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
-
-After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels.
-
-A new supplemental policy will be created, it will be deployed on the system. the base policy that was initially set to Audit mode will also revert back to enforced mode.
-
-The entire process happens without the need for reboot.
-
-### Requires 2 mandatory parameters
-
-* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
-
-* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files.
-
-<br>
-
-## Edit-WDACConfig -Merge_SupplementalPolicies
-
-Merge multiple deployed Supplemental policies into 1 and deploy it, remove the individual ones, all happening automatically. Very useful to keep Supplemental policies below 32 since that's the limit.
+### [Signs and Deploys a WDAC policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
 
 ### Requires 3 mandatory parameters
 
-* `-SuppPolicyName <String>`: Choose a descriptive name for the Supplemental policy that is going to be the merge of multiple policies.
-* `-PolicyPaths <String[]>`: Path to the Base policy XML file the Supplemental policies belong to. Supports argument tab completion by showing only Base policy types.
-* `-SuppPolicyPaths <String[]>`: Path to the Supplemental policies XML files. Supports argument tab completion by showing only Supplemental policy types.
+* `-CertPath <String>`: Path to the certificate `.cer` file. Supports tab completion by showing only `.cer` files.
+
+* `-PolicyPaths <String[]>`: Accepts multiple policies; it can Sign and Deploy multiple policies at the same time. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
+
+* `CertCN <String>`: Common name of the certificate - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the `-CertPath` is specified and the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
+
+### Has 1 optional parameter
+
+* `[-SignToolPath <String>]`: Supports tab completion by showing only `.exe` files.
+
+### You can use it in 2 different ways
+
+1. If [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) Signing Tools for Desktop Apps components is installed in the default location `C:\Program Files (x86)\Windows Kits`, then `[-SignToolPath <String>]` parameter isn't necessary.
+
+2. If Windows SDK Signing Tools for Desktop Apps components is not installed in the default location or you want to manually browse for the `signtool.exe`, then make sure you use the `[-SignToolPath <String>]` parameter.
+
+<br>
+
+## Confirm-WDACConfig -ListActivePolicies
+
+Lists the non-System WDAC Policies using [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands).
+
+Shows the number of deployed non-System policies as well as showing how many of them are Base policies.
+
+<br>
+
+## Confirm-WDACConfig -VerifyWDACStatus
+
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Confirm-WDACConfig%20-VerifyWDACStatus.apng)
+
+Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes#how-to-verify-the-status-of-user-mode-and-kernel-mode-wdac-on-a-system) of User-mode and Kernel-mode application control.
+
+<br>
+
+## Confirm-WDACConfig -CheckSmartAppControlStatus
+
+Checks the status of Smart App Control and reports the results on the console, including the evaluation mode expiration date.
 
 <br>
 <br>
