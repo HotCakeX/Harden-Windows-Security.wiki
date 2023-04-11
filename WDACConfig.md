@@ -246,7 +246,7 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
 
 ## New-WDACConfig -Make_LightPolicy
 
-![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-Make_LightPolicy.apng)
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-Make_LightPolicy%20-RequireEVSigners.apng)
 
 Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices). The Policy uses has the same specifications as [AllowMSFT_WithBlockRules](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#-make_allowmsft_withblockrules), with the following additional [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
 
