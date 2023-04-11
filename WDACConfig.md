@@ -61,8 +61,6 @@ WDACConfig -<Press Tab for auto parameter completion>
 
 ## Here is the list of parameters the module supports with the syntaxes
 
-![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Get-Commands.apng)
-
 ### SYNTAX
 
 ```powershell
@@ -199,6 +197,8 @@ Creates a scheduled task that runs every 7 days to automatically perform [the of
 
 ## New-WDACConfig -Prep_MSFTOnlyAudit
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-Prep_MSFTOnlyAudit.apng)
+
 Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices), by deploying the default AllowMicrosoft policy in Audit mode. No reboot required.
 
 ### Has 1 optional parameter
@@ -208,6 +208,8 @@ Prepares the system for generating Audit event logs [for a fully managed device]
 <br>
 
 ## New-WDACConfig -Make_PolicyFromAuditLogs
+
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-Make_PolicyFromAuditLogs%20-LogSize%2050MB.apng)
 
 Creates a WDAC policy using the Audit event logs generated [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices).
 
@@ -276,6 +278,8 @@ Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX
 
 ## New-WDACConfig -Make_SuppPolicy
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-Make_SuppPolicy.apng)
+
 Create a supplementary policy for a base policy. The created policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
 
 ### Requires 3 mandatory parameters
@@ -300,6 +304,8 @@ Create a supplementary policy for a base policy. The created policy uses [strict
 
 ## Remove-WDACConfig -RemoveSignedPolicies
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Remove-WDACConfig%20-RemoveSignedPolicies.apng)
+
 Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/disable-windows-defender-application-control-policies) to Re-Deploy the Signed WDAC policies with `6 Enabled:Unsigned System Integrity Policy` rule option.
 
 ### Requires 3 mandatory parameters
@@ -313,6 +319,8 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 <br>
 
 ## Remove-WDACConfig -RemovePolicies
+
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Remove-WDACConfig%20-RemovePolicies%20-PolicyNames.apng)
 
 Removes Unsigned deployed WDAC policies as well as [Signed deployed Supplemental WDAC policies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes#removing-supplemental-policies)
 
@@ -332,6 +340,8 @@ __Hint:__ First use `-ListActivePolicies` parameter to list the deployed policie
 <br>
 
 ## Edit-WDACConfig -AllowNewApps_AuditEvents
+
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-WDACConfig%20-AllowNewApps_AuditEvents.apng)
 
 While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
@@ -364,6 +374,8 @@ This parameter is specially useful for programs that install dirvers since drive
 
 ## Edit-WDACConfig -AllowNewApps
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-WDACConfig%20-AllowNewApps.apng)
+
 While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
 After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels.
@@ -382,6 +394,8 @@ The entire process happens without the need for reboot.
 
 ## Edit-WDACConfig -Merge_SupplementalPolicies
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-WDACConfig%20-Merge_SupplementalPolicies.apng)
+
 Merge multiple deployed Supplemental policies into 1 and deploy it, remove the individual ones, all happening automatically. Very useful to keep Supplemental policies below 32 since that's the limit.
 
 ### Requires 3 mandatory parameters
@@ -393,6 +407,8 @@ Merge multiple deployed Supplemental policies into 1 and deploy it, remove the i
 <br>
 
 ## Edit-WDACConfig -UpdateBasePolicy
+
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-WDACConfig%20-UpdateBasePolicy.apng)
 
 It can rebootlessly change the type of the deployed base policy. It can update the recommended block rules and/or change policy rule options in the deployed base policy.
 
@@ -411,6 +427,8 @@ It can rebootlessly change the type of the deployed base policy. It can update t
 <br>
 
 ## Edit-SignedWDACConfig -AllowNewApps_AuditEvents
+
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-SignedWDACConfig%20-AllowNewApps_AuditEvents.apng)
 
 While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
@@ -449,6 +467,8 @@ This parameter is specially useful for programs that install dirvers since drive
 
 ## Edit-SignedWDACConfig -AllowNewApps
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-SignedWDACConfig%20-AllowNewApps.apng)
+
 While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
 After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels.
@@ -477,6 +497,8 @@ This method might _arguably_ be more secure than using `-AllowNewApps_AuditEvent
 
 ## Edit-SignedWDACConfig -Merge_SupplementalPolicies
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-SignedWDACConfig%20-Merge_SupplementalPolicies.apng)
+
 Merge multiple deployed __Signed__ Supplemental policies into 1 and deploy it, remove the individual ones, all happening automatically. Very useful to keep Supplemental policies below 32 since that's the limit.
 
 ### Requires 5 Mandatory Parameters
@@ -501,6 +523,8 @@ Merge multiple deployed __Signed__ Supplemental policies into 1 and deploy it, r
 
 ### [Signs and Deploys a WDAC policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control))
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Deploy-SignedWDACConfig.apng)
+
 ### Requires 3 mandatory parameters
 
 * `-CertPath <String>`: Path to the certificate `.cer` file. Supports tab completion by showing only `.cer` files.
@@ -523,6 +547,8 @@ Merge multiple deployed __Signed__ Supplemental policies into 1 and deploy it, r
 
 ## Confirm-WDACConfig -ListActivePolicies
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Confirm-WDACConfig%20-ListActivePolicies.apng)
+
 Lists the non-System WDAC Policies using [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands).
 
 Shows the number of deployed non-System policies as well as showing how many of them are Base policies.
@@ -538,6 +564,8 @@ Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC
 <br>
 
 ## Confirm-WDACConfig -CheckSmartAppControlStatus
+
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Confirm-WDACConfig%20-CheckSmartAppControlStatus.apng)
 
 Checks the status of Smart App Control and reports the results on the console, including the evaluation mode expiration date.
 
