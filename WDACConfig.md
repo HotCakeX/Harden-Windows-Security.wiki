@@ -833,4 +833,4 @@ Checks the status of Smart App Control and reports the results on the console, i
 
 ## Feedback and Feature request
 
-If there are any feedbacks or feature requests regarding this module, please open a new dicssuion/issue on GitHub.
+If there are any feedbacks or feature requests regarding this module, please [open a new discussion/issue on GitHub.](https://github.com/HotCakeX/Harden-Windows-Security)
