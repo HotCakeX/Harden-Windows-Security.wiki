@@ -123,7 +123,7 @@ New-WDACConfig -MakeAllowMSFTWithBlockRules -Deployit -TestMode -RequireEVSigner
 
 <br>
 
-Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the Microsoft recommended block rules, and merges them with ***AllowMicrosoft default policy***. The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) and has the following [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
+Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the Microsoft recommended block rules, and merges them with [*AllowMicrosoft default policy*](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies). The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) and has the following [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options):
 
 <br>
 
@@ -366,7 +366,7 @@ New-WDACConfig -MakeDefaultWindowsWithBlockRules -Deployit -TestMode -RequireEVS
 
 <br>
 
-Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the Microsoft recommended block rules, and merges them with ***DefaultWindows_Enforced policy***. The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
+Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the Microsoft recommended block rules, and merges them with [*DefaultWindows_Enforced policy*](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies). The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
 
 > Since the module uses PowerShell and not Windows PowerShell that is pre-installed in Windows, this parameter will automatically scan `C:\Program Files\PowerShell` directory and add PowerShell files to the ***DefaultWindowsPlusBlockRules.xml*** policy file so that you will be able to continue using the module after deploying the policy. The scan uses ***SignedVersion*** level and ***FilePublisher, Hash*** fallbacks.
 
@@ -461,13 +461,13 @@ Edit-WDACConfig -AllowNewAppsAuditEvents -SuppPolicyName <String> -PolicyPaths <
 
 <br>
 
-While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked. After installation, you will need to browse for the path(s) of the installed app(s) for scanning.
+While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked. After installation, you will need to browse for the path(s) of the installed app(s) for scanning. This parameter can also be used for apps that are already installed on the system.
 
 The Audit logs that will be included in the scan are only the ones created from the time you ran the module with [-AllowNewAppsAuditEvents](#edit-wdacconfig--allownewappsauditevents) parameter till the time you finished app installations and browsed for folders to scan.
 
 A new supplemental policy will be created, it will be deployed on the system. The base policy that was initially set to Audit mode will also revert back to enforced mode. The entire process happens without the need for reboot.
 
-This parameter is specially useful for programs that install dirvers since driver files reside in `System32` folder and not in the program's folder. **Make sure you run those applications after installation (and before starting to browse for their install directories) so that Audit logs will capture and create allow rules for them.**
+This parameter is specially useful for applications that install dirvers since driver files reside in `System32` folder and not in the program's folder. **Make sure you run those applications after installation (and before starting to browse for their install directories) so that Audit logs will capture and create allow rules for them.**
 
 ### Requires 2 mandatory parameters
 
@@ -504,13 +504,9 @@ Edit-WDACConfig -AllowNewApps -SuppPolicyName <String> -PolicyPaths <String[]> -
 
 <br>
 
-While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
+While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked. After installation, you will need to browse for the path(s) of the installed app(s) for scanning. This parameter can also be used for apps that are already installed on the system.
 
-After installation, you will need to browse for the path(s) of the installed app(s) for scanning.
-
-A new supplemental policy will be created, it will be deployed on the system. the base policy that was initially set to Audit mode will also revert back to enforced mode.
-
-The entire process happens without the need for reboot.
+A new supplemental policy will be created, it will be deployed on the system. the base policy that was initially set to Audit mode will also revert back to enforced mode. The entire process happens without the need for reboot.
 
 ### Requires 2 mandatory parameters
 
@@ -573,10 +569,12 @@ It can rebootlessly change the type of the deployed base policy. It can update t
 * `-NewBasePolicyType <String>`: The type of the base policy to deploy. It supports tab completion so just press tab to autofill it. Currently supports 2 types of base policies:
   - [AllowMicrosoft_Plus_Block_Rules](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_allowmsft_withblockrules)
   - [Lightly_Managed_system_Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_lightpolicy)
+  - [DefaultWindows_WithBlockRules](#new-wdacconfig--makedefaultwindowswithblockrules)
+    - > Since the module uses PowerShell and not Windows PowerShell that is pre-installed in Windows, selecting this argument will automatically scan `C:\Program Files\PowerShell` directory and add PowerShell files to the base policy so that you will be able to continue using the module after redeploying the base policy. The scan uses ***SignedVersion*** level and ***FilePublisher, Hash*** fallbacks.
 
 ### Has 1 optional parameter
 
-* `-RequireEVSigners`: When used, the base policy will have ***RequireEVSigners*** policy rule option.
+* `-RequireEVSigners`: When used, the base policy will have [Require EV Signers](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
 
 <br>
 
@@ -594,17 +592,11 @@ Edit-SignedWDACConfig -AllowNewAppsAuditEvents -CertPath <String> -SuppPolicyNam
 
 <br>
 
-While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
+While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked. After installation, you will need to browse for the path(s) of the installed app(s) for scanning. The Audit logs that will be included in the scan are only the ones created from the time you ran the module with [-AllowNewAppsAuditEvents](#edit-signedwdacconfig--allownewappsauditevents) parameter till the time you finished app installations and browsed for folders to scan. This parameter can also be used for apps that are already installed on the system.
 
-After installation, you will need to browse for the path(s) of the installed app(s) for scanning.
+A new supplemental policy will be created, it will be signed and deployed on the system. The base policy that was initially set to Audit mode will also revert back to enforced mode. The entire process happens without the need for reboot.
 
-The Audit logs that will be included in the scan are only the ones created from the time you ran the module with [-AllowNewAppsAuditEvents](#edit-signedwdacconfig--allownewappsauditevents) parameter till the time you finished app installations and browsed for folders to scan.
-
-A new supplemental policy will be created, it will be signed and deployed on the system. The base policy that was initially set to Audit mode will also revert back to enforced mode.
-
-The entire process happens without the need for reboot.
-
-This parameter is specially useful for programs that install dirvers since driver files reside in `System32` folder and not in the program's folder. **Make sure you run those applications after installation (and before starting to browse for their install directories) so that Audit logs will capture and create allow rules for them.**
+This parameter is specially useful for applications that install dirvers since driver files reside in `System32` folder and not in the program's folder. **Make sure you run those applications after installation (and before starting to browse for their install directories) so that Audit logs will capture and create allow rules for them.**
 
 ### Requires 4 mandatory parameters
 
@@ -647,13 +639,9 @@ Edit-SignedWDACConfig -AllowNewApps -CertPath <String> -SuppPolicyName <String> 
 
 <br>
 
-While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
+While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked. After installation, you will need to browse for the path(s) of the installed app(s) for scanning. This parameter can also be used for apps that are already installed on the system.
 
-After installation, you will need to browse for the path(s) of the installed app(s) for scanning.
-
-A new supplemental policy will be created, it will be signed and deployed on the system. the base policy that was initially set to Audit mode will also revert back to enforced mode.
-
-The entire process happens without the need for reboot.
+A new supplemental policy will be created, it will be signed and deployed on the system. the base policy that was initially set to Audit mode will also revert back to enforced mode. The entire process happens without the need for reboot.
 
 ### Requires 4 mandatory parameters
 
@@ -725,17 +713,25 @@ Edit-SignedWDACConfig -UpdateBasePolicy -CertPath <String> -SignToolPath <String
 
 It can rebootlessly change the type of the deployed signed base policy. It can update the recommended block rules and/or change policy rule options in the deployed base policy.
 
-### Requires 2 mandatory parameters
+### Requires 5 mandatory parameters
+
+* `-CertPath <String>`: Path to the certificate `.cer` file used to sign the deployed base policy. Supports tab completion by showing only `.cer` files.
+
+* `-SignToolPath <String>`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
+
+* `-CertCN <String>`: Commom name of the certificate used to sign the deployed base WDAC policy - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
 * `-CurrentBasePolicyName <String[]>`: The name of the currently deployed base policy. It supports tab completion so just press tab to autofill it.
 
 * `-NewBasePolicyType <String>`: The type of the base policy to deploy. It supports tab completion so just press tab to autofill it. supports all 3 types of base policies:
   - [AllowMicrosoft_Plus_Block_Rules](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_allowmsft_withblockrules)
   - [Lightly_Managed_system_Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_lightpolicy)
+  - [DefaultWindows_WithBlockRules](#new-wdacconfig--makedefaultwindowswithblockrules)
+    - > Since the module uses PowerShell and not Windows PowerShell that is pre-installed in Windows, selecting this argument will automatically scan `C:\Program Files\PowerShell` directory and add PowerShell files to the base policy so that you will be able to continue using the module after redeploying the base policy. The scan uses ***SignedVersion*** level and ***FilePublisher, Hash*** fallbacks.
 
 ### Has 1 optional parameter
 
-* `-RequireEVSigners`: When used, the base policy will have `RequireEVSigners` policy rule option.
+* `-RequireEVSigners`: When used, the base policy will have [Require EV Signers](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
 
 <br>
 
