@@ -82,7 +82,7 @@ WDACConfig -<Press Tab for auto parameter completion>
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-GetBlockRules.apng)
 
 ```powershell
-New-WDACConfig [-GetBlockRules]
+New-WDACConfig -GetBlockRules
 ```
 
 <br>
@@ -100,7 +100,7 @@ Creates a WDAC policy file called ***Microsoft recommended block rules.xml*** fr
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-GetDriverBlockRules.apng)
 
 ```powershell
-New-WDACConfig [-GetDriverBlockRules]
+New-WDACConfig -GetDriverBlockRules
 ```
 
 <br>
@@ -118,7 +118,7 @@ Creates a WDAC policy file called ***Microsoft recommended driver block rules.xm
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-MakeAllowMSFTWithBlockRules.apng)
 
 ```powershell
-New-WDACConfig [-MakeAllowMSFTWithBlockRules] [-Deployit] [-TestMode] [-RequireEVSigners]
+New-WDACConfig -MakeAllowMSFTWithBlockRules -Deployit -TestMode -RequireEVSigners
 ```
 
 <br>
@@ -151,11 +151,11 @@ Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the 
 
 ### Has 3 optional parameters
 
-* `[-Deployit]`: When used, it will automatically deploy the ***AllowMicrosoftPlusBlockRules*** policy after creation.
+* `-Deployit`: When used, it will automatically deploy the ***AllowMicrosoftPlusBlockRules*** policy after creation.
 
-* `[-TestMode]`: When used, the created/deployed policy will have ***Enabled:Boot Audit on Failure*** and ***Enabled:Advanced Boot Options Menu*** [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
+* `-TestMode`: When used, the created/deployed policy will have ***Enabled:Boot Audit on Failure*** and ***Enabled:Advanced Boot Options Menu*** [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
 
-* `[-RequireEVSigners]`: When used, the created/deployed policy will have [Require EV Signers](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
+* `-RequireEVSigners`: When used, the created/deployed policy will have [Require EV Signers](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
 
   - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
 
@@ -170,7 +170,7 @@ Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-DeployLatestDriverBlockRules.apng)
 
 ```powershell  
-New-WDACConfig [-DeployLatestDriverBlockRules]
+New-WDACConfig -DeployLatestDriverBlockRules
 ```  
 
 <br>
@@ -188,7 +188,7 @@ With the help of PowerShell, uses [the official method](https://learn.microsoft.
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-SetAutoUpdateDriverBlockRules.apng)
 
 ```powershell
-New-WDACConfig [-SetAutoUpdateDriverBlockRules]
+New-WDACConfig -SetAutoUpdateDriverBlockRules
 ```
 
 <br>
@@ -206,7 +206,7 @@ Creates a scheduled task that runs every 7 days to automatically perform [the of
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-PrepMSFTOnlyAudit.apng)
 
 ```powershell
-New-WDACConfig [-PrepMSFTOnlyAudit] [-LogSize <Int64>]
+New-WDACConfig -PrepMSFTOnlyAudit -LogSize <Int64>
 ```
 
 <br>
@@ -215,7 +215,7 @@ Prepares the system for generating Audit event logs [for a fully managed device]
 
 ### Has 1 optional parameter
 
-* `[-LogSize <Int64>]` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
+* `-LogSize <Int64>` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
 
 <br>
 
@@ -228,30 +228,34 @@ Prepares the system for generating Audit event logs [for a fully managed device]
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-MakePolicyFromAuditLogs.apng)
 
 ```powershell
-New-WDACConfig [-MakePolicyFromAuditLogs] [-Deployit] [-TestMode] [-RequireEVSigners] [-Debugmode] [-Levels <String>] [-Fallbacks <String[]>] [-LogSize <Int64>]
+New-WDACConfig -MakePolicyFromAuditLogs -Deployit -TestMode -RequireEVSigners -Debugmode -Levels <String> -Fallbacks <String[]> -LogSize <Int64>
 ```
 
 <br>
 
 Creates a WDAC policy using the Audit event logs generated [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices).
 
-### Has 4 optional parameters
+### Has 7 optional parameters
 
-* `[-Deployit]`: When used, it will automatically remove the WDAC policy deployed using [-PrepMSFTOnlyAudit](#new-wdacconfig--prepmsftonlyaudit) parameter, and then deploys the supplemental policy created from Audit event logs along with base policy created using [-MakeAllowMSFTWithBlockRules](#new-wdacconfig--makeallowmsftwithblockrules) parameter, both in enforced mode.
+* `-Deployit`: When used, it will automatically remove the WDAC policy deployed using [-PrepMSFTOnlyAudit](#new-wdacconfig--prepmsftonlyaudit) parameter, and then deploys the supplemental policy created from Audit event logs along with base policy created using [-MakeAllowMSFTWithBlockRules](#new-wdacconfig--makeallowmsftwithblockrules) parameter, both in enforced mode.
 
-* `[-TestMode]`: When used, the created/deployed policy will have ***Enabled:Boot Audit on Failure*** and ***Enabled:Advanced Boot Options Menu*** [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
+* `-TestMode`: When used, the created/deployed policy will have ***Enabled:Boot Audit on Failure*** and ***Enabled:Advanced Boot Options Menu*** [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
 
-* `[-RequireEVSigners]`: When used, the created/deployed policy will have [Require EV Signers](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
+* `-RequireEVSigners`: When used, the created/deployed policy will have [Require EV Signers](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
 
   - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
 
-* `[-Debugmode]`: When used, the module will output 3 additional files for debugging purposes:
+* `-Debugmode`: When used, the module will output 3 additional files for debugging purposes:
   - *FileRulesAndFileRefs.txt* - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
   - *DeletedFilesHashes.xml* - Policy file that contains File Rules and Rule refs for the files that no longer exist on the disk.
   - *AuditLogsPolicy_NoDeletedFiles.xml* - The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
 
-* `[-LogSize <Int64>]` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
-  
+* `-LogSize <Int64>` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
+
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of event logs. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of event logs. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
+
 <br>
 
 ### The outputs of the parameter are
@@ -275,7 +279,7 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-MakeLightPolicy%20-RequireEVSigners.apng)
 
 ```powershell
-New-WDACConfig [-MakeLightPolicy] [-Deployit] [-TestMode] [-RequireEVSigners]
+New-WDACConfig -MakeLightPolicy -Deployit -TestMode -RequireEVSigners
 ```
 
 <br>
@@ -293,11 +297,11 @@ Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX
 
 ### Has 3 optional parameters
 
-* `[-Deployit]`: When used, it will automatically deploy the ***SignedAndReputable.xml*** policy file after creation.
+* `-Deployit`: When used, it will automatically deploy the ***SignedAndReputable.xml*** policy file after creation.
 
-* `[-TestMode]`: When used, the created/deployed policy will have ***Enabled:Boot Audit on Failure*** and ***Enabled:Advanced Boot Options Menu*** [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
+* `-TestMode`: When used, the created/deployed policy will have ***Enabled:Boot Audit on Failure*** and ***Enabled:Advanced Boot Options Menu*** [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
 
-* `[-RequireEVSigners]`: When used, the created/deployed policy will have [Require EV Signers](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
+* `-RequireEVSigners`: When used, the created/deployed policy will have [Require EV Signers](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
 
   - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
 
@@ -317,7 +321,7 @@ Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-MakeSupplementalPolicy.apng)
 
 ```powershell
-New-WDACConfig [-MakeSupplementalPolicy] -ScanLocation <String> -SuppPolicyName <String> -PolicyPath <String> [-Deployit] [-Levels <String>] [-Fallbacks <String[]>]
+New-WDACConfig -MakeSupplementalPolicy -ScanLocation <String> -SuppPolicyName <String> -PolicyPath <String> -Deployit -Levels <String> -Fallbacks <String[]>
 ```
 
 <br>
@@ -327,15 +331,19 @@ Create a supplementary policy for a base policy. The created policy uses [strict
 ### Requires 3 mandatory parameters
 
 * `-ScanLocation <String>`
-  * The directory or drive that you want to scan for files that will be allowed to run by the Supplemental policy. The scan will run with ***SignedVersion*** Level and ***FilePublisher, Hash*** Fallback levels.
+  * The directory or drive that you want to scan for files that will be allowed to run by the Supplemental policy.
 
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
 
 * `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
-### Has 1 optional parameter
+### Has 3 optional parameter
 
-* `[-Deployit]`: When used, it will automatically deploy the Supplemental policy after creation.
+* `-Deployit`: When used, it will automatically deploy the Supplemental policy after creation.
+
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory path. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory path. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
 
 ### The outputs of the parameter are
 
@@ -353,12 +361,14 @@ Create a supplementary policy for a base policy. The created policy uses [strict
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-MakeDefaultWindowsWithBlockRules.apng)
 
 ```powershell
-New-WDACConfig [-MakeDefaultWindowsWithBlockRules] [-Deployit] [-TestMode] [-RequireEVSigners]
+New-WDACConfig -MakeDefaultWindowsWithBlockRules -Deployit -TestMode -RequireEVSigners
 ```
 
 <br>
 
-Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the Microsoft recommended block rules, and merges them with ***AllowMicrosoft default policy***. The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
+Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the Microsoft recommended block rules, and merges them with ***DefaultWindows_Enforced policy***. The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
+
+> Since the module uses PowerShell and not Windows PowerShell that is pre-installed in Windows, this parameter will automatically scan `C:\Program Files\PowerShell` directory and add PowerShell files to the ***DefaultWindowsPlusBlockRules.xml*** policy file so that you will be able to continue using the module after deploying the policy. The scan uses ***SignedVersion*** level and ***FilePublisher, Hash*** fallbacks.
 
 ### The outputs of the parameter are
 
@@ -369,11 +379,11 @@ Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the 
 
 ### Has 3 optional parameters
 
-* `[-Deployit]`: When used, it will automatically deploy the ***AllowMicrosoftPlusBlockRules*** policy after creation.
+* `-Deployit`: When used, it will automatically deploy the ***DefaultWindowsPlusBlockRules*** policy after creation.
 
-* `[-TestMode]`: When used, the created/deployed policy will have ***Enabled:Boot Audit on Failure*** and ***Enabled:Advanced Boot Options Menu*** [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
+* `-TestMode`: When used, the created/deployed policy will have ***Enabled:Boot Audit on Failure*** and ***Enabled:Advanced Boot Options Menu*** [policy rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options).
 
-* `[-RequireEVSigners]`: When used, the created/deployed policy will have [Require EV Signers](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
+* `-RequireEVSigners`: When used, the created/deployed policy will have [Require EV Signers](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-base-policy#advanced-policy-rules-description) policy rule option.
 
   - > In addition to being WHQL signed, this rule requires that drivers must have been submitted by a partner that has an Extended Verification (EV) certificate. All Windows 10 and later, or Windows 11 drivers will meet this requirement.
 
@@ -388,7 +398,7 @@ Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Remove-WDACConfig%20-RemoveSignedPolicies.apng)
 
 ```powershell
-Remove-WDACConfig [-RemoveSignedPolicies] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+Remove-WDACConfig -RemoveSignedPolicies -PolicyPaths <String[]> -SignToolPath <String> -CertCN <String>
 ```
 
 <br>
@@ -397,9 +407,9 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 
 ### Requires 3 mandatory parameters
 
-* `-PolicyPaths <String[]`: Path to xml files of the currently deployed policy that you want to remove, can be multiple. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
+* `-PolicyPaths <String[]`: Path to xml files of the currently deployed policy that you want to remove, can be multiple. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
-* `[-SignToolPath <String>]`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
+* `-SignToolPath <String>`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
 
 * `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
@@ -414,7 +424,7 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Remove-WDACConfig%20-RemovePolicies%20-PolicyNames.apng)
 
 ```powershell
-Remove-WDACConfig [-RemovePolicies] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
+Remove-WDACConfig -RemovePolicies -PolicyIDs <String[]> -PolicyNames <String[]>
 ```
 
 <br>
@@ -424,8 +434,8 @@ Removes Unsigned deployed WDAC policies as well as [Signed deployed Supplemental
 
 ### Has 2 parameters
 
-* `[-PolicyIDs <String[]>]`
-* `[-PolicyNames <String[]>]`
+* `-PolicyIDs <String[]>`
+* `-PolicyNames <String[]>`
 
 You can choose either of them or both of them, at the same time, but you do need to use one of them at least.
 
@@ -446,37 +456,37 @@ For example, you can specify 2 policies by IDs and 3 policies by names, and it w
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-WDACConfig%20-AllowNewAppsAuditEvents.apng)
 
 ```powershell
-Edit-WDACConfig [-AllowNewAppsAuditEvents] -SuppPolicyName <String> -PolicyPaths <String[]> [-Debugmode] [-Levels <String>] [-Fallbacks <String[]>] [-LogSize <Int64>]
+Edit-WDACConfig -AllowNewAppsAuditEvents -SuppPolicyName <String> -PolicyPaths <String[]> -Debugmode -Levels <String> -Fallbacks <String[]> -LogSize <Int64>
 ```
 
 <br>
 
-While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
-
-After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders (with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels) along with Event viewer Code integrity operational Audit logs (`Hash` Level only).
+While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked. After installation, you will need to browse for the path(s) of the installed app(s) for scanning.
 
 The Audit logs that will be included in the scan are only the ones created from the time you ran the module with [-AllowNewAppsAuditEvents](#edit-wdacconfig--allownewappsauditevents) parameter till the time you finished app installations and browsed for folders to scan.
 
-A new supplemental policy will be created, it will be deployed on the system. The base policy that was initially set to Audit mode will also revert back to enforced mode.
+A new supplemental policy will be created, it will be deployed on the system. The base policy that was initially set to Audit mode will also revert back to enforced mode. The entire process happens without the need for reboot.
 
-The entire process happens without the need for reboot.
-
-This parameter is specially useful for programs that install dirvers since driver files reside in `System32` folder and not in the program's folder. The Audit logs will capture and create allow rules for them.
+This parameter is specially useful for programs that install dirvers since driver files reside in `System32` folder and not in the program's folder. **Make sure you run those applications after installation (and before starting to browse for their install directories) so that Audit logs will capture and create allow rules for them.**
 
 ### Requires 2 mandatory parameters
 
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
 
-* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
-### Has 2 optional parameters
+### Has 4 optional parameters
 
-* `[-Debugmode]`: When used, the module will output these additional files for debugging purposes:
+* `-Debugmode`: When used, the module will output these additional files for debugging purposes:
   - *FileRulesAndFileRefs.txt* - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
   - *EventsSupplementalPolicy.xml* - The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
   - *ProgramDir_ScanResults*.xml* - Policy file(s) that belong to the user provided folder(s) to scan based on the specified Level and Fallback parameters.
 
-* `[-LogSize <Int64>]` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
+* `-LogSize <Int64>` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
+
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. Event log scanning level is always based on ***hash*** in this module, without any fallback. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
 
 <br>
 
@@ -489,14 +499,14 @@ This parameter is specially useful for programs that install dirvers since drive
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-WDACConfig%20-AllowNewApps.apng)
 
 ```powershell
-Edit-WDACConfig [-AllowNewApps] -SuppPolicyName <String> -PolicyPaths <String[]> [-Levels <String>] [-Fallbacks <String[]>]
+Edit-WDACConfig -AllowNewApps -SuppPolicyName <String> -PolicyPaths <String[]> -Levels <String> -Fallbacks <String[]>
 ```
 
 <br>
 
 While an unsigned WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
-After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders with ***SignedVersion*** Level and ***FilePublisher, Hash*** Fallback levels.
+After installation, you will need to browse for the path(s) of the installed app(s) for scanning.
 
 A new supplemental policy will be created, it will be deployed on the system. the base policy that was initially set to Audit mode will also revert back to enforced mode.
 
@@ -507,6 +517,12 @@ The entire process happens without the need for reboot.
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
 
 * `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files.
+
+### Has 2 optional parameters
+
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
 
 <br>
 
@@ -519,7 +535,7 @@ The entire process happens without the need for reboot.
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-WDACConfig%20-MergeSupplementalPolicies.apng)
 
 ```powershell
-Edit-WDACConfig [-MergeSupplementalPolicies] -SuppPolicyName <String> -PolicyPaths <String[]> -SuppPolicyPaths <String[]>
+Edit-WDACConfig -MergeSupplementalPolicies -SuppPolicyName <String> -PolicyPaths <String[]> -SuppPolicyPaths <String[]>
 ```
 
 <br>
@@ -543,7 +559,7 @@ Merge multiple deployed Supplemental policies into 1 and deploy it, remove the i
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-WDACConfig%20-UpdateBasePolicy.apng)
 
 ```powershell
-Edit-WDACConfig [-UpdateBasePolicy] -CurrentBasePolicyName <String[]> -NewBasePolicyType <String> [-RequireEVSigners]
+Edit-WDACConfig -UpdateBasePolicy -CurrentBasePolicyName <String[]> -NewBasePolicyType <String> -RequireEVSigners
 ```
 
 <br>
@@ -573,14 +589,14 @@ It can rebootlessly change the type of the deployed base policy. It can update t
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-SignedWDACConfig%20-AllowNewAppsAuditEvents.apng)
 
 ```powershell
-Edit-SignedWDACConfig [-AllowNewAppsAuditEvents] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-Debugmode] [-LogSize <Int64>] [-Levels <String>] [-Fallbacks <String[]>]
+Edit-SignedWDACConfig -AllowNewAppsAuditEvents -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> -SignToolPath <String> -CertCN <String> -Debugmode -LogSize <Int64> -Levels <String> -Fallbacks <String[]>
 ```
 
 <br>
 
 While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
-After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders (with `SignedVersion` Level and `FilePublisher, Hash` Fallback levels) along with Event viewer Code integrity operational Audit logs (`Hash` Level only).
+After installation, you will need to browse for the path(s) of the installed app(s) for scanning.
 
 The Audit logs that will be included in the scan are only the ones created from the time you ran the module with [-AllowNewAppsAuditEvents](#edit-signedwdacconfig--allownewappsauditevents) parameter till the time you finished app installations and browsed for folders to scan.
 
@@ -588,7 +604,7 @@ A new supplemental policy will be created, it will be signed and deployed on the
 
 The entire process happens without the need for reboot.
 
-This parameter is specially useful for programs that install dirvers since driver files reside in `System32` folder and not in the program's folder. The Audit logs will capture and create allow rules for them.
+This parameter is specially useful for programs that install dirvers since driver files reside in `System32` folder and not in the program's folder. **Make sure you run those applications after installation (and before starting to browse for their install directories) so that Audit logs will capture and create allow rules for them.**
 
 ### Requires 4 mandatory parameters
 
@@ -596,20 +612,24 @@ This parameter is specially useful for programs that install dirvers since drive
 
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
 
-* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
 * `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
-### Has 3 optional parameters
+### Has 5 optional parameters
 
 * `-SignToolPath <String>`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
 
-* `[-Debugmode]`: When used, the module will output these additional files for debugging purposes:
+* `-Debugmode`: When used, the module will output these additional files for debugging purposes:
   - *FileRulesAndFileRefs.txt* - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
   - *EventsSupplementalPolicy.xml* - The policy file generated from Audit Event logs based on the specified Level and Fallback parameters.
   - *ProgramDir_ScanResults*.xml* - Policy file(s) that belong to the user provided folder(s) to scan based on the specified Level and Fallback parameters.
 
-* `[-LogSize <Int64>]` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
+* `-LogSize <Int64>` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
+
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. Event log scanning level is always based on ***hash*** in this module, without any fallback. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
 
 <br>
 
@@ -622,14 +642,14 @@ This parameter is specially useful for programs that install dirvers since drive
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-SignedWDACConfig%20-AllowNewApps.apng)
 
 ```powershell
-Edit-SignedWDACConfig [-AllowNewApps] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> [-Levels <String>] [-Fallbacks <String[]>]
+Edit-SignedWDACConfig -AllowNewApps -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> -SignToolPath <String> -CertCN <String> -Levels <String> -Fallbacks <String[]>
 ```
 
 <br>
 
 While a Signed WDAC policy is already deployed on the system, rebootlessly turn on Audit mode in it, which will allow you to install a new app that was otherwise getting blocked.
 
-After installation, you will need to browse for the path(s) of the installed app(s). The module will then scan the selected folders with ***SignedVersion*** Level and ***FilePublisher, Hash*** Fallback levels.
+After installation, you will need to browse for the path(s) of the installed app(s) for scanning.
 
 A new supplemental policy will be created, it will be signed and deployed on the system. the base policy that was initially set to Audit mode will also revert back to enforced mode.
 
@@ -641,13 +661,17 @@ The entire process happens without the need for reboot.
 
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
 
-* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
+* `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
 * `-CertCN <String>`: Commom name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
-### Has 1 optional parameter
+### Has 3 optional parameter
 
 * `-SignToolPath <String>`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
+
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
 
 <br>
 
@@ -660,7 +684,7 @@ The entire process happens without the need for reboot.
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-SignedWDACConfig%20-MergeSupplementalPolicies.apng)
 
 ```powershell
-Edit-SignedWDACConfig [-MergeSupplementalPolicies] -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String> -SuppPolicyPaths <String[]>
+Edit-SignedWDACConfig -MergeSupplementalPolicies -CertPath <String> -SuppPolicyName <String> -PolicyPaths <String[]> -SignToolPath <String> -CertCN <String> -SuppPolicyPaths <String[]>
 ```
 
 <br>
@@ -694,7 +718,7 @@ Merge multiple deployed **Signed** Supplemental policies into 1 and deploy it, r
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Edit-WDACConfig%20-UpdateBasePolicy.apng)
 
 ```powershell
-Edit-SignedWDACConfig [-UpdateBasePolicy] -CertPath <String> -SignToolPath <String> -CertCN <String> -CurrentBasePolicyName <String[]> -NewBasePolicyType <String> [-RequireEVSigners]
+Edit-SignedWDACConfig -UpdateBasePolicy -CertPath <String> -SignToolPath <String> -CertCN <String> -CurrentBasePolicyName <String[]> -NewBasePolicyType <String> -RequireEVSigners
 ```
 
 <br>
@@ -726,7 +750,7 @@ It can rebootlessly change the type of the deployed signed base policy. It can u
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Deploy-SignedWDACConfig.apng)
 
 ```powershell
-Deploy-SignedWDACConfig -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+Deploy-SignedWDACConfig -CertPath <String> -PolicyPaths <String[]> -SignToolPath <String> -CertCN <String>
 ```
 
 <br>
@@ -735,19 +759,19 @@ Deploy-SignedWDACConfig -CertPath <String> -PolicyPaths <String[]> [-SignToolPat
 
 * `-CertPath <String>`: Path to the certificate `.cer` file. Supports tab completion by showing only `.cer` files.
 
-* `-PolicyPaths <String[]>`: Accepts multiple policies; it can Sign and Deploy multiple policies at the same time. Supports tab completion by showing only `.xml` files with "Base Policy" Type.
+* `-PolicyPaths <String[]>`: Accepts multiple policies; it can Sign and Deploy multiple policies at the same time. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
 * `CertCN <String>`: Common name of the certificate - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the `-CertPath` is specified and the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
 ### Has 1 optional parameter
 
-* `[-SignToolPath <String>]`: Supports tab completion by showing only `.exe` files.
+* `-SignToolPath <String>`: Supports tab completion by showing only `.exe` files.
 
 ### You can use it in 2 different ways
 
-1. If [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) Signing Tools for Desktop Apps components is installed in the default location `C:\Program Files (x86)\Windows Kits`, then `[-SignToolPath <String>]` parameter isn't necessary.
+1. If [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) Signing Tools for Desktop Apps components is installed in the default location `C:\Program Files (x86)\Windows Kits`, then `-SignToolPath <String>` parameter isn't necessary.
 
-2. If Windows SDK Signing Tools for Desktop Apps components is not installed in the default location or you want to manually browse for the `signtool.exe`, then make sure you use the `[-SignToolPath <String>]` parameter.
+2. If Windows SDK Signing Tools for Desktop Apps components is not installed in the default location or you want to manually browse for the `signtool.exe`, then make sure you use the `-SignToolPath <String>` parameter.
 
 <br>
 
@@ -760,7 +784,7 @@ Deploy-SignedWDACConfig -CertPath <String> -PolicyPaths <String[]> [-SignToolPat
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Confirm-WDACConfig%20-ListActivePolicies.apng)
 
 ```powershell
-Confirm-WDACConfig [-ListActivePolicies] [-OnlyBasePolicies] [-OnlySupplementalPolicies]
+Confirm-WDACConfig -ListActivePolicies -OnlyBasePolicies -OnlySupplementalPolicies
 ```
 
 <br>
@@ -780,7 +804,7 @@ Shows the number of deployed non-System policies as well as showing how many of 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Confirm-WDACConfig%20-VerifyWDACStatus.apng)
 
 ```powershell
-Confirm-WDACConfig [-VerifyWDACStatus]
+Confirm-WDACConfig -VerifyWDACStatus
 ```
 
 <br>
@@ -798,7 +822,7 @@ Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/Confirm-WDACConfig%20-CheckSmartAppControlStatus.apng)
 
 ```powershell
-Confirm-WDACConfig [-CheckSmartAppControlStatus]
+Confirm-WDACConfig -CheckSmartAppControlStatus
 ```
 
 <br>
