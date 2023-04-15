@@ -60,7 +60,7 @@ You can test it at this point by deploying it, or go to the next step to sign it
 
 ### Time to cryptographically Sign your WDAC Policy
 
-[Refer to this page to see how to Sign and deploy the WDAC policy file you created](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)).
+[Refer to this page to see how to Sign and deploy the WDAC policy file you created](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-Windows-Defender-Application-Control).
 
 <br>
 
@@ -100,7 +100,7 @@ New-WDACConfig -MakeSupplementalPolicy -ScanLocation <String> -SuppPolicyName <S
 
 ### Signing
 
-[Sign](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-(Windows-Defender-Application-Control)) the Supplemental policy if the base policy is also signed.
+[Sign](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-Windows-Defender-Application-Control) the Supplemental policy if the base policy is also signed.
 
 <br>
 
