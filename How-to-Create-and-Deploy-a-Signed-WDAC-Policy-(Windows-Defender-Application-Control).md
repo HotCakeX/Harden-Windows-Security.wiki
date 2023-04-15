@@ -255,23 +255,23 @@ The [Personal Information Exchange (.pfx)](https://learn.microsoft.com/en-us/win
 
 <br>
 
-## Use [WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#deploy-signedwdacconfig) to sign and deploy WDAC policies
+## Use [WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) to sign and deploy WDAC policies
 
 <br>
 
-[WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) with the `-Sign_Deploy_Policies` [parameter](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#deploy-signedwdacconfig) can automate the entire process of signing and deploying a signed WDAC policy.
+WDACConfig module with the `Deploy-SignedWDACConfig` [cmdlet](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#deploy-signedwdacconfig) can automate the entire process of signing and deploying a signed WDAC policy.
 
 ```powershell
-Deploy-SignedWDACConfig -CertPath <String> -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+Deploy-SignedWDACConfig -CertPath <String> -PolicyPaths <String[]> -SignToolPath <String> -CertCN <String>
 ```
 
-### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#deploy-signedwdacconfig)**
+### **[Cmdlet Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#deploy-signedwdacconfig)**
 
 <br>
 
 You need the `signtool.exe` to sign the `.cip` policy binary files.
 
-* [Download the latest Windows stable SDK **installer**](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) 
+* [Download the latest Windows stable SDK **installer**](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/)
 * [Download the latest Windows Insider SDK **ISO**](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewSDK)
 
 Run it and only select `Windows SDK Signing Tools for Desktop Apps` to install. After that go to `C:\Program Files (x86)\Windows Kits\10\bin`, navigate the folders based on version and hardware architecture and you will find `signtool.exe` in there. You can even copy the executable to the location where WDAC policy and certificate is since it's portable, or save it to another folder for later usage on another system where SDK is not installed.
