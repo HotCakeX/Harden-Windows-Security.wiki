@@ -1,29 +1,29 @@
 # Target Scenario: Lightly managed devices
 
 1. Create [Signed and Reputable WDAC](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#security-considerations-with-the-isg-option) Base policy to provide trust for Windows and Microsoft signed programs and components, and to allow apps with known Good state using [Intelligent Security Graph Authorization](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph).
-   - The module creates `Signed and Reputable WDAC Policy` based on `AllowMicrosoft` policy template with `ISG` related [rule options.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options)
+   - The module creates ***Signed and Reputable WDAC Policy*** based on [AllowMicrosoft policy template](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies) with ***ISG*** related [rule options.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options)
 
 2. Merge [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules) with the base policy from step 1.
    - We don't merge [Microsoft recommended ***driver*** block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) because it is already enabled by default. The official update schedule is at least twice a year, however, [you can set it to be automatically updated more regularly](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary).
 
-3. After performing the previous steps, you can test the configuration and deployment with your personal programs or in case of enterprises, business programs and if necessary, create additional policies to allow trust for programs that are essential for your workflow but are blocked/denied. The policy that you will create for those programs can either be merged with the ISG supplemental policy from step 3 or be deployed as a supplemental policy of the Base policy.
+3. After performing the previous steps, you can test the configuration and deployment with your personal programs or in case of enterprises, business programs and if necessary, create supplemental policies to allow trust for programs that are essential for your workflow but are blocked/denied by the base policy.
 
 **Choose ***one*** of the 2 methods below**
 
 <br>
 
-## Method 1: Using the PowerShell Module [WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_lightpolicy) (Recommended)
+## Method 1: Using the PowerShell Module [WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--makelightpolicy) (Recommended)
 
 ### Create the SignedAndReputable WDAC policy
 
 ```powershell
-New-WDACConfig -Make_LightPolicy
+New-WDACConfig -MakeLightPolicy
 ```
 
 ### Create + Deploy the SignedAndReputable WDAC policy on the system
 
 ```powershell
-New-WDACConfig -Make_LightPolicy -Deployit
+New-WDACConfig -MakeLightPolicy -Deployit
 ```
 
 <br>
@@ -89,10 +89,10 @@ sc.exe config appidsvc start= auto
 Use [`WDACConfig`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) module to create supplemental policy
 
 ```powershell
-New-WDACConfig [[-Make_SuppPolicy]] -ScanLocation <String> -SuppPolicyName <String> -PolicyPath <String> [-Deployit]
+New-WDACConfig -MakeSupplementalPolicy -ScanLocation <String> -SuppPolicyName <String> -PolicyPath <String> -Deployit -Levels <String> -Fallbacks <String[]>
 ```
 
-[**Parameter info**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_supppolicy)
+[**Parameter info**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--makesupplementalpolicy)
 
 <br>
 
