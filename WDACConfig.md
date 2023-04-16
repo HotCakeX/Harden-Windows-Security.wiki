@@ -14,6 +14,7 @@ An advanced PowerShell module called `WDACConfig` that automates a lot of tasks 
 * Uses the official documented methods on Microsoft website only
 * Checks for new version when you run it and will update itself automatically if necessary.
   - (This can be bypassed if `-SkipVersionCheck` is used, but **not recommended**)
+* [View the change logs](https://1drv.ms/x/s!AtCaUNAJbbvIhuVPpPeCHSjl75OqBQ?e=qgvzEt)
 
 <br>
 
