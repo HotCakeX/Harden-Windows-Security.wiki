@@ -367,7 +367,9 @@ New-WDACConfig -MakeDefaultWindowsWithBlockRules -Deployit -TestMode -RequireEVS
 
 <br>
 
-Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the Microsoft recommended block rules, and merges them with [*DefaultWindows_Enforced policy*](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies). The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
+Calls the [-GetBlockRules](#new-wdacconfig--getblockrules) parameter to get the Microsoft recommended block rules, and merges them with [*DefaultWindows_Enforced policy*](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies). The Policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) and uses the [same policy rule options as -MakeAllowMSFTWithBlockRules](#new-wdacconfig--makeallowmsftwithblockrules) parameter.
+
+<br>
 
 > Since the module uses PowerShell and not Windows PowerShell that is pre-installed in Windows, this parameter will automatically scan `C:\Program Files\PowerShell` directory and add PowerShell files to the ***DefaultWindowsPlusBlockRules.xml*** policy file so that you will be able to continue using the module after deploying the policy. The scan uses ***SignedVersion*** level and ***FilePublisher, Hash*** fallbacks.
 
@@ -561,16 +563,20 @@ Edit-WDACConfig -UpdateBasePolicy -CurrentBasePolicyName <String[]> -NewBasePoli
 
 <br>
 
-It can rebootlessly change the type of the deployed base policy. It can update the recommended block rules and/or change policy rule options in the deployed base policy.
+It can rebootlessly change the type of the deployed base policy. It can update the recommended block rules and/or change policy rule options in the deployed base policy. The deployed Supplemental policies will stay intact and continue to work with the new Base policy.
 
 ### Requires 2 mandatory parameters
 
 * `-CurrentBasePolicyName <String[]>`: The name of the currently deployed base policy. It supports tab completion so just press tab to autofill it.
 
-* `-NewBasePolicyType <String>`: The type of the base policy to deploy. It supports tab completion so just press tab to autofill it. Currently supports 2 types of base policies:
+* `-NewBasePolicyType <String>`: The type of the base policy to deploy. It supports tab completion so just press tab to autofill it. Supports all 3 Base policy types:
+
   - [AllowMicrosoft_Plus_Block_Rules](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_allowmsft_withblockrules)
+
   - [Lightly_Managed_system_Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_lightpolicy)
+
   - [DefaultWindows_WithBlockRules](#new-wdacconfig--makedefaultwindowswithblockrules)
+
     - > Since the module uses PowerShell and not Windows PowerShell that is pre-installed in Windows, selecting this argument will automatically scan `C:\Program Files\PowerShell` directory and add PowerShell files to the base policy so that you will be able to continue using the module after redeploying the base policy. The scan uses ***SignedVersion*** level and ***FilePublisher, Hash*** fallbacks.
 
 ### Has 1 optional parameter
@@ -712,7 +718,7 @@ Edit-SignedWDACConfig -UpdateBasePolicy -CertPath <String> -SignToolPath <String
 
 <br>
 
-It can rebootlessly change the type of the deployed signed base policy. It can update the recommended block rules and/or change policy rule options in the deployed base policy.
+It can rebootlessly change the type of the deployed signed base policy. It can update the recommended block rules and/or change policy rule options in the deployed base policy. The deployed Supplemental policies will stay intact and continue to work with the new Base policy.
 
 ### Requires 5 mandatory parameters
 
@@ -724,10 +730,13 @@ It can rebootlessly change the type of the deployed signed base policy. It can u
 
 * `-CurrentBasePolicyName <String[]>`: The name of the currently deployed base policy. It supports tab completion so just press tab to autofill it.
 
-* `-NewBasePolicyType <String>`: The type of the base policy to deploy. It supports tab completion so just press tab to autofill it. supports all 3 types of base policies:
+* `-NewBasePolicyType <String>`: The type of the base policy to deploy. It supports tab completion so just press tab to autofill it. Supports all 3 Base policy types:
+
   - [AllowMicrosoft_Plus_Block_Rules](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_allowmsft_withblockrules)
+
   - [Lightly_Managed_system_Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--make_lightpolicy)
   - [DefaultWindows_WithBlockRules](#new-wdacconfig--makedefaultwindowswithblockrules)
+  
     - > Since the module uses PowerShell and not Windows PowerShell that is pre-installed in Windows, selecting this argument will automatically scan `C:\Program Files\PowerShell` directory and add PowerShell files to the base policy so that you will be able to continue using the module after redeploying the base policy. The scan uses ***SignedVersion*** level and ***FilePublisher, Hash*** fallbacks.
 
 ### Has 1 optional parameter
@@ -786,9 +795,12 @@ Confirm-WDACConfig -ListActivePolicies -OnlyBasePolicies -OnlySupplementalPolici
 
 <br>
 
-Lists the non-System WDAC Policies using [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands).
+Lists the non-System Base and Supplemental WDAC Policies using [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands) and displays their counts.
 
-Shows the number of deployed non-System policies as well as showing how many of them are Base policies.
+### Has 2 optional parameter
+
+* `-OnlyBasePolicies`: Using this will only display Base policies.
+* `-OnlySupplementalPolicies`: Using this will only display Supplemental policies.
 
 <br>
 
