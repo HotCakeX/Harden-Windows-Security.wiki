@@ -222,7 +222,7 @@ If merging into an existing policy that includes an explicit allowlist, you shou
 * [How to check the version of Microsoft recommended ***driver*** block rules that are being enforced](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules)
   - The version is mentioned in [Code Integrity operational event logs](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/event-id-explanations) with an event ID of `3099` in the General tab.
 
-* We don't need to use the `Recommended Kernel Block Rules` in WDAC when creating a policy because [it's already being enforced by default](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#microsoft-vulnerable-driver-blocklist) and if we want to update it more regularly, we can do so [by following this section of the document.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) Or by [Fast and Automatic Microsoft Recommended Driver Block Rules updates](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Fast-and-Automatic-Microsoft-Recommended-Driver-Block-Rules-updates).
+* We don't need to use the **Recommended Kernel Block Rules** in WDAC when creating a policy because [it's already being enforced by default](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#microsoft-vulnerable-driver-blocklist) and if we want to update it more regularly, we can do so [by following this section of the document.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary) Or by [Fast and Automatic Microsoft Recommended Driver Block Rules updates](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Fast-and-Automatic-Microsoft-Recommended-Driver-Block-Rules-updates).
 
 <br>
 
@@ -234,6 +234,18 @@ If merging into an existing policy that includes an explicit allowlist, you shou
 
 # Miscellaneous
 
-* [Set the hypervisor Code Integrity option for the WDAC policy XML file to `Strict`](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) only after using `Add-SignerRule` cmdlet, because after running `Add-SignerRule` cmdlet, the `<HvciOptions>` resets to `0`.
+* [Set the hypervisor Code Integrity option for the WDAC policy XML file to **Strict**](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) only after using `Add-SignerRule` cmdlet, because after running `Add-SignerRule` cmdlet, the `<HvciOptions>` resets to `0`.
 
-* Using [`Signtool.exe`]((https://learn.microsoft.com/en-us/dotnet/framework/tools/signtool-exe)) with `-fd certHash` will default to the algorithm used on the signing certificate. For example, if the certificate has `SHA512` hashing algorithm, the file that is being signed will use the same algorithm.
+* Using [Signtool.exe]((https://learn.microsoft.com/en-us/dotnet/framework/tools/signtool-exe)) with `-fd certHash` will default to the algorithm used on the signing certificate. For example, if the certificate has `SHA512` hashing algorithm, the file that is being signed will use the same algorithm.
+
+<br>
+
+# Blocking individual Windows components
+
+## Blocking Microsoft Store
+
+```powershell
+$Package = Get-AppXPackage -Name "Microsoft.WindowsStore"
+$Rules += New-CIPolicyRule -Package $Package -Deny
+New-CIPolicy -FilePath ".\store.xml" -Rules $Rules
+```
