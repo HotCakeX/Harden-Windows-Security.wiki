@@ -1,4 +1,4 @@
-# Signed commits with GitHub desktop
+# Signed and Verified commits with GitHub desktop
 
 Web commits, the commits you perform using GitHub website, are automatically verified, but the ones you do from GitHub desktop need to be manually signed.
 
