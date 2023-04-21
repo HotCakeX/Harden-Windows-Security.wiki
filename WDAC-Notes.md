@@ -249,3 +249,57 @@ $Package = Get-AppXPackage -Name "Microsoft.WindowsStore"
 $Rules += New-CIPolicyRule -Package $Package -Deny
 New-CIPolicy -FilePath ".\store.xml" -Rules $Rules
 ```
+
+<br>
+
+# File rule levels security
+
+(For User Mode binaries only)
+
+* Hash (Best for any files, specially unsigned files)
+
+* FilePublisher (Best for Signed files)
+
+* SignedVersion (More permissive than FilePublisher, usable only for signed files)
+
+The rest are less secure and more permissive than the 3 file rule levels mentioned above.
+
+P.S FileName relies on the original filename for each binary, which can be [modified.](https://security.stackexchange.com/questions/210843/is-it-possible-to-change-original-filename-of-an-exe)
+
+Find more information in [Microsoft Learn](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create)
+
+<br>
+
+# How to remove flight signing certificates from default example policies
+
+Removing these don't cause any problem as long as you are using stable OS version
+
+```powershell
+# Flight root Certs removal 
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_STORE_FLIGHT_ROOT"            
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_WINDOWS_FLIGHT_ROOT"
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_ELAM_FLIGHT"
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_HAL_FLIGHT"
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_WHQL_FLIGHT_SHA2"
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_WINDOWS_FLIGHT_ROOT_USER"
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_ELAM_FLIGHT_USER"
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_HAL_FLIGHT_USER"
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_WHQL_FLIGHT_SHA2_USER"
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_RT_FLIGHT"
+```
+
+<br>
+
+# How to remove WDAC policy Refresh tool certificates from default example policies
+
+Starting with Windows 11 22H2, [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands) is available in Windows by default and Refresh tool is no longer needed, so use the commands below to remove the certificates that allow that tool to be executed, **their order of execution is important.**
+
+* [Remove-CIPolicyRule](https://learn.microsoft.com/en-us/powershell/module/configci/remove-cipolicyrule)
+* [Note](https://github.com/MicrosoftDocs/windows-powershell-docs/issues/3312)
+
+```powershell       
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_MICROSOFT_REFRESH_POLICY"
+Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_FILEATTRIB_REFRESH_POLICY"
+```
+
+<br>
