@@ -224,19 +224,47 @@ Prepares the system for generating Audit event logs [for a fully managed device]
 
 <br>
 
+## New-WDACConfig -PrepDefaultWindowsAudit
+
+```powershell
+New-WDACConfig -PrepDefaultWindowsAudit -LogSize <Int64>
+```
+
+<br>
+
+Prepares the system for Default Windows auditing. It will trigger audit logs to be created for any file that is run and is not part of the Windows, Unlike `-PrepMSFTOnlyAudit` parameter that trigger audit logs for any file that is not signed by Microsoft's trusted root certificate.
+
+This parameter also scans the WDACConfig module files and PowerShell core files, adds them to the Prep audit mode base policy that it deploys, so that the final Supplemental policy generated from Event viewer audit logs, won't include those files.
+
+### Has 1 optional parameter
+
+* `-LogSize <Int64>` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
+
+<br>
+
+***
+
+<br>
+
 ## New-WDACConfig -MakePolicyFromAuditLogs
 
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-MakePolicyFromAuditLogs.apng)
 
 ```powershell
-New-WDACConfig -MakePolicyFromAuditLogs -Deployit -TestMode -RequireEVSigners -Debugmode -Levels <String> -Fallbacks <String[]> -LogSize <Int64>
+New-WDACConfig -MakePolicyFromAuditLogs -BasePolicyType <String> -Deployit -TestMode -RequireEVSigners
+-Debugmode -AllowFileNameFallbacks -SpecificFileNameLevel <String> -NoDeletedFiles -NoUserPEs
+-NoScript -Levels <String> -Fallbacks <String> -LogSize <Int64>
 ```
 
 <br>
 
 Creates a WDAC policy using the Audit event logs generated [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices).
 
-### Has 7 optional parameters
+### Requires 1 mandatory parameter
+
+* `-BasePolicyType <String>`: You need to select between **Allow Microsoft Base** and **Default Windows Base**, based on which prep audit mode base policy deployed on the system.
+
+### Has 12 optional parameters
 
 * `-Deployit`: When used, it will automatically remove the WDAC policy deployed using [-PrepMSFTOnlyAudit](#new-wdacconfig--prepmsftonlyaudit) parameter, and then deploys the supplemental policy created from Audit event logs along with base policy created using [-MakeAllowMSFTWithBlockRules](#new-wdacconfig--makeallowmsftwithblockrules) parameter, both in enforced mode.
 
@@ -253,9 +281,19 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
 
 * `-LogSize <Int64>` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
 
-* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of event logs. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of event logs. If no level is specified the default, which is ***FilePublisher*** in this module, will be used.
 
-* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of event logs. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of event logs. If no fallbacks is specified the defaults, which is ***Hash*** in this module, will be used.
+
+* `-AllowFileNameFallbacks`: [More info available on Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-allowfilenamefallbacks)
+
+* `-SpecificFileNameLevel`: You can choose one of the following options: "OriginalFileName", "InternalName", "FileDescription", "ProductName", "PackageFamilyName", "FilePath". [More info available on Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-specificfilenamelevel)
+
+* `-NoDeletedFiles`: When used, files that were run during program installation but then were deleted and are no longer on the disk, won't be added to the supplemental policy. This can mean the program you installed will be allowed to run but installation/reinstallation might not be allowed.
+
+* `-NoUserPEs`: By default the module includes user PEs in the scan, but when you use this switch parameter, they won't be included.[More info available on Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-userpes)
+
+* `-NoScript`: [More info available on Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-noscript)
 
 <br>
 
@@ -322,7 +360,9 @@ Creates a WDAC policy for a [Lightly managed system](https://github.com/HotCakeX
 ![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-MakeSupplementalPolicy.apng)
 
 ```powershell
-New-WDACConfig -MakeSupplementalPolicy -ScanLocation <String> -SuppPolicyName <String> -PolicyPath <String> -Deployit -Levels <String> -Fallbacks <String[]>
+New-WDACConfig -MakeSupplementalPolicy -ScanLocation <String> -SuppPolicyName <String> -PolicyPath <String>
+-Deployit -AllowFileNameFallbacks -SpecificFileNameLevel <String> -NoUserPEs -NoScript -Levels
+<String> -Fallbacks <String>
 ```
 
 <br>
@@ -338,17 +378,25 @@ Create a supplementary policy for a base policy. The created policy uses [strict
 
 * `-PolicyPaths <String[]>`: Browse for the Base policy file that this Supplemental policy belongs to. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
-### Has 3 optional parameter
+### Has 7 optional parameter
 
 * `-Deployit`: When used, it will automatically deploy the Supplemental policy after creation.
 
-* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory path. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory path. If no level is specified the default, which is ***FilePublisher*** in this module, will be used.
 
-* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory path. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory path. If no fallbacks is specified the defaults, which is ***Hash*** in this module, will be used.
+
+* `-AllowFileNameFallbacks`: [More info available on Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-allowfilenamefallbacks)
+
+* `-SpecificFileNameLevel`: You can choose one of the following options: "OriginalFileName", "InternalName", "FileDescription", "ProductName", "PackageFamilyName", "FilePath". [More info available on Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-specificfilenamelevel)
+
+* `-NoUserPEs`: By default the module includes user PEs in the scan, but when you use this switch parameter, they won't be included.[More info available on Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-userpes)
+
+* `-NoScript`: [More info available on Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-noscript)
 
 ### The outputs of the parameter are
 
-* ***SupplementalPolicy<Custom Name>.xml***
+* ***SupplementalPolicy`<Custom Name>`.xml***
 * ***{GUID}.cip***
 
 <br>
@@ -487,9 +535,9 @@ This parameter is specially useful for applications that install dirvers since d
 
 * `-LogSize <Int64>` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
 
-* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. Event log scanning level is always based on ***hash*** in this module, without any fallback. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. Event log scanning level is always based on ***hash*** in this module, without any fallback. If no level is specified the default, which is ***FilePublisher*** in this module, will be used.
 
-* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which is ***Hash*** in this module, will be used.
 
 <br>
 
@@ -519,9 +567,9 @@ A new supplemental policy will be created, it will be deployed on the system. th
 
 ### Has 2 optional parameters
 
-* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. If no level is specified the default, which is ***FilePublisher*** in this module, will be used.
 
-* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which is ***Hash*** in this module, will be used.
 
 <br>
 
@@ -626,9 +674,9 @@ This parameter is specially useful for applications that install dirvers since d
 
 * `-LogSize <Int64>` - Specify the log size for ***Microsoft-Windows-CodeIntegrity/Operational*** events. The values must be in the form of `<Digit + Data measurement unit>`. e.g., 2MB, 10MB, 1GB, 1TB. The minimum accepted value is 1MB which is the default.
 
-* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. Event log scanning level is always based on ***hash*** in this module, without any fallback. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. Event log scanning level is always based on ***hash*** in this module, without any fallback. If no level is specified the default, which is ***FilePublisher*** in this module, will be used.
 
-* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which is ***Hash*** in this module, will be used.
 
 <br>
 
@@ -664,9 +712,9 @@ A new supplemental policy will be created, it will be signed and deployed on the
 
 * `-SignToolPath <String>`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
 
-* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. If no level is specified the default, which is ***SignedVersion*** in this module, will be used.
+* `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. If no level is specified the default, which is ***FilePublisher*** in this module, will be used.
 
-* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which are ***FilePublisher, Hash*** in this module, will be used.
+* `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory paths. If no fallbacks is specified the defaults, which is ***Hash*** in this module, will be used.
 
 <br>
 
