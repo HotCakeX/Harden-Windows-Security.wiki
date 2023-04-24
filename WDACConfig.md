@@ -226,6 +226,8 @@ Prepares the system for generating Audit event logs [for a fully managed device]
 
 ## New-WDACConfig -PrepDefaultWindowsAudit
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-PrepDefaultWindowsAudit%20-LogSize%2050MB.apng)
+
 ```powershell
 New-WDACConfig -PrepDefaultWindowsAudit -LogSize <Int64>
 ```
@@ -234,7 +236,7 @@ New-WDACConfig -PrepDefaultWindowsAudit -LogSize <Int64>
 
 Prepares the system for Default Windows auditing. It will trigger audit logs to be created for any file that is run and is not part of the Windows, Unlike `-PrepMSFTOnlyAudit` parameter that trigger audit logs for any file that is not signed by Microsoft's trusted root certificate.
 
-This parameter also scans the WDACConfig module files and PowerShell core files, adds them to the Prep audit mode base policy that it deploys, so that the final Supplemental policy generated from Event viewer audit logs, won't include those files.
+This parameter also scans the WDACConfig module files and PowerShell core files, adds them to the Prep audit mode base policy that it deploys, so that the final Supplemental policy generated from Event viewer audit logs won't include those files.
 
 ### Has 1 optional parameter
 
