@@ -116,7 +116,7 @@ Note that this configuration is for standalone systems. an actual shielded virtu
 
 - Here is an official video about the feature and how it protects your VMs:
 
-  - https://www.youtube.com/watch?v=Vp5E1-4Ks8E
+  - [Introduction to Shielded Virtual Machines in Windows Server 2016 - YouTube](https://www.youtube.com/watch?v=Vp5E1-4Ks8E)
 
   - [Microsoft Mechanics](https://www.youtube.com/@MSFTMechanics)
 
