@@ -48,7 +48,7 @@ Deny rules are ignored in supplemental policies by WDAC engine. Supplemental pol
 
 ## Signing a Supplemental policy
 
-When adding the details of the certificate to the WDAC Policy Make sure you **add** the `-Supplemental` switch parameter to the [`add-signerrule`]((https://learn.microsoft.com/en-us/powershell/module/configci/add-signerrule)) cmdlet when signing a base WDAC policy that is going to have supplemental policies later on. That parameter can only be used for a base policy.
+When adding the details of the certificate to the WDAC Policy Make sure you **add** the `-Supplemental` switch parameter to the [`add-signerrule`](https://learn.microsoft.com/en-us/powershell/module/configci/add-signerrule) cmdlet when signing a base WDAC policy that is going to have supplemental policies later on. That parameter can only be used for a base policy.
 
 * **Using `-Supplemental` parameter with `Add-SignerRule` cmdlet on a Supplemental policy will cause boot failure after deploying it, because that parameter should only be used when adding singer rules to a base policy.**
 
