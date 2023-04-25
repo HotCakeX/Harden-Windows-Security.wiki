@@ -34,7 +34,7 @@ New-WDACConfig -MakeLightPolicy -Deployit
 
 Launch WDAC Policy Wizard app, select Policy Creator, confirm the Policy type is "Multiple Policy Format" and it's set to create a "Base Policy".
 
-> [Multiple Policy format]((https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies)) produces `.cip` binary files while Single policy format produces `.p7b` binary files.
+> [Multiple Policy format](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies) produces `.cip` binary files while Single policy format produces `.p7b` binary files.
 
 In the "Select a Base Template for the policy" section, [there are 3 modes and there are clear descriptions]((https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies)) for each of them. We're going to use "Signed and Reputable Mode". After selection, browse for a directory to save the policy and the binary file.
 
