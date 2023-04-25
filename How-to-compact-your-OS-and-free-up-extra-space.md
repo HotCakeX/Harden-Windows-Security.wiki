@@ -1,4 +1,8 @@
-# Run these commands in an elevated PowerShell
+# How to compact your OS and free up extra space
+
+<br>
+
+## Run these commands in an elevated PowerShell
 
 To turn on CompactOS:
 
