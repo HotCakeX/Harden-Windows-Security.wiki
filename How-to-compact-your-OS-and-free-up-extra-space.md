@@ -2,19 +2,19 @@
 
 To turn on CompactOS:
 
-```PowerShell
+```powershell
 Compact.exe /CompactOS:always
 ```
 
 To turn off CompactOS:
 
-```PowerShell
+```powershell
 Compact.exe /CompactOS:never
 ```
 
 To Query whether CompactOS is on or off:
 
-```PowerShell
+```powershell
 Compact.exe /CompactOS:Query
 ```
 
