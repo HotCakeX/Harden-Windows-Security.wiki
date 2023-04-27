@@ -121,3 +121,9 @@ Note that this configuration is for standalone systems. an actual shielded virtu
   - [Microsoft Mechanics](https://www.youtube.com/@MSFTMechanics)
 
 </details>
+
+<br>
+
+# Scenario: Hyper-V, Enhanced session mode, no authentication in the VM's OS
+
+When you create a VM in Hyper-V that doesn't have any authentication method for login such as Password or PIN, and use Enhanced session-mode to connect to it, there might be an issue where the RDP disconnects once after each restart of the VM and Hyper-V virtual machine connection asks you to connect to the VM again by clicking/tapping on the connect button. **To fix this, set a local password for the user account of the OS in VM.**
