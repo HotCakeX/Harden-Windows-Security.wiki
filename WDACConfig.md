@@ -521,7 +521,7 @@ Edit-WDACConfig [-AllowNewAppsAuditEvents] -SuppPolicyName <String> -PolicyPaths
 
 1. Using the provided syntax, run the command and supply values for the parameters.
 
-2. When prompted to start insalling your apps, do so and once you're done, press Enter to continue. The rest is automated.
+2. When prompted to start installing your apps, do so and once you're done, press Enter to continue. The rest is automated.
 
 ### Description
 
@@ -587,7 +587,7 @@ Edit-WDACConfig [-AllowNewApps] -SuppPolicyName <String> -PolicyPaths <String[]>
 
 1. Using the provided syntax, run the command and supply values for the parameters.
 
-2. When prompted to start insalling your apps, do so and once you're done, press Enter to continue. The rest is automated.
+2. When prompted to start installing your apps, do so and once you're done, press Enter to continue. The rest is automated.
 
 ### Description
 
@@ -697,7 +697,7 @@ Edit-SignedWDACConfig [-AllowNewAppsAuditEvents] -CertPath <String> -SuppPolicyN
 
 1. Using the provided syntax, run the command and supply values for the parameters.
 
-2. When prompted to start insalling your apps, do so and once you're done, press Enter to continue. The rest is automated.
+2. When prompted to start installing your apps, do so and once you're done, press Enter to continue. The rest is automated.
 
 ### Description
 
@@ -763,7 +763,7 @@ Edit-SignedWDACConfig [-AllowNewApps] -CertPath <String> -SuppPolicyName <String
 
 1. Using the provided syntax, run the command and supply values for the parameters.
 
-2. When prompted to start insalling your apps, do so and once you're done, press Enter to continue. The rest is automated.
+2. When prompted to start installing your apps, do so and once you're done, press Enter to continue. The rest is automated.
 
 ### Description
 
