@@ -464,7 +464,7 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 
 ### Requires 3 mandatory parameters
 
-* `-PolicyPaths <String[]`: Path to xml file(s) of the currently deployed policy that you want to remove, can be multiple. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
+* `-PolicyPaths <String[]`: Path to xml file(s) of the currently deployed policy that you want to remove, can be multiple. Supports tab completion by showing only `.xml` files.
 
 * `-SignToolPath <String>`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
 
