@@ -22,4 +22,7 @@
 * [Overrides for Microsoft Security Baseline](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Overrides-for-Microsoft-Security-Baseline)
 * [Git GitHub Desktop and Mandatory ASLR](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Git---GitHub-Desktop-and-Mandatory-ASLR)
 * [Signed and Verified commits with GitHub desktop](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Signed-and-Verified-commits-with-GitHub-desktop)
+
+* PowerShell
+  - [Basic PowerShell tricks and notes](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Basic-PowerShell-tricks-and-notes)
 <br>
