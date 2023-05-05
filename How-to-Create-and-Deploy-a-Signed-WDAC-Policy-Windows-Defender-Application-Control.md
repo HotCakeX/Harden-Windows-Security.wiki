@@ -317,7 +317,9 @@ Remove-WDACConfig [[-RemovePolicies]] [-PolicyIDs <String[]>] [-PolicyNames <Str
 
 ## Activation Process
 
-After we copy the signed WDAC policy file `.cip` to the `EFI` and Windows folder, and restart one time, we can see in System Information that WDAC user-mode is being enforced and when you try to install an application not permitted by the deployed policy, it will be successfully blocked. At this point, since we are using UEFI Secure Boot, the **Anti Tampering** protection of the **Signed WDAC** kicks in and starts protecting WDAC policy against any tampering. We need to reboot the system one more time at least, [to verify everything](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-signed-policies-to-protect-windows-defender-application-control-against-tampering#verify-and-deploy-the-signed-policy) and make sure there is no boot failure.
+After we copy the signed WDAC policy file `.cip` to the `EFI` partition, and restart one time, we can see in System Information that WDAC user-mode is being enforced and when you try to install an application not permitted by the deployed policy, it will be successfully blocked. At this point, since we are using UEFI Secure Boot, the **Anti Tampering** protection of the **Signed WDAC** kicks in and starts protecting WDAC policy against any tampering. We need to reboot the system one more time, [to verify everything](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-signed-policies-to-protect-windows-defender-application-control-against-tampering#verify-and-deploy-the-signed-policy) and make sure there is no boot failure.
+
+Deploying a Signed WDAC policy without restarting is the same as deploying Unsigned policies, because the Signed policy can be easily removed just like an Unsigned policy. So always make sure you restart at least once after deploying a Signed WDAC policy.
 
 <br>
 
