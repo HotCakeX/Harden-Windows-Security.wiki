@@ -7,20 +7,21 @@ Application control is a crucial line of defense for protecting enterprises give
 # Windows Defender Application Control (WDAC) wiki posts
 
 * [Introduction](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction)
-* [`WDACConfig`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
+* [**WDACConfig**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
 * [WDAC for Lightly Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices)
 * [WDAC for Fully Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)
 * [WDAC for Fully Managed Devices (2nd variant)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices-(2nd-variant))
 * [WDAC Notes](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes)
-* [__How to Create and Deploy a Signed WDAC Policy__](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-Windows-Defender-Application-Control)
+* [**How to Create and Deploy a Signed WDAC Policy**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-Windows-Defender-Application-Control)
 * [Fast and Automatic Microsoft Recommended Driver Block Rules updates](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Fast-and-Automatic-Microsoft-Recommended-Driver-Block-Rules-updates)
 
 <br>
 
 ## Methods we can use to create a WDAC policy
 
-* Using [PowerShell](https://learn.microsoft.com/en-us/powershell/module/configci) (Recommended)
-* Using [WDAC Policy Wizard](https://webapp-wdac-wizard.azurewebsites.net/) (PowerShell wrapper for WDAC Cmdlets)
+* Using [PowerShell cmdlets](https://learn.microsoft.com/en-us/powershell/module/configci)
+* Using [WDACConfig PowerShell module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
+* Using [WDAC Policy Wizard](https://webapp-wdac-wizard.azurewebsites.net/) (PowerShell wrapper for ConfigCI module Cmdlets)
 * Manually (by creating and editing the XML file manually in text editor and using the schema
   - You can use the WDAC policy schema definition found at `%windir%\schemas\CodeIntegrity\cipolicy.xsd`
 
@@ -32,9 +33,10 @@ You need to [read this official document](https://learn.microsoft.com/en-us/wind
 
 <br>
 
-# WDACConfig Module
+# My WDACConfig Module
 
-**I've created a WDAC module called `WDACConfig` that automates a lot of tasks, [All of the information about it available in here.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)**
+**WDACConfig** is an advanced PowerShell module designed with the aim of automating [Application and File whitelisting in Windows](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control) using Windows Defender Application Control. [You can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/tree/main/WDACConfig) and [PowerShell Gallery](https://www.powershellgallery.com/packages/WDACConfig/).
+
 
 <br>
 
