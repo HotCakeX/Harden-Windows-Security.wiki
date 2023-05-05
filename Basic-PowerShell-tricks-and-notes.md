@@ -152,6 +152,14 @@ Careful when using `-ErrorAction Stop`, If using it in loops like with `ForEach-
 
 [Handling Errors the PowerShell Way](https://devblogs.microsoft.com/scripting/handling-errors-the-powershell-way/)
 
+Tip: If you set
+
+```powershell
+$ErrorActionPreference = 'Stop'
+```
+
+In your PowerShell code, either locally or globally for the entire script, `Write-Error` will cause the script to stop because it will be like throwing an error.
+
 <br>
 
 ## Get file signature of all the files in a folder
@@ -354,6 +362,14 @@ Examples:
 ```powershell
 (get-nettCPConnection).GetType() 
 ```
+
+<br>
+
+## Make sure to use Pascal Case for variable names
+
+Pascal Case requires variables made from compound words and have the first letter of each appended word written with an uppercase letter.
+
+Example: `$Get-CurrentTime`
 
 <br>
 
