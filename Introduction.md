@@ -33,9 +33,9 @@ You need to [read this official document](https://learn.microsoft.com/en-us/wind
 
 <br>
 
-# My WDACConfig Module
+# [My WDACConfig Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
 
-**WDACConfig** is an advanced PowerShell module designed with the aim of automating [Application and File whitelisting in Windows](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control) using Windows Defender Application Control. [You can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/tree/main/WDACConfig) and [PowerShell Gallery](https://www.powershellgallery.com/packages/WDACConfig/).
+[**WDACConfig**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) is an advanced PowerShell module designed with the aim of automating [Application and File whitelisting in Windows](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control) using Windows Defender Application Control. Install it from [PowerShell gallery](https://www.powershellgallery.com/packages/WDACConfig/).
 
 
 <br>
