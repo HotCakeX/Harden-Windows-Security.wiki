@@ -43,7 +43,7 @@ This parameter is specially useful for applications that install files outside o
 
 ### Has 10 optional parameters
 
-* `-SignToolPath <String>`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
+* `-SignToolPath <String>`: [You can use it in 2 different ways](#the-logic-behind--signtoolpath-string-optional-parameter)
 
 * `-Debug`: Indicates that the module will output these additional files for debugging purposes and also show debug messages on the console:
   - *FileRulesAndFileRefs.txt* - Contains the File Rules and Rule refs for the Hash of the files that no longer exist on the disk.
@@ -109,7 +109,7 @@ A new supplemental policy will be created, it will be signed and deployed on the
 
 ### Has 3 optional parameter
 
-* `-SignToolPath <String>`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
+* `-SignToolPath <String>`: [You can use it in 2 different ways](#the-logic-behind--signtoolpath-string-optional-parameter)
 
 * `-Levels <String>`: Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) for scanning of the specified directory paths. If no level is specified the default, which is set to ***FilePublisher*** in this module, will be used.
 
@@ -148,7 +148,7 @@ Merge multiple deployed **Signed** Supplemental policies into 1 and deploy it, r
 
 ### Has 2 optional parameter
 
-* `-SignToolPath <String>`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
+* `-SignToolPath <String>`: [You can use it in 2 different ways](#the-logic-behind--signtoolpath-string-optional-parameter)
 
 * `-KeepOldSupplementalPolicies`: Indicates that the module will not remove the old Supplemental policy xml files after creating and deploying the new merged one.
 
@@ -175,7 +175,7 @@ It can rebootlessly change the type of the deployed signed base policy. It can u
 
 * `-CertPath <String>`: Path to the certificate `.cer` file used to sign the deployed base policy. Supports tab completion by showing only `.cer` files.
 
-* `-SignToolPath <String>`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
+* `-SignToolPath <String>`: [You can use it in 2 different ways](#the-logic-behind--signtoolpath-string-optional-parameter)
 
 * `-CertCN <String>`: Common name of the certificate used to sign the deployed base WDAC policy - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
