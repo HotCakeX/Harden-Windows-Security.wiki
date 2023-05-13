@@ -110,13 +110,15 @@ With the help of PowerShell, uses [the official method](https://learn.microsoft.
 
 ## New-WDACConfig -DeployLatestBlockRules
 
+![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-DeployLatestBlockRules.apng)
+
 ```powershell
 New-WDACConfig [-DeployLatestBlockRules]
 ```
 
-![image](https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Wiki%20APNGs/New-WDACConfig%20-DeployLatestBlockRules.apng)
+<br>
 
-Deploys the latest Microsoft recommended block rules. It has the 2 default AllowAll rules so it can be deployed as a standalone base policy.
+Deploys the [latest Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules) (For User Mode binaries). It has the 2 default AllowAll rules so it can be deployed as a standalone base policy. Uses [Strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
 
 <br>
 
@@ -154,7 +156,7 @@ New-WDACConfig [-PrepMSFTOnlyAudit] [-LogSize <Int64>]
 
 Prepares the system for generating Audit event logs [for a fully managed device](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices), by deploying the default AllowMicrosoft policy in Audit mode. No reboot required.
 
-After deployment, audit event logs will start to be created for any file that is run but not allowed in the AllowMicrosoft policy.
+After deployment, audit event logs will start to be created for any file that is run but wouldn't be allowed to if the AllowMicrosoft policy was deployed in enforced mode.
 
 It's recommended to use the optional parameter below to increase the log size of Code Integrity events category so that new events won't overwrite the older ones and everything will be captured.
 
@@ -180,9 +182,9 @@ New-WDACConfig [-PrepDefaultWindowsAudit] [-LogSize <Int64>]
 
 Prepares the system for Default Windows auditing. It will trigger audit logs to be created for any file that is run but is not part of the Windows; Unlike [-PrepMSFTOnlyAudit](#new-wdacconfig--prepmsftonlyaudit) parameter that triggers audit logs for any file that is not signed by Microsoft's trusted root certificate.
 
-It's recommended to use the optional parameter below to increase the log size of Code Integrity events category so that new events won't overwrite the older ones and everything will be captured.
-
 This parameter also scans the WDACConfig module files and PowerShell core files, adds them to the Prep audit mode base policy that it deploys, so that the final Supplemental policy generated from Event viewer audit logs won't include those files.
+
+It's recommended to use the optional parameter below to increase the log size of Code Integrity events category so that new events won't overwrite the older ones and everything will be captured.
 
 ### Has 1 optional parameter
 
