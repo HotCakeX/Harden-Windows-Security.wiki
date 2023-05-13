@@ -14,13 +14,13 @@ New-SupplementalWDACConfig [-Normal] -ScanLocation <String> -SuppPolicyName <Str
 
 <br>
 
-Creates a Supplemental policy for a base policy. The created policy uses [strict HVCI](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions).
+Creates a normal Supplemental policy for a base policy.
 
 ### Requires 3 mandatory parameters
 
 * `-ScanLocation <String>`: The directory or drive that you want to scan for files that will be allowed to run by the Supplemental policy.
 
-* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy.
+* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy. Accepts only alphanumeric and space characters.
 
 * `-PolicyPaths <String[]>`: Browse for the xml file of the Base policy this Supplemental policy is going to expand. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
@@ -62,6 +62,27 @@ New-SupplementalWDACConfig [-FilePathWildCards] -WildCardPath <String> -SuppPoli
 
 <br>
 
+Creates a Supplemental policy that allows a file path that includes one or more wildcard `*` character in it.
+
+### Requires 3 mandatory parameters
+
+* `-WildCardPath`: A file path that includes at least one wildcard `*` character and ends with a `\`.
+
+* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy. Accepts only alphanumeric and space characters.
+
+* `-PolicyPath`: Browse for the xml file of the Base policy this Supplemental policy is going to expand. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
+
+### Has 1 optional parameter
+
+* `-Deployit`: Indicates that the module will automatically deploy the Supplemental policy after creation.
+
+### The outputs of the parameter are
+
+* ***SupplementalPolicy`<Custom Name>`.xml***
+* ***{GUID}.cip***
+
+<br>
+
 ***
 
 <br>
@@ -74,5 +95,28 @@ New-SupplementalWDACConfig [-FilePathWildCards] -WildCardPath <String> -SuppPoli
 New-SupplementalWDACConfig [-InstalledAppXPackages] -PackageName <String> -SuppPolicyName <String> -PolicyPath
 <String> [-Deployit]
 ```
+
+<br>
+
+Creates a Supplemental policy based on the package name of an installed app.
+
+More information at [Microsoft Learn](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/manage-packaged-apps-with-windows-defender-application-control)
+
+### Requires 3 mandatory parameters
+
+* `-PackageName`: Enter the [package name](https://learn.microsoft.com/en-us/powershell/module/appx/get-appxpackage) of an installed app. Supports wildcard `*` character. e.g, `*Edge*` or `"*Microsoft*"`.
+
+* `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy. Accepts only alphanumeric and space characters.
+
+* `-PolicyPath`: Browse for the xml file of the Base policy this Supplemental policy is going to expand. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
+
+### Has 1 optional parameter
+
+* `-Deployit`: Indicates that the module will automatically deploy the Supplemental policy after creation.
+
+### The outputs of the parameter are
+
+* ***SupplementalPolicy`<Custom Name>`.xml***
+* ***{GUID}.cip***
 
 <br>
