@@ -18,7 +18,7 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 
 * `-PolicyPaths <String[]`: Path to xml file(s) of the currently deployed policy that you want to remove, can be multiple. Supports tab completion by showing only `.xml` files.
 
-* `-SignToolPath <String>`: [You can use it in 2 different ways](#you-can-use-it-in-2-different-ways)
+* `-SignToolPath <String>`: [You can use it in 2 different ways](#the-logic-behind--signtoolpath-string-optional-parameter)
 
 * `-CertCN <String>`: Common name of the certificate used to sign the deployed WDAC policies - Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
