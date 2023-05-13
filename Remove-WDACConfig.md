@@ -51,7 +51,7 @@ They use argument completion with ValidateSet, meaning you can't specify wrong P
 
 For example, you can specify 2 policies by IDs and 3 policies by names, and it will automatically remove all of them.
 
-**Hint:** First use [-ListActivePolicies](#confirm-wdacconfig--listactivepolicies) parameter to list the deployed policies on the screen.
+**Hint:** First use [-ListActivePolicies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Confirm-WDACConfig#confirm-wdacconfig--listactivepolicies) parameter to list the deployed policies on the screen.
 
 <br>
 
