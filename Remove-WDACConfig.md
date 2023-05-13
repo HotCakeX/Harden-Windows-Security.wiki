@@ -54,3 +54,10 @@ For example, you can specify 2 policies by IDs and 3 policies by names, and it w
 **Hint:** First use [-ListActivePolicies](#confirm-wdacconfig--listactivepolicies) parameter to list the deployed policies on the screen.
 
 <br>
+
+### The logic behind `-SignToolPath <String>` optional parameter
+
+1. If [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) Signing Tools for Desktop Apps components is installed in the default location `C:\Program Files (x86)\Windows Kits`, then `-SignToolPath <String>` parameter isn't necessary.
+
+2. If Windows SDK Signing Tools for Desktop Apps components is not installed in the default location or you want to manually browse for the `signtool.exe`, then make sure you use the `-SignToolPath <String>` parameter.
+
