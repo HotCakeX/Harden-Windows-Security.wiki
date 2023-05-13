@@ -1,7 +1,5 @@
 # Available Parameters of New-WDACConfig
 
-#### [⬅️ Back to main module's page](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
-
 <br>
 
 ## New-WDACConfig -GetBlockRules
