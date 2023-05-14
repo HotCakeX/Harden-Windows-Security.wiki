@@ -10,7 +10,13 @@
 
 **Choose ***one*** of the 2 methods below**
 
-<br>
+```mermaid
+flowchart TD
+    A(Deploy WDAC base policy with ISG) -->B(Start using your apps)
+    B --> C(Did your app run without problem?)
+    C -->|Yes| D[Awesome]
+    C -->|No| E[Create a Supplemental policy for it]    
+```
 
 ## Method 1: Using the PowerShell Module [WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--makelightpolicy) (Recommended)
 
