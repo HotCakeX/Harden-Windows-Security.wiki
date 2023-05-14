@@ -53,6 +53,8 @@ For example, you can specify 2 policies by IDs and 3 policies by names, and it w
 
 **Hint:** First use [-ListActivePolicies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Confirm-WDACConfig#confirm-wdacconfig--listactivepolicies) parameter to list the deployed policies on the screen.
 
+**Hint 2:** When using `-PolicyNames <String[]>` parameter, if multiple policies with the exact same name are deployed, when you press TAB, you will only see 1 of them, if you select it, all of the policies with that name will be removed. If that's not desired, consider using `-PolicyIDs <String[]>` parameter instead.
+
 <br>
 
 ### The logic behind `-SignToolPath <String>` optional parameter
