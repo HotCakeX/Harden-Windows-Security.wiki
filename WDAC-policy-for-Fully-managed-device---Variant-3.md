@@ -4,7 +4,29 @@
 | :-------------: | :-------------: | :-------------: | :-------------: |
 | Allow Microsoft | [WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) | Yes | 4.5 |
 
+<br>
+
+```mermaid
+flowchart TD
+    A(Deploy Allow Microsoft Signed base policy) -->B(Start running your programs)
+    B --> C[An App is getting blocked?]
+    C --> D[Is it a normal app?]
+    D --> E[Create Supplemental policy based on App's directory]
+    E --> F[New-SupplementalWDACConfig -Normal]
+    F --> G[Deploy-SignedWDACConfig]
+    E --> H[Edit-SignedWDACConfig -AllowNewApps]
+    C --> I[Is it a game Installed using Xbox app?]
+    I --> J[Is it an app that installs drivers outside app's directory?]
+    J --> K[Use Event viewer logs + game/app's directory scan]
+    K --> L[Edit-SignedWDACConfig -AllowNewAppsAuditEvents]
+    C --> M[Want to allow an entire folder?]
+    M --> N[Use folder path with one or more Wildcards]
+    N --> O[New-SupplementalWDACConfig -FilePathWildCards]
+```
+
 ---
+
+<br>
 
 *Every time I use the word "App", I'm referring to regular Win32 programs as well as Microsoft Store installed apps; Basically any software that you can run.*
 
