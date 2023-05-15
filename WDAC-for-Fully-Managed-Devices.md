@@ -4,7 +4,28 @@
 | :-------------: | :-------------: | :-------------: | :-------------: |
 | Allow Microsoft / Default Windows | [WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) | No | 4 |
 
+<br>
+
+```mermaid
+flowchart TD
+    A(Deploy Allow Microsoft base policy) -->B(Start running your programs)
+    B --> C[An App is getting blocked?]
+    C --> D[Is it a normal app?]
+    D --> E[Create Supplemental policy based on App's directory]
+    E --> F[New-SupplementalWDACConfig -Normal]
+    E --> G[Edit-WDACConfig -AllowNewApps]
+    C --> H[Is it a game Installed using Xbox app?]
+    H --> I[Is it an app that installs drivers outside app's directory?]
+    I --> J[Use Event viewer logs + game/app's directory scan]
+    J --> K[Edit-WDACConfig -AllowNewAppsAuditEvents]
+    C --> L[Want to allow an entire folder?]
+    L --> M[Use folder path with one or more Wildcards]
+    M --> N[New-SupplementalWDACConfig -FilePathWildCards]
+```
+
 ---
+
+<br>
 
 * This variant helps you create and deploy a WDAC policy for fully managed device ***using only Event Viewer audit logs.***
 
