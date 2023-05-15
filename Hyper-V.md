@@ -1,4 +1,6 @@
-# How to Import and Export TPM-enabled Hyper-V VM certificates with PowerShell
+# Hyper-V Tips and Tricks
+
+## How to Import and Export TPM-enabled Hyper-V VM certificates with PowerShell
 
 TPM requirement, which is a great security feature, was added to Windows 11. On the host, it is managed by the OS and UEFI, but when you create a Virtual Machine (VM) that runs an OS like Windows 11, you have to know how to manage it properly so that your VM will stay secure everywhere and you will maintain your access to your VM even if you import/export it to a different Hyper-V host or reinstall your host OS.
 
@@ -53,7 +55,7 @@ You should change the values for `$CertificateLocation` and `$CertificatePasswor
 
 <br>
 
-# How to enable Nested Virtualization for all the VMs on the Hyper-V host
+## How to enable Nested Virtualization for all the VMs on the Hyper-V host
 
 Source:
 
@@ -124,6 +126,6 @@ Note that this configuration is for standalone systems. an actual shielded virtu
 
 <br>
 
-# Scenario: Hyper-V, Enhanced session mode, no authentication in the VM's OS
+## Scenario: Hyper-V, Enhanced session mode, no authentication in the VM's OS
 
 When you create a VM in Hyper-V that doesn't have any authentication method for login such as Password or PIN, and use Enhanced session-mode to connect to it, there might be an issue where the RDP disconnects once after each restart of the VM and Hyper-V virtual machine connection asks you to connect to the VM again by clicking/tapping on the connect button. **To fix this, set a local password for the user account of the OS in VM.**
