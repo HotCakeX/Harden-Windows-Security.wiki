@@ -1,4 +1,6 @@
-# Microsoft Security Compliance Toolkit
+# Group Policy usage in this GitHub repository
+
+## Microsoft Security Compliance Toolkit
 
 [Official link to download Microsoft Security Compliance Toolkit](https://www.microsoft.com/en-us/download/details.aspx?id=55319)
 
@@ -14,11 +16,11 @@ Microsoft Security Compliance Toolkit includes multiple files and useful program
 
 <br>
 
-# Microsoft Security Baseline
+## Microsoft Security Baseline
 
 Microsoft is dedicated to providing its customers with secure operating systems, such as Windows and Windows Server, and secure apps, such as Microsoft 365 apps for enterprise and Microsoft Edge. In addition to the security assurance of its products, Microsoft also enables you to have fine control over your environments by providing various configuration capabilities.
 
-Even though Windows and Windows Server are designed to be secure out-of-the-box, many organizations still want more granular control over their security configurations. 
+Even though Windows and Windows Server are designed to be secure out-of-the-box, many organizations still want more granular control over their security configurations.
 [Continue reading more in the Microsoft website](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-security-configuration-framework/windows-security-baselines)
 
 When you unzip the Microsoft Security Baseline file, you will find this folder structure:
@@ -31,7 +33,7 @@ When you unzip the Microsoft Security Baseline file, you will find this folder s
 
 <br>
 
-# LGPO
+## LGPO
 
 Quoting from the PDF file supplied by LGPO:
 
@@ -95,7 +97,7 @@ _(This only contains everything in Computer (Machine) Configuration -> Windows S
 
 <br>
 
-# Policy Analyzer
+## Policy Analyzer
 
 Quoting from the PDF file supplied by Policy Analyzer:
 
@@ -123,7 +125,7 @@ In Policy Analyzer, there is an option called `Compare to Effective State`. Quot
 
 <br>
 
-# How is Group Policy used in this PowerShell script?
+## How is Group Policy used in this PowerShell script?
 
 1. The PowerShell script downloads the official Microsoft Security Baselines from Microsoft servers and applies them to the system.
 2. It then downloads Group Policies from this GitHub repository, which represent the configurations explained in the main Readme page, and applies them to the system, on top of Microsoft Security Baselines, so where there is a conflict of policy, Hardening script will replace the configurations set by Microsoft Security Baselines.
@@ -131,7 +133,7 @@ In Policy Analyzer, there is an option called `Compare to Effective State`. Quot
 
 <br>
 
-# How are Group Policies for this script created and maintained?
+## How are Group Policies for this script created and maintained?
 
 ### How I created them for the first time
 
@@ -186,7 +188,7 @@ _You can also use [Virus Total website](https://www.virustotal.com/gui/home/uplo
 
 <br>
 
-# Using CSPs, Configuration service providers and provisioning packages (work in progress)
+## Using CSPs, Configuration service providers and provisioning packages (work in progress)
 
 This command gets the information about all installed provisioning packages on your system.
 
