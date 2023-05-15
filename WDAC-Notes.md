@@ -1,6 +1,11 @@
-# Supplemental WDAC Policy considerations
+# Important Notes and Tips about WDAC policies
 
-## Verify Policy type
+* WDAC stands for Windows Defender Application Control
+* It's used for Application and File whitelisting in Windows.
+
+## Supplemental WDAC Policy considerations
+
+### Verify Policy type
 
 We have to make sure the WDAC policy that we are going to use as a supplemental policy has `PolicyType="Supplemental Policy"` in the `SiPolicy` element of the XML file. If it doesn't, then [we have to use this command](https://learn.microsoft.com/en-us/powershell/module/configci/set-cipolicyidinfo?view=windowsserver2022-ps#example-3-specify-the-base-policy-id-of-a-supplemental-policy) to change it from base policy to supplemental policy of our base policy.
 
@@ -8,7 +13,7 @@ That will also change/create the `<BasePolicyID>GUID</BasePolicyID>` element in 
 
 <br>
 
-## Verify Policy Rule options
+### Verify Policy Rule options
 
 We have to make sure that the supplemental policy does not contain any policy rule options that only work with a base policy. [This chart shows which ones can be used in a supplemental policy.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create)
 
@@ -36,9 +41,9 @@ A supplemental policy [can only have these policy rule options](https://learn.mi
 
 <br>
 
-## Deny rules in supplemental policy are invalid
+### Deny rules in supplemental policy are invalid
 
-Deny rules are ignored in supplemental policies by WDAC engine. Supplemental policies are only meant to expand what the base policy trusts, that's why allow rules are supported in supplemental policies, and that's also the reason why we don't need to merge Microsoft recommended block rules or driver block rules with a supplemental policy.
+Deny rules are ignored in supplemental policies by WDAC engine. Supplemental policies are only meant to expand what the base policy trusts, that's why only allow rules are supported in supplemental policies, and that's also the reason why we don't need to merge Microsoft recommended block rules or driver block rules with a supplemental policy.
 
 **When the base policy has a deny rule for a file and we allow the same file in a supplemental policy, the file will still be blocked, because explicit deny rules have the highest priority.**
 
@@ -46,29 +51,33 @@ Deny rules are ignored in supplemental policies by WDAC engine. Supplemental pol
 
 <br>
 
-## Signing a Supplemental policy
+### Signing a Supplemental policy
 
-When adding the details of the certificate to the WDAC Policy Make sure you **add** the `-Supplemental` switch parameter to the [add-signerrule](https://learn.microsoft.com/en-us/powershell/module/configci/add-signerrule) cmdlet when signing a base WDAC policy that is going to have supplemental policies later on. That parameter can only be used for a base policy.
+When adding the details of the code signing certificate to a base WDAC Policy, make sure you **add** the `-Supplemental` switch parameter to the [add-signerrule](https://learn.microsoft.com/en-us/powershell/module/configci/add-signerrule) cmdlet when signing a base WDAC policy that is going to have supplemental policies later on. That parameter can only be used for a base policy.
 
 * **Using `-Supplemental` parameter with `Add-SignerRule` cmdlet on a Supplemental policy will cause boot failure after deploying it, because that parameter should only be used when adding singer rules to a base policy.**
 
 <br>
 
-## Removing Supplemental policies
+### Removing Supplemental policies
 
 Whether the deployed supplemental policy is unsigned or signed, you can remove it just like any unsigned policy using CITool.
 
 <br>
 
-## What if you Deploy Unsigned Supplemental policy on Signed system?
+### What if you Deploy Unsigned Supplemental policy on Signed system?
 
 If you deploy an unsigned supplemental policy on a system where all policies including base and supplemental, are signed, the deployed unsigned supplemental policy will be ignored.
 
 <br>
 
-# How Deny rules for files and certificates/signers are specified
+---
 
-## Denied File Rules
+<br>
+
+## How Deny rules for files and certificates/signers are specified
+
+### Denied File Rules
 
 First, Block/Deny File rules are specified in `<FileRules>` element which is directly under `<SiPolicy>` element in the XML file. Deny rules are created by having `<Deny ID="ID_DENY_"` at the beginning of their lines, for example:
 
@@ -96,7 +105,7 @@ Second, there are File Reference rules for each Deny rule that only mentions the
 
 <br>
 
-## Denied Certificates/Singers
+### Denied Certificates/Singers
 
 Denied certificates/singers are first mentioned in `<SiPolicy` => `<Signers>` with the following syntax:
 
@@ -108,7 +117,7 @@ Denied certificates/singers are first mentioned in `<SiPolicy` => `<Signers>` wi
 
 Unlike file rules, this first part doesn't specify whether the certificate/singer has to be allowed or blocked by the WDAC policy.
 
-In order to specify whether a certificate/singer should be denied/blocked or allowed, the ID of each signer must be specified in the second part of the XML policy file:
+In order to specify whether a certificate/singer should be denied/allowed, the ID of each signer must be specified in the second part of the XML policy file in `<DeniedSigners>` element:
 
 ```xml
 <SigningScenarios>
@@ -126,9 +135,13 @@ In order to specify whether a certificate/singer should be denied/blocked or all
 
 <br>
 
-# How to verify the status of User-mode and Kernel-mode WDAC on a system
+---
 
-## Using PowerShell
+<br>
+
+## How to verify the status of User-mode and Kernel-mode WDAC on a system
+
+### Using PowerShell
 
 ```powershell
 Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\DeviceGuard | select -Property *codeintegrity* | fl
@@ -136,7 +149,7 @@ Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\D
 
 `2` means Enforced, `1` means Audit mode, `0` means Disabled/Not running.
 
-## Using System Information
+### Using System Information
 
 <image>
 
@@ -145,9 +158,13 @@ Get-CimInstance -ClassName Win32_DeviceGuard -Namespace root\Microsoft\Windows\D
 
 <br>
 
-# Refreshing WDAC Policies
+---
 
-## [Using the built-in CiTool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands)
+<br>
+
+## Refreshing WDAC Policies
+
+### [Using the built-in CiTool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands)
 
 ```powershell
 CITool --refresh
@@ -155,7 +172,7 @@ CITool --refresh
 
 <br>
 
-## Old Method: using [RefreshPolicy(AMD64).exe](https://www.microsoft.com/en-us/download/details.aspx?id=102925)
+### Old Method: using [RefreshPolicy(AMD64).exe](https://www.microsoft.com/en-us/download/details.aspx?id=102925)
 
 Using RefreshPolicy(AMD64).exe only works when you add a new policy to the Windows folder, but when you delete a policy from that folder, running RefreshPolicy(AMD64).exe won't make the apps that were previously allowed to run by the policy we just deleted, to be blocked from running again. so after we remove a policy from Windows folder, a system restart is required.
 
@@ -163,7 +180,11 @@ This makes sense because apps that have been previously allowed to run by a poli
 
 <br>
 
-# About `<SigningScenarios>` node in the WDAC policy XML
+---
+
+<br>
+
+## About `<SigningScenarios>` node in the WDAC policy XML
 
 It consists of 2 elements:
 
@@ -183,15 +204,19 @@ The `Value` and `ID` of them needs to stay the same but the `FriendlyName` can b
 
 <br>
 
-# Merging policies
+---
+
+## Merging policies
 
 `Merge-cipolicy` cmdlet [does not include duplicates](https://learn.microsoft.com/en-us/powershell/module/configci/merge-cipolicy?view=windowsserver2022-ps#:~:text=The%20command%20does%20not%20include%20duplicates.%20For%20this%20example%2C%20we%20present%20only%20the%20first%20few%20rules.), neither duplicate rules nor rules with duplicate file hashes.
 
+---
+
 <br>
 
-# About Microsoft recommended block rules
+## About Microsoft recommended block rules
 
-## Microsoft recommended block rules
+### Microsoft recommended block rules
 
 From [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules) document, copy the WDAC policy XML at the end (you might need to expand that section to view it), use a text editor like [VS Code](https://code.visualstudio.com/) to edit it as recommended:
 
@@ -215,7 +240,7 @@ If merging into an existing policy that includes an explicit allowlist, you shou
 
 <Br>
 
-## Microsoft recommended driver block rules
+### Microsoft recommended driver block rules
 
 * Deploying Microsoft recommended block rules (Driver or user mode) alone, after removing the allow all rules from them, will cause boot failure, for obvious reasons.
 
@@ -228,11 +253,21 @@ If merging into an existing policy that includes an explicit allowlist, you shou
 
 > [Citation:](https://github.com/MicrosoftDocs/WDAC-Toolkit/discussions/217#discussioncomment-5104749) If you only manage Windows 11 22H2 systems (and above), then you don't need the recommended driver block rules in your WDAC policy. Otherwise, you should have the driver block rules in your policy. In either scenario, you should have the recommended user mode rules.
 
+<br>
+
 > [Citation:](https://github.com/MicrosoftDocs/WDAC-Toolkit/discussions/216#discussioncomment-5104866) ISG does not include the recommended blocklist(s).
 
 <br>
 
-# Miscellaneous
+> [Citation:](https://github.com/MicrosoftDocs/windows-itpro-docs/issues/11429) About deploying new Signed WDAC policies ***rebootlessly*** using CITool.
+
+<br>
+
+---
+
+<br>
+
+## Miscellaneous
 
 * [Set the hypervisor Code Integrity option for the WDAC policy XML file to **Strict**](https://learn.microsoft.com/en-us/powershell/module/configci/set-hvcioptions) only after using `Add-SignerRule` cmdlet, because after running `Add-SignerRule` cmdlet, the `<HvciOptions>` resets to `0`.
 
@@ -244,9 +279,13 @@ If merging into an existing policy that includes an explicit allowlist, you shou
 
 <br>
 
-# Blocking individual Windows components
+---
 
-## Blocking Microsoft Store
+<br>
+
+## Blocking individual Windows components
+
+### Blocking Microsoft Store
 
 ```powershell
 $Package = Get-AppXPackage -Name "Microsoft.WindowsStore"
@@ -256,7 +295,11 @@ New-CIPolicy -FilePath ".\store.xml" -Rules $Rules
 
 <br>
 
-# File rule levels security
+---
+
+<br>
+
+## File rule levels security
 
 (For User Mode binaries only)
 
@@ -274,9 +317,13 @@ Find more information in [Microsoft Learn](https://learn.microsoft.com/en-us/win
 
 <br>
 
-# How to remove flight signing certificates from default example policies
+---
 
-Removing these don't cause any problem as long as you are using stable OS version
+<br>
+
+## How to remove flight signing certificates from default example policies
+
+Removing these shouldn't cause any problem as long as you are using stable OS version
 
 ```powershell
 # Flight root Certs removal 
@@ -294,14 +341,18 @@ Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_RT_FL
 
 <br>
 
-# How to remove WDAC policy Refresh tool certificates from default example policies
+---
+
+<br>
+
+## How to remove WDAC policy Refresh tool certificates from default example policies
 
 Starting with Windows 11 22H2, [CITool](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/operations/citool-commands) is available in Windows by default and Refresh tool is no longer needed, so use the commands below to remove the certificates that allow that tool to be executed, **their order of execution is important.**
 
 * [Remove-CIPolicyRule](https://learn.microsoft.com/en-us/powershell/module/configci/remove-cipolicyrule)
 * [Note](https://github.com/MicrosoftDocs/windows-powershell-docs/issues/3312)
 
-```powershell       
+```powershell
 Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_MICROSOFT_REFRESH_POLICY"
 Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_FILEATTRIB_REFRESH_POLICY"
 ```
