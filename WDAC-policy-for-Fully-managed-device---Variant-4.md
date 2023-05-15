@@ -4,7 +4,31 @@
 | :-------------: | :-------------: | :-------------: | :-------------: |
 | Default Windows | [WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) | Yes | 5 |
 
+<br>
+
+```mermaid
+flowchart TD
+    A(Deploy Default Windows base policy) -->B(Identify Important apps that need Supplemental policy)
+    B --> C(Create and Deploy Supplemental polcies for them)
+    C --> D[Another App is getting blocked?]
+    D --> E[Is it a normal app?]
+    E --> F[Create Supplemental policy based on App's directory]
+    D --> G[Is it a game Installed using Xbox app?]
+    G --> H[Is it an app that installs drivers outside app's directory?]
+    H --> I[Use Event viewer logs + game/app's directory scan]
+    I --> J[Edit-WDACConfig -AllowNewAppsAuditEvents]
+    I --> K[Edit-SignedWDACConfig -AllowNewAppsAuditEvents]       
+    D --> L[Want to allow an entire folder?]
+    L --> M[Use folder path with one or more Wildcards]
+    M --> N[New-SupplementalWDACConfig -FilePathWildCards]
+    F --> O[Edit-WDACConfig -AllowNewApps]
+    F --> P[Edit-SignedWDACConfig -AllowNewApps]
+    F --> Q[New-SupplementalWDACConfig -Normal]
+```
+
 ---
+
+<br>
 
 *Every time I use the word "App", I'm referring to regular Win32 programs as well as Microsoft Store installed apps; Basically any software that you can run.*
 
