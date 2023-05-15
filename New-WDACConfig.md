@@ -249,6 +249,8 @@ Creates a WDAC policy using the Audit event logs generated [for a fully managed 
 
 ### The outputs of the parameter are
 
+All of the outputs are saved in a folder named "WDAC" inside the current working directory.
+
 * ***AllowMicrosoftPlusBlockRules.xml***: base policy created using [-MakeAllowMSFTWithBlockRules](#new-wdacconfig--makeallowmsftwithblockrules) parameter
 
 * ***SupplementalPolicy.xml***: The supplemental policy created using the script.
