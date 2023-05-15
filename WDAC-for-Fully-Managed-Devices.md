@@ -6,23 +6,6 @@
 
 <br>
 
-```mermaid
-flowchart TD
-    A(Deploy Allow Microsoft base policy) -->B(Start running your programs)
-    B --> C[An App is getting blocked?]
-    C --> D[Is it a normal app?]
-    D --> E[Create Supplemental policy based on App's directory]
-    E --> F[New-SupplementalWDACConfig -Normal]
-    E --> G[Edit-WDACConfig -AllowNewApps]
-    C --> H[Is it a game Installed using Xbox app?]
-    H --> I[Is it an app that installs drivers outside app's directory?]
-    I --> J[Use Event viewer logs + game/app's directory scan]
-    J --> K[Edit-WDACConfig -AllowNewAppsAuditEvents]
-    C --> L[Want to allow an entire folder?]
-    L --> M[Use folder path with one or more Wildcards]
-    M --> N[New-SupplementalWDACConfig -FilePathWildCards]
-```
-
 ---
 
 <br>
@@ -127,3 +110,44 @@ If you don't use the `-Deployit` switch, you can deploy the `.cip` binary files 
 [**Information about how to Sign and Deploy a Signed WDAC policy.**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-Windows-Defender-Application-Control)
 
 <br>
+
+```mermaid
+flowchart TD
+    A(Deploy Allow Microsoft base policy) -->B(Start running your programs)
+    B --> C[An App is getting blocked?]
+    C --> D[Is it a normal app?]
+    D --> E[Create Supplemental policy based on App's directory]
+    E --> F[New-SupplementalWDACConfig -Normal]
+    E --> G[Edit-WDACConfig -AllowNewApps]
+    C --> H[Is it a game Installed using Xbox app?]
+    H --> I[Is it an app that installs drivers outside app's directory?]
+    I --> J[Use Event viewer logs + game/app's directory scan]
+    J --> K[Edit-WDACConfig -AllowNewAppsAuditEvents]
+    C --> L[Want to allow an entire folder?]
+    L --> M[Use folder path with one or more Wildcards]
+    M --> N[New-SupplementalWDACConfig -FilePathWildCards]
+```
+
+<br>
+
+---
+
+<br>
+
+```mermaid
+flowchart TD
+    A(Deploy Default Windows base policy) -->B(Identify Important apps that need Supplemental policy)
+    B --> C(Create and Deploy Supplemental polcies for them)
+    C --> D[Another App is getting blocked?]
+    D --> E[Is it a normal app?]
+    E --> F[Create Supplemental policy based on App's directory]
+    D --> G[Is it a game Installed using Xbox app?]
+    G --> H[Is it an app that installs drivers outside app's directory?]
+    H --> I[Use Event viewer logs + game/app's directory scan]
+    I --> J[Edit-WDACConfig -AllowNewAppsAuditEvents]      
+    D --> L[Want to allow an entire folder?]
+    L --> M[Use folder path with one or more Wildcards]
+    M --> N[New-SupplementalWDACConfig -FilePathWildCards]
+    F --> O[Edit-WDACConfig -AllowNewApps]
+    F --> Q[New-SupplementalWDACConfig -Normal]
+```
