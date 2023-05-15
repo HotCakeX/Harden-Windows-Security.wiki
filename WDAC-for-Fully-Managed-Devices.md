@@ -22,7 +22,7 @@ Install Hyper-V role from optional Windows features if you haven't already.
 
 ```powershell
 Enable-WindowsOptionalFeature -Online -FeatureName Containers-DisposableClientVM -All -norestart
- ```
+```
 
 <br>
 
