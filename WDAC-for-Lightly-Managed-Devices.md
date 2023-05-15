@@ -1,14 +1,14 @@
-# Target Scenario: Lightly managed devices
+# WDAC policy for Lightly managed device
 
-1. Create [Signed and Reputable WDAC](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#security-considerations-with-the-isg-option) Base policy to provide trust for Windows and Microsoft signed programs and components, and to allow apps with known Good state using [Intelligent Security Graph Authorization](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph).
-   - The module creates ***Signed and Reputable WDAC Policy*** based on [AllowMicrosoft policy template](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies) with ***ISG*** related [rule options.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options)
+| Base policy type|Method used|Signed | Protection score 1-5 |
+| :-------------: | :-------------: | :-------------: | :-------------: |
+| [Signed and Reputable (ISG)]((https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#security-considerations-with-the-isg-option)) | [WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) | No / Yes | 3.5 / 4 |
 
-2. Merge [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules) with the base policy from step 1.
-   - We don't merge [Microsoft recommended ***driver*** block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) because it is already enabled by default. The official update schedule is at least twice a year, however, [you can set it to be automatically updated more regularly](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules#steps-to-download-and-apply-the-vulnerable-driver-blocklist-binary).
+---
 
-3. After performing the previous steps, you can test the configuration and deployment with your personal programs or in case of enterprises, business programs and if necessary, create supplemental policies to allow trust for programs that are essential for your workflow but are blocked/denied by the base policy.
+*Every time I use the word "App", I'm referring to regular Win32 programs as well as Microsoft Store installed apps; Basically any software that you can run.*
 
-**Choose ***one*** of the 2 methods below**
+This scenario provides a high protection level, ***higher if you cryptographically Sign it***. Using the WDACConfig module, it's very easy to deploy, manage and maintain a system with this configuration.
 
 ```mermaid
 flowchart TD
@@ -18,95 +18,150 @@ flowchart TD
     C -->|No| E[Create a Supplemental policy for it]    
 ```
 
-## Method 1: Using the PowerShell Module [WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--makelightpolicy) (Recommended)
+## Deploy the Signed and Reputable base policy on the system
 
-### Create the SignedAndReputable WDAC policy
+Start by deploying the Signed and Reputable base policy on the system, which allows only files and apps that are authorized by the [Intelligent Security Graph Authorization](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph) which have known good state to run and anything else is blocked.
 
-```powershell
-New-WDACConfig -MakeLightPolicy
-```
+### Unsigned version
 
-### Create + Deploy the SignedAndReputable WDAC policy on the system
+<br>
 
 ```powershell
 New-WDACConfig -MakeLightPolicy -Deployit
 ```
 
-<br>
-
-## Method 2: Using WDAC Policy Wizard (Alternative)
-
-[Download and use](https://webapp-wdac-wizard.azurewebsites.net/) WDAC Policy Wizard. It provides GUI for creating and managing WDAC policy files and makes everything easy. It was created by the Microsoft WDAC feature team as part of an ongoing effort to provide enhancing tooling for professionals leveraging WDAC technologies. It also comes in `.MSIX` format which is awesome.
-
-Launch WDAC Policy Wizard app, select Policy Creator, confirm the Policy type is "Multiple Policy Format" and it's set to create a "Base Policy".
-
-> [Multiple Policy format](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies) produces `.cip` binary files while Single policy format produces `.p7b` binary files.
-
-In the "Select a Base Template for the policy" section, [there are 3 modes and there are clear descriptions](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies) for each of them. We're going to use "Signed and Reputable Mode". After selection, browse for a directory to save the policy and the binary file.
-
-In the "Configure Policy Template" section, there are many options, [you can find detailed explanation for each of them here.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options)
-
-Going to use these options:
-
-![image](https://user-images.githubusercontent.com/118815227/221377110-bf01bda1-5265-4e02-9f9f-effc319d9c9d.png)
+* [Parameter info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-WDACConfig#new-wdacconfig--makelightpolicy)
 
 <br>
 
-In the next section, check the box next to this option:
-
-- [x] Merge with Recommended User Mode Block Rules
-
-[*Read more about the logic behind this and Microsoft recommended block rules*](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes#about-microsoft-recommended-block-rules)
-
-Select Next and create the policy and `.cip` binary file.
-
-<br>
-
-You can test it at this point by deploying it, or go to the next step to sign it for the final deployment.
-
-### Time to cryptographically Sign your WDAC Policy
-
-[Refer to this page to see how to Sign and deploy the WDAC policy file you created](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-Windows-Defender-Application-Control).
-
-<br>
-
-## Prepare the system for ISG
-
-***Not needed if you used the PowerShell module because it performs these tasks automatically.***
-
-In order for ISG to work properly, we need to [run this command](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#enable-the-necessary-services-to-allow-wdac-to-use-the-isg-correctly-on-the-client) in an elevated PowerShell console:
+### Signed version
 
 ```powershell
-appidtel start
+New-WDACConfig -MakeLightPolicy
 ```
 
-*As noted in the Microsoft document, this step isn't required for WDAC policies deployed over MDM, as the CSP will enable the necessary components. This step is also not required when the ISG is configured using Configuration Manager's WDAC integration.*
-
-[Also run this command](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/applocker/configure-the-application-identity-service) to set the `Application Identity` (`AppIDSvc`) service startup to automatic. It's a protected service so can't be disabled or modified using Services snap-in.
+* [Parameter info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-WDACConfig#new-wdacconfig--makelightpolicy)
 
 ```powershell
-sc.exe config appidsvc start= auto
+Deploy-SignedWDACConfig -CertPath "C:\Certificate.cer" -PolicyPaths "C:\Users\HotCakeX\SignedAndReputable.xml" -CertCN "WDAC Certificate"
 ```
+
+* [Cmdlet info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Deploy-SignedWDACConfig)
 
 <br>
 
-## Create supplemental policies to allow more programs
+* The module creates ***Signed and Reputable WDAC base Policy*** based on [AllowMicrosoft policy template](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies) with ***ISG*** related [rule options](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create#table-1-windows-defender-application-control-policy---policy-rule-options), then merges [Microsoft recommended block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules) with it. We don't merge [Microsoft recommended ***driver*** block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) because it is already enabled by default in Windows.
 
-Use [`WDACConfig`](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) module to create supplemental policy
+* The module also automatically stars the [Application Identity](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/applocker/configure-the-application-identity-service) (`AppIDSvc`) service required for [ISG Authorization](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#enable-the-necessary-services-to-allow-wdac-to-use-the-isg-correctly-on-the-client) and sets its startup to Automatic. It's a protected service so can't be disabled or modified using Services snap-in.
 
-```powershell
-New-WDACConfig -MakeSupplementalPolicy -ScanLocation <String> -SuppPolicyName <String> -PolicyPath <String> -Deployit -Levels <String> -Fallbacks <String[]>
-```
+* ISG Authorization requires active Internet connection for obvious reasons, to communicate with the global ISG network etc.
 
-[**Parameter info**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#new-wdacconfig--makesupplementalpolicy)
+* Recommneded to perform a reboot regardless of whether you are deploying signed or unsigned version of the "Signed and Reputable" WDAC base policy.
 
 <br>
 
-[You can use WDAC Policy Wizard](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/wdac-wizard-create-supplemental-policy) to create supplemental policies too.
+After finishing deploying the Signed and Reputable base policy, if there is an app that is getting blocked and you want to allow it, you can create Supplemental policies to expand your base policy. To do that, you have multiple options.
 
-### Signing
+<br>
 
-[Sign](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-Windows-Defender-Application-Control) the Supplemental policy if the base policy is also signed.
+## Creating Supplemental policy for apps already installed
+
+The following commands use the `-Deployit` optional switch parameter, meaning after Supplemental policy creation, they are automatically deployed on the system. If you chose the Signed path, omit it from the commands and instead use the [`Deploy-SignedWDACConfig` Cmdlet](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Deploy-SignedWDACConfig) to Sign and Deploy the Supplemental policy xml files.
+
+### Based on signer rules, hashes, file names etc
+
+```powershell
+New-SupplementalWDACConfig -Normal -ScanLocation "C:\Program Files\Program" -SuppPolicyName "App's Name" -PolicyPath "C:\SignedAndReputable.xml" -Deployit
+```
+
+* [Parameter info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-SupplementalWDACConfig#new-supplementalwdacconfig--normal)
+
+### Based on File path with one or more wildcard characters
+
+```powershell
+New-SupplementalWDACConfig -FilePathWildCards -WildCardPath "C:\Program Files\Program\*" -SuppPolicyName "App's Name" -PolicyPath
+"C:\SignedAndReputable.xml" -Deployit
+```
+
+* [Parameter info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-SupplementalWDACConfig#new-supplementalwdacconfig--filepathwildcards)
+
+### Based on an installed Windows app's name
+
+```powershell
+New-SupplementalWDACConfig -InstalledAppXPackages -PackageName "*App's name*" -SuppPolicyName "App's name" -PolicyPath "C:\SignedAndReputable.xml" -Deployit
+```
+
+* [Parameter info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-SupplementalWDACConfig#new-supplementalwdacconfig--installedappxpackages)
+
+<br>
+
+## Creating Supplemental policy for new app installations or apps already installed
+
+If the app you are trying to allow isn't installed and when you try to install it you see a blocked/error message, you can use the following syntaxes to allow them to run and then automatically create Supplemental policy for them.
+
+These methods also work for apps that were installed prior to deploying the "Signed and Reputable" base policy and now you want to allow them to run by creating Supplemental policy for them.
+
+You can create a Supplemental policy for more than 1 app at a time by browsing for multiple apps' install directories using the commands below.
+
+<br>
+
+### Based on App's install directory and Event viewer logs - Unsigned version
+
+```powershell
+Edit-WDACConfig -AllowNewAppsAuditEvents -SuppPolicyName "App's Name" -PolicyPaths "C:\SignedAndReputable.xml" -LogSize 20MB
+```
+
+* [Parameter info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Edit-WDACConfig#edit-wdacconfig--allownewappsauditevents)
+
+### Based on App's install directory only - Unsigned version
+
+```powershell
+Edit-WDACConfig -AllowNewApps -SuppPolicyName "App's Name" -PolicyPaths "C:\SignedAndReputable.xml"
+```
+
+* [Parameter info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Edit-WDACConfig#edit-wdacconfig--allownewapps)
+
+<br>
+
+### Based on App's install directory and Event viewer logs - Signed version
+
+```powershell
+Edit-SignedWDACConfig -AllowNewAppsAuditEvents -CertPath "C:\Certificate.cer" -SuppPolicyName "App's Name" -PolicyPaths "C:\SignedAndReputable.xml" -CertCN "WDAC Certificate" -LogSize 20MB
+```
+
+* [Parameter info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Edit-SignedWDACConfig#edit-signedwdacconfig--allownewappsauditevents)
+
+### Based on App's install directory only - Signed version
+
+```powershell
+Edit-SignedWDACConfig -AllowNewApps -CertPath "C:\Certificate.cer" -SuppPolicyName "App's Name" -PolicyPaths "C:\SignedAndReputable.xml" -CertCN "WDAC Certificate"
+```
+
+* [Parameter info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Edit-SignedWDACConfig#edit-signedwdacconfig--allownewapps)
+
+<br>
+
+## What to do if you have a lot of Supplemental policies?
+
+Currently, the limit for the number of policies (Base + Supplemental) that can be deployed on a system at a time is 32. So if you are getting close to that limit, you can merge some or all of your Supplemental policies automatically into 1 using the command below:
+
+### Unsigned version
+
+```powershell
+Edit-WDACConfig -MergeSupplementalPolicies -SuppPolicyName "Merge of Multiple Supplementals" -PolicyPaths "C:\SignedAndReputable.xml" -SuppPolicyPaths "C:\Supplemental policy for App1.xml","C:\Supplemental policy for App 2.xml","C:\Supplemental policy for App 3.xml"
+```
+
+* [Parameter info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Edit-WDACConfig#edit-wdacconfig--mergesupplementalpolicies)
+
+<br>
+
+### Ssigned version
+
+```powershell
+Edit-SignedWDACConfig -MergeSupplementalPolicies -CertPath "C:\Certificate.cer" -SuppPolicyName "Merge of Multiple Supplementals" -PolicyPaths "C:\SignedAndReputable.xml" -CertCN "WDAC Certificate" -SuppPolicyPaths "C:\Supplemental policy for App1.xml","C:\Supplemental policy for App 2.xml","C:\Supplemental policy for App 3.xml"
+```
+
+* [Parameter info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Edit-SignedWDACConfig#edit-signedwdacconfig--mergesupplementalpolicies)
 
 <br>
 
@@ -119,4 +174,7 @@ Smart App Control however doesn't do this, it will trust the installer file itse
 Explained more in here:
 
 * [Security considerations with the ISG option](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph#security-considerations-with-the-isg-option)
+
 * [Smart app control has blocked part of this app](https://support.microsoft.com/en-us/topic/smart-app-control-has-blocked-part-of-this-app-0729fff1-48bf-4b25-aa97-632fe55ccca2)
+
+<br>
