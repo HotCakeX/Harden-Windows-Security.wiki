@@ -208,7 +208,7 @@ These are some optional ***deviations*** from the [official guide](https://learn
 
 As the [Microsoft's guide](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control) suggests, you need to go to security tab to verify account access of the user(s) requesting the certificate, **but since we are requesting and creating our certificate on the same CA server, we don't need to change anything there.**
 
-<h1><br></h1>
+<br>
 
 <details>
 <summary> If we want to use a 2nd PC to do this, as described in Microsoft document (Totally Unnecessary) </summary>
