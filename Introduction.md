@@ -2,45 +2,32 @@
 
 Application control is a crucial line of defense for protecting enterprises given today's threat landscape, and it has an inherent advantage over traditional antivirus solutions. Specifically, application control moves away from an application trust model where all applications are assumed trustworthy to one where applications must earn trust in order to run.
 
+Devices where Windows Defender Application control (WDAC) policies are deployed on can either be centrally managed via MDM, Intune etc. or they can be home devices, devices that are private and don't belong to any organization, the computer of someone that you want to keep 100% safe and secure [so that even the device's owner can't willingly or forcefully compromise themselves,](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-Windows-Defender-Application-Control) the possibilities are endless.
+
 <br>
 
-# Windows Defender Application Control (WDAC) wiki posts
+## Windows Defender Application Control (WDAC) wiki posts
 
 * [Introduction](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction)
-* [**WDACConfig**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
-* [WDAC for Lightly Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices)
-* [WDAC for Fully Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)
-* [WDAC for Fully Managed Devices (2nd variant)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices-(2nd-variant))
+* [**WDACConfig** Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
+* [WDAC for Lightly Managed system](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices)
+* [WDAC for Fully Managed system - Variant 1](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)
+* [WDAC for Fully Managed system - Variant 2](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices-(2nd-variant))
+* [WDAC for Fully Managed system - Variant 3]()
+* [WDAC for Fully Managed system - Variant 4]()
 * [WDAC Notes](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-Notes)
 * [**How to Create and Deploy a Signed WDAC Policy**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-Windows-Defender-Application-Control)
 * [Fast and Automatic Microsoft Recommended Driver Block Rules updates](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Fast-and-Automatic-Microsoft-Recommended-Driver-Block-Rules-updates)
 
 <br>
 
-## Methods we can use to create a WDAC policy
-
-* Using [PowerShell cmdlets](https://learn.microsoft.com/en-us/powershell/module/configci)
-* Using [WDACConfig PowerShell module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
-* Using [WDAC Policy Wizard](https://webapp-wdac-wizard.azurewebsites.net/) (PowerShell wrapper for ConfigCI module Cmdlets)
-* Manually (by creating and editing the XML file manually in text editor and using the schema
-  - You can use the WDAC policy schema definition found at `%windir%\schemas\CodeIntegrity\cipolicy.xsd`
-
-<br>
-
-# Plan for Windows Defender Application Control lifecycle policy management
-
-You need to [read this official document](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/plan-windows-defender-application-control-management) to understand the decisions you need to make to establish the processes for managing and maintaining Windows Defender Application Control (WDAC) policies. The document along with the rest of the official documents mentioned below at the **Resources** section provide everything you need to fully understand and use WDAC policies.
-
-<br>
-
-# [My WDACConfig Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
+## [My WDACConfig Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
 
 [**WDACConfig**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) is an advanced PowerShell module designed with the aim of automating [Application and File whitelisting in Windows](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control) using Windows Defender Application Control. Install it from [PowerShell gallery](https://www.powershellgallery.com/packages/WDACConfig/).
 
-
 <br>
 
-# WDAC usage levels
+## WDAC usage levels
 
 There are many ways you can utilize WDAC features and here they are sorted by the level of restriction and protection they provide; From top (having the least restriction and protection) to bottom (having the most restriction and protection).
 
@@ -58,21 +45,37 @@ There are many ways you can utilize WDAC features and here they are sorted by th
 5. Use [Smart App Control](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003)
    - It's just a toggle in Windows Security under App & Browser control. It uses a special kind of WDAC policy that provides more protection than a lightly managed workstation but less protection than a fully managed workstation.
    - It uses both of Microsoft's recommended block rules.
-6. Create WDAC policy for **Fully managed devices**
-   - This one [provides 100% protection against any threats from any sources when cryptographically signed](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-Windows-Defender-Application-Control) and deployed. It also requires maintenance depending on what type of device it's deployed on.
+6. Create WDAC policy for **Fully managed systems**
+   - The following scenarios [provide the highest protection](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-Create-and-Deploy-a-Signed-WDAC-Policy-Windows-Defender-Application-Control) against any threats from any sources when cryptographically signed and deployed and properly configured.
+   - [WDAC for Fully Managed system - Variant 1](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)
+   - [WDAC for Fully Managed system - Variant 2](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices-(2nd-variant))
+   - [WDAC for Fully Managed system - Variant 3]()
+   - [WDAC for Fully Managed system - Variant 4]()
    - [Microsoft's guide: Create a WDAC policy for fully managed devices](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-policy-for-fully-managed-devices)
    - [Microsoft's guide: Create a WDAC policy for fixed-workload devices (reference computer)](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-initial-default-policy)
    - [Microsoft's guide: Use audit events to create WDAC policy rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/audit-windows-defender-application-control-policies)
-   - [My guide: WDAC for Fully Managed Devices](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices)
-   - [My guide: WDAC for Fully Managed Devices (2nd variant)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Fully-Managed-Devices-(2nd-variant))
 
 <br>
 
-# Resources
+## Methods we can use to create a WDAC policy
+
+* Using [PowerShell cmdlets](https://learn.microsoft.com/en-us/powershell/module/configci)
+* Using [WDACConfig PowerShell module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
+* Using [WDAC Policy Wizard](https://webapp-wdac-wizard.azurewebsites.net/)
+
+<br>
+
+## Plan for Windows Defender Application Control lifecycle policy management
+
+Microsoft provides the [following official document](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/plan-windows-defender-application-control-management) to understand the decisions you need to make to establish the processes for managing and maintaining Windows Defender Application Control (WDAC) policies. The rest of them are mentioned below at the **Resources** section.
+
+<br>
+
+## Resources
 
 *There are a lot more WDAC resources and cmdlets available on Microsoft's websites.*
 
-### Cmdlets
+## Cmdlets
 
 * [New-CIPolicy](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy)
 * [New-CIPolicyRule](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicyrule)
@@ -80,7 +83,7 @@ There are many ways you can utilize WDAC features and here they are sorted by th
 * [Set-RuleOption](https://learn.microsoft.com/en-us/powershell/module/configci/set-ruleoption)
 * [Set-CIPolicyIdInfo](https://learn.microsoft.com/en-us/powershell/module/configci/set-cipolicyidinfo)
 
-### Documents
+## Documents
 
 * [Application Control for Windows](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control)
 * [Understand Windows Defender Application Control policy design decisions](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/understand-windows-defender-application-control-policy-design-decisions)
@@ -102,3 +105,5 @@ There are many ways you can utilize WDAC features and here they are sorted by th
 * [Create a WDAC policy for lightly managed devices](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-policy-for-lightly-managed-devices)
 * [Guidance on Creating WDAC Deny Policies](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-wdac-deny-policy)
 * [Hypervisor-protected Code Integrity enablement](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-hvci-enablement)
+
+<br>
