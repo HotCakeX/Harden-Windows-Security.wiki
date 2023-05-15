@@ -1,4 +1,6 @@
-# Introduction
+# Create and Deploy Signed WDAC Windows Defender Policy
+
+## Introduction
 
 * By deploying a **Signed** Windows Defender Application Control policy, a system will be secure and resistant to any form of tampering ([if coupled with Bitlocker and other built-in security features](https://github.com/HotCakeX/Harden-Windows-Security)), in a way that **even the system administrator can't tamper or disable this security policy.**
 
@@ -13,7 +15,7 @@
 
 <br>
 
-## Video Guide
+### Video Guide
 
 <p align="center">
   <a href="https://www.youtube.com/watch?v=vlu1HGuYPeg">
@@ -24,15 +26,15 @@
 
 <br>
 
-# TL;DR (Short version)
+## TL;DR (Short version)
 
-1. Install the latest Windows Server, Install AD/DS and AD/CS roles on it. (≈20 mins depending on hardware and if downloaded ISO or VHDX)
+1. Install the latest Windows Server, Install AD/DS and AD/CS roles on it. (≈15 mins depending on hardware and if downloaded ISO or VHDX)
 2. Use the Enterprise CA's code signing template to create a customized certificate template for WDAC Signing (≈5 minutes)
 3. Generate the certificate and use it to sign the WDAC Policy (≈3 minutes)
 
 That's essentially everything we have to do. So, if you are already familiar with the concepts, you can go straight to the bottom of this page and use the resources section to refer to Microsoft guides to create and deploy the Signed WDAC policy.
 
-But if you aren't familiar, keep reading as I've thoroughly explained every step to set up Windows Server, generate signing certificate and sign the WDAC policy. It takes less than 30 minutes for me and depending on the hardware, it can even take less time, but if you will be following the guide and applying it in real time, it can take roughly 1 hour.
+But if you aren't familiar, keep reading as I've thoroughly explained every step to set up Windows Server, generate signing certificate and sign the WDAC policy. It takes about 20 minutes for me (as you can see in the video) and depending on the hardware, it can even take less time.
 
 <br>
 
@@ -40,7 +42,7 @@ But if you aren't familiar, keep reading as I've thoroughly explained every step
 
 <br>
 
-# Prerequisites
+## Prerequisites
 
 Latest Windows Server, it's free for 180 days for evaluation and comes in ISO and VHDX formats. Preferably use Windows Server insider vNext because it has the newest features and visual upgrades.
 
@@ -59,17 +61,17 @@ Create a Hyper-V VM with these specifications:
 * At least 4 virtual processors
 * At least 4 GB RAM
 * At least ~20 GB storage
-* Create 1 Hyper-V Private Virtual switch in Virtual Switch Manager of Hyper-V manager, then add it as network adapter hardware to the VM.
+* Connect the Default Switch to the VM or create a Private Virtual switch in Virtual Switch Manager of Hyper-V manager, then add it as network adapter hardware to the VM.
 
 <br>
 
-# Windows Server VM setup
+## Windows Server VM setup
 
 After Windows Server installation has finished, you can create a [Hyper-V standard checkpoint](https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/user-guide/checkpoints) so you'll be able to restore the VM's state to this point in time if you misconfigure something later on.
 
 <br>
 
-## Rename the server
+### Rename the server
 
 Choose a meaningful name, like `CAServer`. Use this [PowerShell cmdlet](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/rename-computer) to easily do that, it will restart the server to apply the new name.
 
@@ -79,7 +81,7 @@ Rename-Computer CAServer -Restart
 
 <br>
 
-## Using GUI: Install Active Directory Domain Services
+### Using GUI: Install Active Directory Domain Services
 
 From Server Manager => Add Roles and Features => Role-based or feature-based installation => Select the current server you are on => Select Active Directory Domain Services from the list => Select "Add Features" => Continue the rest of the steps by selecting Next.
 
@@ -93,7 +95,7 @@ Next, choose a NetBIOS domain name, the default one will be OK. Confirm and proc
 
 <br>
 
-## Using PowerShell: Install Active Directory Domain Services
+### Using PowerShell: Install Active Directory Domain Services
 
 Install (AD DS) role
 
@@ -112,7 +114,7 @@ Install-ADDSForest -DomainName CAServer.com -DomainNetbiosName CASERVER0 -SafeMo
 <br>
 <br>
 
-## Using GUI: Install Active Directory Certification Service and set up an Enterprise root CA (Certificate Authority)
+### Using GUI: Install Active Directory Certification Service and set up an Enterprise root CA (Certificate Authority)
 
 From Server Manager => Add Roles and Features => Role-based or feature-based installation => Select the current server we are on => Select Active Directory Certification Service => Select Next for the rest of the steps and finally select install.
 
@@ -126,7 +128,7 @@ On the Cryptography section, for Cryptographic Provider choose `RSA#Microsoft So
 
 <br>
 
-## Using PowerShell: Install Active Directory Certification Services and set up an Enterprise root CA
+### Using PowerShell: Install Active Directory Certification Services and set up an Enterprise root CA
 
 Install Active Directory Certificate Services
 
@@ -138,10 +140,9 @@ Install a new Enterprise CA
 
 ```powershell
 Install-AdcsCertificationAuthority -CAType EnterpriseRootCa -CryptoProviderName "RSA#Microsoft Software Key Storage Provider" -KeyLength 4096 -HashAlgorithmName SHA512 -ValidityPeriod Years -ValidityPeriodUnits 50 -Force
-
 ```
 
-Restart the server because it is required, and Server Manager says it too.
+Restart the server because it is required, and Server Manager says it too
 
 ```powershell
 Restart-Computer
@@ -155,7 +156,7 @@ Add-WindowsFeature Adcs-Cert-Authority -IncludeManagementTools
 
 <br>
 
-## Configure the Validity period of the issued certificates on the server
+### Configure the Validity period of the issued certificates on the server
 
 [Microsoft official guide for this](https://learn.microsoft.com/en-us/troubleshoot/windows-server/identity/change-certificates-expiration-date)
 
@@ -191,13 +192,13 @@ Note that If the Server doesn't have at least 1 network adapter connected to it,
 
 </details>
 
-That's why our Hyper-V VM Server has at least one Private Virtual Network Adapter.
+That's why our Hyper-V VM Server needs at least one Virtual Network Adapter.
 
 <br>
 
-The [guide suggests](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control) using a client computer to request and create the certificate but since we are going to use the certificate for non-domain-joined computers and don't need to use the Active Directory, we can perform all the steps on the same Windows Server machine.
+The [guide suggests](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control) using a client computer to request and create the certificate but since we are going to use the certificate for non-domain-joined computers and don't need to use the Active Directory, we can perform all of the steps on the same Windows Server VM.
 
-These are some optional ***deviations*** from the [official guide](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control) that result in creating a successful and potentially more secure certificate for our WDAC policy signing:
+These are some optional ***deviations*** from the [official guide](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control) that **result in creating a successful and more secure certificate** for our WDAC policy signing:
 
 * On the Compatibility tab, you can select Windows Server 2016 from the Certification Authority list and select Windows 10 / Windows Server 2016 from the Certificate recipient list.
 
@@ -210,7 +211,7 @@ As the [Microsoft's guide](https://learn.microsoft.com/en-us/windows/security/th
 <h1><br></h1>
 
 <details>
-<summary> If we want to use a 2nd PC to do this, as described in Microsoft document (Not necessary) </summary>
+<summary> If we want to use a 2nd PC to do this, as described in Microsoft document (Totally Unnecessary) </summary>
 
 ### Additional steps to perform on Windows Server
 
@@ -256,13 +257,13 @@ To request the certificate and enroll it, you can follow [the official Microsoft
 
 <br>
 
-# Create a Signed WDAC policy
+## Create a Signed WDAC policy
 
-Once we have the certificate in the User Certificates store of either the Windows Server or client machine, (depending on whichever method you used), Right-click on it => All tasks => Export. Export the **Private key** and export all the Extended Properties, set a password for the certificate and set Encryption to `AES256-SHA256`. Select a location to export and it will create a `.pfx` file.
+Once we have the certificate in the User Certificates store of either the Windows Server or a client machine, Right-click on it => All tasks => Export. Export the **Private key** and export all the Extended Properties, set a password for the certificate and set Encryption to `AES256-SHA256`. Select a location to export and it will create a `.pfx` file.
 
 You also need to export the certificate **without private key**, in `DER encoded binary X.509` format which will create a `.cer` certificate file. We need this certificate to sign the WDAC policy.
 
-It is important to keep these 2 files, specially `.pfx` that contains the private key, in a safe place, such as [OneDrive Personal Vault](https://support.microsoft.com/en-us/office/protect-your-onedrive-files-in-personal-vault-6540ef37-e9bf-4121-a773-56f98dce78c4), so that if you delete all the VMs you created, you will be able to continue using the same certificate to sign further WDAC policies and supplemental policies, at least for the next 22 years, before it needs a renewal. As you can see, all of that setup must be done just once ***every few decades.***
+It is important to keep these 2 files, specially `.pfx` that contains the private key, in a safe place, such as [Azure Key Vault Managed HSM](https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/overview) or [OneDrive Personal Vault](https://support.microsoft.com/en-us/office/protect-your-onedrive-files-in-personal-vault-6540ef37-e9bf-4121-a773-56f98dce78c4), so that if you delete all the VMs you created, you will be able to continue using the same certificate to sign further WDAC policies and supplemental policies, at least for the next 22 years, before it needs a renewal. As you can see, all of that setup must be done just once ***every few decades.***
 
 The [Personal Information Exchange (.pfx)](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/personal-information-exchange---pfx--files) file has great importance because it contains the Public key and **Private key** of the certificate so anyone who has access to this file [can disable](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/disable-windows-defender-application-control-policies#removing-wdac-policies) the deployed Signed WDAC policy. It should never be shared with anyone outside your circle of trust. It is a password-protected file by nature.
 
@@ -272,13 +273,13 @@ The [Personal Information Exchange (.pfx)](https://learn.microsoft.com/en-us/win
 
 <br>
 
-WDACConfig module with the `Deploy-SignedWDACConfig` [cmdlet](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#deploy-signedwdacconfig) can automate the entire process of signing and deploying a signed WDAC policy.
+WDACConfig module with the `Deploy-SignedWDACConfig` [cmdlet](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Deploy-SignedWDACConfig) can automate the entire process of signing and deploying a signed WDAC policy.
 
 ```powershell
-Deploy-SignedWDACConfig -CertPath <String> -PolicyPaths <String[]> -SignToolPath <String> -CertCN <String>
+Deploy-SignedWDACConfig -CertPath <String> -PolicyPaths <String[]> -CertCN <String>
 ```
 
-### **[Cmdlet Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#deploy-signedwdacconfig)**
+**[Cmdlet Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Deploy-SignedWDACConfig)**
 
 <br>
 
@@ -287,43 +288,43 @@ You need the `signtool.exe` to sign the `.cip` policy binary files.
 * [Download the latest Windows stable SDK **installer**](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/)
 * [Download the latest Windows Insider SDK **ISO**](https://www.microsoft.com/en-us/software-download/windowsinsiderpreviewSDK)
 
-Run it and only select `Windows SDK Signing Tools for Desktop Apps` to install. After that go to `C:\Program Files (x86)\Windows Kits\10\bin`, navigate the folders based on version and hardware architecture and you will find `signtool.exe` in there. You can even copy the executable to the location where WDAC policy and certificate is since it's portable, or save it to another folder for later usage on another system where SDK is not installed.
+Run it and only select `Windows SDK Signing Tools for Desktop Apps` to install. After that `signtool.exe` will be placed at `C:\Program Files (x86)\Windows Kits\10\bin` and the WDACConfig module will automatically detect and use it for signing. You can even copy the executable to another location for later usage on another system where SDK is not installed and then use the optional `-SignToolPath <String>` parameter of WDACConfig module to browse for executable.
 
 * *SignTool is also included in the [Windows ADK](https://learn.microsoft.com/en-us/windows-hardware/get-started/adk-install) but the one in SDK is the newest and recommended place to get it.*
 
 <br>
 
-## Use [WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) to remove signed and deployed WDAC policies
+## Use [WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Remove-WDACConfig) to remove signed and deployed WDAC policies
 
 ```powershell
-Remove-WDACConfig [[-RemoveSignedPolicies]] -PolicyPaths <String[]> [-SignToolPath <String>] -CertCN <String>
+Remove-WDACConfig [-SignedBase] -PolicyPaths <String[]> -CertCN <String>
 ```
 
-### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#remove-wdacconfig--removesignedpolicies)**
+### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Remove-WDACConfig#remove-wdacconfig--signedbase)**
 
 <br>
 
-After running the command above and restarting the system, you need to run this command and restart for a 2nd time, to finish completely removing the signed policies from the system.
+After running the command above and restarting the system, you need to run this command and restart for a 2nd time, to finish completely removing the signed base policies from the system.
 
 ```powershell
-Remove-WDACConfig [[-RemovePolicies]] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
+Remove-WDACConfig [-UnsignedOrSupplemental] [-PolicyIDs <String[]>] [-PolicyNames <String[]>]
 ```
 
-### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig#remove-wdacconfig--removepolicies)**
+### **[Parameter Info](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Remove-WDACConfig#remove-wdacconfig--unsignedorsupplemental)**
 
 <br>
 
-# System Behavior
+## System Behavior
 
-## Activation Process
+### Activation Process
 
-After we copy the signed WDAC policy file `.cip` to the `EFI` partition, and restart one time, we can see in System Information that WDAC user-mode is being enforced and when you try to install an application not permitted by the deployed policy, it will be successfully blocked. At this point, since we are using UEFI Secure Boot, the **Anti Tampering** protection of the **Signed WDAC** kicks in and starts protecting WDAC policy against any tampering. We need to reboot the system one more time, [to verify everything](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-signed-policies-to-protect-windows-defender-application-control-against-tampering#verify-and-deploy-the-signed-policy) and make sure there is no boot failure.
+After the signed WDAC policy binary `.cip` is copied to the `EFI` partition as part of the deployment process, and system is restarted oncee, we can see in System Information that WDAC user-mode is being enforced and when you try to install an application not permitted by the deployed policy, it will be successfully blocked. At this point, since we are using UEFI Secure Boot, the **Anti Tampering** protection of the **Signed WDAC** kicks in and starts protecting WDAC policy against any tampering. We need to reboot the system one more time, [to verify everything](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-signed-policies-to-protect-windows-defender-application-control-against-tampering#verify-and-deploy-the-signed-policy) and make sure there is no boot failure.
 
 Deploying a Signed WDAC policy without restarting is the same as deploying Unsigned policies, because the Signed policy can be easily removed just like an Unsigned policy. So always make sure you restart at least once after deploying a Signed WDAC policy.
 
 <br>
 
-## If Someone forcefully deletes the deployed WDAC policy file
+### If Someone forcefully deletes the deployed WDAC policy file
 
 * Deleting the `.cip` policy file from `C:\Windows\System32\CodeIntegrity\CiPolicies\Active` and then restarting the system multiple times won't have any effect at all on the status of WDAC. It will continue to work, and enforcement status will be shown in System Information. **This is how it protects itself against rogue administrators.**
 
@@ -331,7 +332,7 @@ Deploying a Signed WDAC policy without restarting is the same as deploying Unsig
 
 1. If, as suggested in the [Security Recommendations](https://github.com/HotCakeX/Harden-Windows-Security#security-recommendations), you set a strong password for the UEFI firmware of your hardware, they can't access the firmware. This security measure [alongside the rest of the Windows built-in security features](https://github.com/HotCakeX/Harden-Windows-Security) such as Bitlocker device encryption will provide the **Ultimate protection for a Windows device against any threats and any person, no matter physical, real-life or Internet threats.**
 
-2. If UEFI firmware is not password protected, the person can disable Secure Boot and/or TPM in UEFI firmware settings, they can even flash the entire UEFI firmware memory by physically abusing the device to get past the UEFI password, but since the device is Bitlocker protected, **a total Lock Down will be triggered** and the person will need to provide the 48-digit recovery key of the OS drive in order to even complete the boot process into Windows lock screen. Assuming the person also has access to the Windows PIN, they will also need to provide 48-digit recovery password of any subsequent Bitlocker protected drive(s) in order to access them (if the drive(s) aren't set to be auto-unlocked with OS drive). **This is more than Security-In-Depth.**
+2. If UEFI firmware is not password protected, the person can disable Secure Boot and/or TPM in UEFI firmware settings, they can even flash the entire UEFI firmware memory by physically abusing the device to get past the UEFI password, but since the device is Bitlocker protected, **a total Lock Down will be triggered** and the person will need to provide the 48-digit recovery key of the OS drive in order to even complete the boot process into Windows lock screen. Assuming the person also has access to the Windows PIN, they will also need to provide 48-digit recovery password of any subsequent Bitlocker protected drive(s) in order to access them (if the drive(s) aren't set to be auto-unlocked with OS drive). **This is more than Security-In-Depth.** If UEFI firmware has any unpatched vulnerability, Device Guard feautres will take care of it.
 
 3. Since steps 1 and 2 are impossible to bypass for a rouge person, there will be only one option left. To completely recycle the physical device, get rid of the inaccessible hardware such as SSD and then sell the remaining hardware parts. Either way, **your data remains secure and inaccessible to any unauthorized person(s) at all times.**
 
@@ -343,16 +344,16 @@ Deploying a Signed WDAC policy without restarting is the same as deploying Unsig
 
 <br>
 
-## When we activate Smart App Control
+### When we activate Smart App Control
 
 After completely deploying the Signed WDAC policy, if we turn on Smart App Control, which is [a variation of WDAC](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies), then it will take control of the Windows Defender Application Control User Mode Policy. After turning off Smart App Control, the signed WDAC policy will automatically take the control. So, after deploying the Signed WDAC policy, Smart App Control can either be turned on or turned off, either way, the signed WDAC policy will not be disabled and will turn on as soon as Smart App Control is turned off.
 
 <br>
 <br>
 
-# Extras
+## Extras
 
-## How to interact with the hidden EFI partition
+### How to interact with the hidden EFI partition
 
 Using [Diskpart](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskpart), Open an elevated PowerShell console and run these commands **one by one**:
 
@@ -369,11 +370,11 @@ assign letter=z
 
 <br>
 
-The `EFI` partition will be available in This PC with letter `Z`, but you can't access it without modifying permissions. There is however an easier way to access it and manually copy the Signed WDAC policy binary in it. Open Task Manager as admin, select `Run New Task`, select `Browse` and now you can access drive `Z` (`EFI` partition) and copy the Signed `.cip` file in `Z:\EFI\Microsoft\Boot\CIPolicies\Active`.
+The `EFI` partition will be available in This PC with letter `Z`, but you can't access it without modifying permissions. There is however an easier way to access it and manually copy the Signed WDAC policy binary to it. Open Task Manager as admin, select `Run New Task`, select `Browse` and now you can access drive `Z` (`EFI` partition) and copy the Signed `.cip` file in `Z:\EFI\Microsoft\Boot\CIPolicies\Active`.
 
 <br>
 
-## How to find the FQDN (Fully Qualified Domain Name) of the Windows Server
+### How to find the FQDN (Fully Qualified Domain Name) of the Windows Server
 
 Using PowerShell
 
@@ -400,7 +401,7 @@ then FQDN is: `CAServer.CAServer.com`
 
 <br>
 
-# Resources
+## Resources
 
 * [Use signed policies to protect Windows Defender Application Control against tampering](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-signed-policies-to-protect-windows-defender-application-control-against-tampering)
 * [Create a code signing cert for Windows Defender Application Control](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/create-code-signing-cert-for-windows-defender-application-control)
