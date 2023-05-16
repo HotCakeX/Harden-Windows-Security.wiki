@@ -171,6 +171,8 @@ Edit-SignedWDACConfig [-UpdateBasePolicy] -CertPath <String> -CertCN <String> -C
 
 It can rebootlessly change the type of the deployed signed base policy. It can update the recommended block rules and/or change policy rule options in the deployed base policy. The deployed Supplemental policies will stay intact and continue to work with the new Base policy.
 
+**Hint:** When switching from a more permissive base policy type to a more restrictive one, make sure your Supplemental policies will continue to work. E.g., if your current base policy type is *Allow Microsoft* and the one you are switching to is *Default Windows*, there *might* be files that will get blocked as a result of this switch if you created a Supplemental policy using Event viewer capturing, simply because they were allowed by the more permissive *Allow Microsoft* policy type so they didn't trigger audit logs thus weren't needed to be included in the Supplemental policy. You will need to update those Supplemental policies if that happens by deleting and recreating them, no immediate reboot required.
+
 ### Requires 4 mandatory parameters
 
 * `-CertPath <String>`: Path to the certificate `.cer` file used to sign the deployed base policy. Supports tab completion by showing only `.cer` files.
