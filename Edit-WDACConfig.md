@@ -1,4 +1,4 @@
-# Available Parameters of Edit-WDACConfig
+# Edit-WDACConfig available parameters
 
 <br>
 
