@@ -1,4 +1,4 @@
-# Available Parameters of New-WDACConfig
+# New-WDACConfig available parameters
 
 <br>
 
