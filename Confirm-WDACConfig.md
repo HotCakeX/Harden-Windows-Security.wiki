@@ -1,4 +1,4 @@
-# Available Parameters of Confirm-WDACConfig
+# Confirm-WDACConfig available parameters
 
 <br>
 
