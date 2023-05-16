@@ -1,4 +1,4 @@
-# Available Parameters of Remove-WDACConfig
+# Remove-WDACConfig available parameters
 
 <br>
 
