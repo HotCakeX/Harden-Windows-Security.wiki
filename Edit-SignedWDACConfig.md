@@ -1,4 +1,4 @@
-# Available Parameters of Edit-SignedWDACConfig
+# Edit-SignedWDACConfig available parameters
 
 <br>
 
