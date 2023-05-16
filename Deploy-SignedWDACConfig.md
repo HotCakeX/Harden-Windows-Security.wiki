@@ -1,4 +1,4 @@
-# Deploy-SignedWDACConfig
+# Deploy-SignedWDACConfig available parameters
 
 <br>
 
