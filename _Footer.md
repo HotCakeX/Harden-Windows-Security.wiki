@@ -1,1 +1,1 @@
-## • [WDACConfig module Home](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) • [Back to Wiki's home](https://github.com/HotCakeX/Harden-Windows-Security/wiki) • [Back to main Readme](https://github.com/HotCakeX/Harden-Windows-Security) •
+## • [Back to WDACConfig module's Home](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) • [Back to Wiki's home](https://github.com/HotCakeX/Harden-Windows-Security/wiki) • [Back to main Readme](https://github.com/HotCakeX/Harden-Windows-Security) •
