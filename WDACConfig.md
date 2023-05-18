@@ -98,6 +98,8 @@ WDACConfig -<Press Tab for auto parameter completion>
 
 ### [Confirm-WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Confirm-WDACConfig)
 
+### [New-DenyWDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-DenyWDACConfig)
+
 <br>
 
 ## Feedback and Feature request
