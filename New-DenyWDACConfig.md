@@ -12,7 +12,9 @@ New-DenyWDACConfig [-Normal] -PolicyName <String> -ScanLocations <String[]> [-Le
 [-NoScript] [-Deployit]
 ```
 
-Creates a Deny base policy by scanning a directory. The base policy will have 2 allow all rules, meaning it can be deployed as a standalone base policy, side-by-side any other base policies.
+<br>
+
+Creates a Deny base policy by scanning a directory. The base policy will have 2 allow all rules, meaning it can be deployed as a standalone base policy, side-by-side any other Base/Supplemental policies.
 
 ### Requires 2 mandatory parameters
 
@@ -51,7 +53,9 @@ New-DenyWDACConfig [-Drivers] -PolicyName <String> -ScanLocations <String[]> [-L
 [-Fallbacks <String[]>] [-Deployit]
 ```
 
-Creates a Deny base policy by scanning a directory, this parameter uses driver objects so it's best suitable for driver files. The base policy will have 2 allow all rules, meaning it can be deployed as a standalone base policy, side-by-side any other base policies.
+<br>
+
+Creates a Deny base policy by scanning a directory, this parameter uses [DriverFile objects](https://learn.microsoft.com/en-us/powershell/module/configci/get-systemdriver) so it's best suitable for driver files. The base policy will have 2 allow all rules, meaning it can be deployed as a standalone base policy, side-by-side any other Base/Supplemental policies.
 
 ### Requires 2 mandatory parameters
 
