@@ -278,7 +278,7 @@ rg -i -F URL: | clip
 
 <br>
 
-## How to scans 2 text files for differences and pipe the difference to a third File
+## How to scan 2 text files for differences and pipe the difference to a third File
 
 ```powershell
 $File1 = "C:\Scripts\Txt1.txt" 
