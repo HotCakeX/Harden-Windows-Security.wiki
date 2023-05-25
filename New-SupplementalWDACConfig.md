@@ -1,5 +1,15 @@
 # New-SupplementalWDACConfig available parameters
 
+## Notes
+
+* **Mandatory** parameters indicate you always need to provide values for them.
+
+* **Automatic** parameters indicate that if you used [Set-CommonWDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Set-CommonWDACConfig) cmdlet to set default values for them, the module will automatically use them. This saves time and prevents repetitive tasks. However, if no value exists in User Configurations for an Automatic parameter and you didn't explicitly provide a value for that parameter either, then you will see an error asking you to provide value for it. Explicitly providing a value for an Automatic parameter in the command line overrides its default value in User Configurations, meaning the module will ignore the value of the same parameter in the User Configurations file.
+
+* **Optional** parameters indicate that they are not required and without using them the module will automatically run with the optimal settings.
+
+* Many cmdlets and parameters of the module support the PowerShell's built-in `-Debug` switch and when that switch is used, they display extra details and debugging messages on the console, showing you what's happening under the hood.
+
 <br>
 
 ## New-SupplementalWDACConfig -Normal
@@ -16,15 +26,17 @@ New-SupplementalWDACConfig [-Normal] -ScanLocation <String> -SuppPolicyName <Str
 
 Creates a normal Supplemental policy for a base policy.
 
-### Requires 3 mandatory parameters
+### 2 mandatory parameters
 
 * `-ScanLocation <String>`: The directory or drive that you want to scan for files that will be allowed to run by the Supplemental policy.
 
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy. Accepts only alphanumeric and space characters.
 
+### 1 Automatic Parameter
+
 * `-PolicyPath <String>`: Browse for the xml file of the Base policy this Supplemental policy is going to expand. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
-### Has 7 optional parameter
+### 7 optional parameter
 
 * `-Deployit`: Indicates that the module will automatically deploy the Supplemental policy after creation.
 
@@ -64,15 +76,17 @@ New-SupplementalWDACConfig [-FilePathWildCards] -WildCardPath <String> -SuppPoli
 
 Creates a Supplemental policy that allows a file path that includes one or more wildcard `*` character in it.
 
-### Requires 3 mandatory parameters
+### 2 mandatory parameters
 
 * `-WildCardPath`: A file path that includes at least one wildcard `*` character and ends with a `\`.
 
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy. Accepts only alphanumeric and space characters.
 
+### 1 Automatic parameter
+
 * `-PolicyPath`: Browse for the xml file of the Base policy this Supplemental policy is going to expand. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
-### Has 1 optional parameter
+### 1 optional parameter
 
 * `-Deployit`: Indicates that the module will automatically deploy the Supplemental policy after creation.
 
@@ -102,15 +116,17 @@ Creates a Supplemental policy based on the package name of an installed app.
 
 More information at [Microsoft Learn](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/manage-packaged-apps-with-windows-defender-application-control)
 
-### Requires 3 mandatory parameters
+### 2 mandatory parameters
 
 * `-PackageName`: Enter the [package name](https://learn.microsoft.com/en-us/powershell/module/appx/get-appxpackage) of an installed app. Supports wildcard `*` character. e.g, `*Edge*` or `"*Microsoft*"`.
 
 * `-SuppPolicyName <String>`: Add a descriptive name for the Supplemental policy. Accepts only alphanumeric and space characters.
 
+### 1 Automatic paremeter
+
 * `-PolicyPath`: Browse for the xml file of the Base policy this Supplemental policy is going to expand. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
-### Has 1 optional parameter
+### 1 optional parameter
 
 * `-Deployit`: Indicates that the module will automatically deploy the Supplemental policy after creation.
 
