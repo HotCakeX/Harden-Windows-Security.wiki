@@ -1,6 +1,6 @@
 # WDACConfig (Windows Defender Application Control) Module
 
-[**WDACConfig**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) is an advanced PowerShell module designed with the aim of automating [Application and File whitelisting in Windows](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control) using Windows Defender Application Control. [You can always find it on GitHub](https://github.com/HotCakeX/Harden-Windows-Security/tree/main/WDACConfig) and [PowerShell Gallery](https://www.powershellgallery.com/packages/WDACConfig/).
+[**WDACConfig**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) is an advanced PowerShell module designed with the aim of automating [Application and File whitelisting in Windows](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/windows-defender-application-control) using Windows Defender Application Control. [**You can always find its source code on GitHub**](https://github.com/HotCakeX/Harden-Windows-Security/tree/main/WDACConfig) and Install it from [**PowerShell Gallery**](https://www.powershellgallery.com/packages/WDACConfig/).
 
 This page is also available [on my website.](https://spynetgirl.github.io/WDACConfig%20Module/WDACConfig/)
 
@@ -77,12 +77,14 @@ WDACConfig -<Press Tab for auto parameter completion>
 ```powershell
 "Get-Command -Module WDACConfig"
 "Get-Help New-WDACConfig"
-"Get-Help New-supplementalWDACConfig"
+"Get-Help New-SupplementalWDACConfig"
 "Get-Help Remove-WDACConfig"
 "Get-Help Edit-WDACConfig"
 "Get-Help Edit-SignedWDACConfig"
 "Get-Help Deploy-SignedWDACConfig"
 "Get-Help Confirm-WDACConfig"
+"Get-Help New-DenyWDACConfig"
+"Get-Help Set-CommonWDACConfig"
 ```
 
 <br>
@@ -104,6 +106,7 @@ WDACConfig -<Press Tab for auto parameter completion>
 ### [Confirm-WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Confirm-WDACConfig)
 
 ### [New-DenyWDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-DenyWDACConfig)
+
 ### [Set-CommonWDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Set-CommonWDACConfig)
 
 <br>
