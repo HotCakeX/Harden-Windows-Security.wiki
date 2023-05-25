@@ -36,7 +36,7 @@ Creates a normal Supplemental policy for a base policy.
 
 * `-PolicyPath <String>`: Browse for the xml file of the Base policy this Supplemental policy is going to expand. Supports tab completion by showing only `.xml` files with **Base Policy** Type.
 
-### 7 optional parameter
+### 7 optional parameters
 
 * `-Deployit`: Indicates that the module will automatically deploy the Supplemental policy after creation.
 
