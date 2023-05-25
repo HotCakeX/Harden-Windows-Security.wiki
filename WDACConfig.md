@@ -14,9 +14,12 @@ This page is also available [on my website.](https://spynetgirl.github.io/WDACCo
 ## Features
 
 * Uses the [official documented methods on Microsoft websites](https://learn.microsoft.com/en-us/powershell/module/configci/) only.
+
 * Checks for new version when you run it and will update itself automatically if necessary.
   - (This can be bypassed if `-SkipVersionCheck` is used, but **not recommended**).
+
 * [Detailed change logs available in Excel online](https://1drv.ms/x/s!AtCaUNAJbbvIhuVPpPeCHSjl75OqBQ?e=qgvzEt).
+
 * Actively trying to design it with [Microsoft Security Development Lifesycle (SDL)](https://www.microsoft.com/en-us/securityengineering/sdl/) guidelines in mind.
 
 <br>
@@ -99,6 +102,7 @@ WDACConfig -<Press Tab for auto parameter completion>
 ### [Confirm-WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Confirm-WDACConfig)
 
 ### [New-DenyWDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-DenyWDACConfig)
+### [Set-CommonWDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Set-CommonWDACConfig)
 
 <br>
 
