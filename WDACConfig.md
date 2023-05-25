@@ -22,6 +22,8 @@ This page is also available [on my website.](https://spynetgirl.github.io/WDACCo
 
 * Actively trying to design it with [Microsoft Security Development Lifesycle (SDL)](https://www.microsoft.com/en-us/securityengineering/sdl/) guidelines in mind.
 
+* The module goes through Extended Validation before each update is released to make sure everything works perfectly.
+
 <br>
 
 ### VIDEO: How to Configure, Use and Setup **Unsigned** WDAC (Windows Defender Application Control) Automatically using WDACConfig PowerShell module
