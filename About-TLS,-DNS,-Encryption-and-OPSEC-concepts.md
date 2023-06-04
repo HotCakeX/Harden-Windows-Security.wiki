@@ -142,8 +142,7 @@ If you don't use a proper VPN, SNI can still reveal the domain and sub-domain of
 
 <br>
 
-![image4-11](https://github.com/HotCakeX/Harden-Windows-Security/assets/118815227/385829d7-2247-4cc9-8c33-e7383b9a8bc8)
-
+![About TLS, DNS, Encryption and OPSEC concepts](https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/images/About%20TLS%2C%20DNS%2C%20Encryption%20and%20OPSEC%20concepts.png)
 
 <br>
 
