@@ -1,5 +1,9 @@
 # About TLS, DNS, Encryption and OPSEC concepts
 
+<p align=center>
+<img width=500 src="https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/images/Bing%20AI%20generated/TLS%20DNS%20Encryption.jpg">
+</p>
+
 The contents here are for beginners, to learn the basics of TLS, encrypted connections and some preliminary OPSEC (Operational security) concepts.
 
 <br>
