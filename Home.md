@@ -34,6 +34,7 @@
 * [Overrides for Microsoft Security Baseline](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Overrides-for-Microsoft-Security-Baseline)
 * [Git GitHub Desktop and Mandatory ASLR](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Git-GitHub-Desktop-and-Mandatory-ASLR)
 * [Signed and Verified commits with GitHub desktop](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Signed-and-Verified-commits-with-GitHub-desktop)
+* [About TLS, DNS, Encryption and OPSEC concepts](https://github.com/HotCakeX/Harden-Windows-Security/wiki/About-TLS,-DNS,-Encryption-and-OPSEC-concepts)
 
 * PowerShell
   - [Basic PowerShell tricks and notes](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Basic-PowerShell-tricks-and-notes)
