@@ -188,19 +188,19 @@ This makes sense because apps that have been previously allowed to run by a poli
 
 It consists of 2 elements:
 
-This one has certificates/singers of kernel mode drivers
+This one contains the Certificates/Singers of the Kernel-mode drivers
 
 ```xml
 <SigningScenario Value="131" ID="ID_SIGNINGSCENARIO_DRIVERS_1" FriendlyName="Driver Signing Scenarios">
 ```
 
-While this has certificates/singers of user-mode binaries and files
+And this one contains the Certificates/Singers of the User-mode binaries
 
 ```xml
 <SigningScenario Value="12" ID="ID_SIGNINGSCENARIO_WINDOWS" FriendlyName="User Mode Signing Scenarios">
 ```
 
-The `Value` and `ID` of them needs to stay the same but the `FriendlyName` can be anything. We can verify this information by examining the WDAC Policy XML [published in here.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-block-rules)
+**Only** the `Value` needs to stay the same. So, for Kernel-mode drivers it should always be **131** and for User-mode binaries it should always be **12**, anything else can be customized.
 
 <br>
 
@@ -209,6 +209,14 @@ The `Value` and `ID` of them needs to stay the same but the `FriendlyName` can b
 ## Merging policies
 
 `Merge-cipolicy` cmdlet [does not include duplicates](https://learn.microsoft.com/en-us/powershell/module/configci/merge-cipolicy?view=windowsserver2022-ps#:~:text=The%20command%20does%20not%20include%20duplicates.%20For%20this%20example%2C%20we%20present%20only%20the%20first%20few%20rules.), neither duplicate rules nor rules with duplicate file hashes.
+
+<br>
+
+---
+
+## WDAC forces Allow-list architecture by nature
+
+WDAC forces Allow-list architecture by nature, not deny-list architecture. An empty deployed policy allows nothing to run and leads to system failure. This is why Microsoft recommended blocklists include 2 Allow All rules with the Deny rules, that changes the WDAC policy's nature from being an Allow-list to being a Deny-list.
 
 ---
 
@@ -238,7 +246,7 @@ If merging into an existing policy that includes an explicit allowlist, you shou
 <FileRuleRef RuleID="ID_ALLOW_A_2" />
 ```
 
-<Br>
+<br>
 
 ### Microsoft recommended driver block rules
 
