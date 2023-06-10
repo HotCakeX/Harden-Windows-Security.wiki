@@ -87,7 +87,7 @@ First, Block/Deny File rules are specified in `<FileRules>` element which is dir
 
 <br>
 
-Second, there are File Reference rules for each Deny rule that only mentions them by ID, and these are exactly the same as Allow rules because only Rule IDs are mentioned and nothing about the nature of the rule itself. These are located in:
+Second, there are File Reference rules for each Deny rule that only mentions them by ID, and these are exactly the same as Allow rules because only Rule IDs are mentioned and nothing about the nature of the rule itself. These are in:
 
 ```xml
 <SiPolicy>
@@ -115,7 +115,7 @@ Denied certificates/singers are first mentioned in `<SiPolicy` => `<Signers>` wi
 </Signer>
 ```
 
-Unlike file rules, this first part doesn't specify whether the certificate/singer has to be allowed or blocked by the WDAC policy.
+Unlike file rules, this first part doesn't specify whether the certificate/singer must be allowed or blocked by the WDAC policy.
 
 In order to specify whether a certificate/singer should be denied/allowed, the ID of each signer must be specified in the second part of the XML policy file in `<DeniedSigners>` element:
 
@@ -363,6 +363,20 @@ Starting with Windows 11 22H2, [CITool](https://learn.microsoft.com/en-us/window
 ```powershell
 Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_SIGNER_MICROSOFT_REFRESH_POLICY"
 Remove-CIPolicyRule -FilePath "DefaultWindows_Enforced.xml" -Id "ID_FILEATTRIB_REFRESH_POLICY"
+```
+
+<br>
+
+## Allowing questionable software in a WDAC policy
+
+Questionable software such as pirated software are **never** recommended to be allowed to the WDAC policy because they are tampered with. Pirated software can have signed files too, but they are modified and as a result there is a mismatch between the file hash and the hash of the file saved in their digital signature. When such a mismatch exists for signed files, Authenticode reports the mismatch, and the file can't be allowed in a WDAC policy.
+
+If you want to go through many files and see which ones have a mismatch between their file hash and signature hash, you can use the following PowerShell command:
+
+<br>
+
+```powershell
+Get-ChildItem -Recurse -Path "Path\To\a\Folder" -File | ForEach-Object {Get-AuthenticodeSignature -FilePath $_.FullName} | Where-Object {$_.Status -eq 'HashMismatch'}
 ```
 
 <br>
