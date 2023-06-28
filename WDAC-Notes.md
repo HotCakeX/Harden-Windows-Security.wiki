@@ -380,3 +380,9 @@ Get-ChildItem -Recurse -Path "Path\To\a\Folder" -File | ForEach-Object -Parallel
 ```
 
 <br>
+
+## About the concurrent deployed WDAC policies limit
+
+The limit as stated in [the official document](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies) is 32 active policies on a device at once. That is the total number of Base policies + Supplemental policies + any active system deployed policies.
+
+<br>
