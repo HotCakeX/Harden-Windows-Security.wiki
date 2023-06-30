@@ -387,7 +387,7 @@ The limit as stated in [the official document](https://learn.microsoft.com/en-us
 
 <br>
 
-## Performing system reset while Signed WDAC is deployed
+## Performing system reset while Signed WDAC policy is deployed
 
 If you've deployed a Signed WDAC policy on a system and then decide to reset it, either using local install or cloud download, it will fail during the reset process. You must remove the signed WDAC policy prior to performing the reset.
 
