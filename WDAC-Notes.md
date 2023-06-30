@@ -386,3 +386,13 @@ Get-ChildItem -Recurse -Path "Path\To\a\Folder" -File | ForEach-Object -Parallel
 The limit as stated in [the official document](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies) is 32 active policies on a device at once. That is the total number of Base policies + Supplemental policies + any active system deployed policies.
 
 <br>
+
+## Performing system reset while Signed WDAC is deployed
+
+If you've deployed a Signed WDAC policy on a system and then decide to reset it, either using local install or cloud download, it will fail during the reset process. You must remove the signed WDAC policy prior to performing the reset.
+
+Unsigned WDAC policies don't have this behavior. Since they are not cryptographically signed and not tampered proofed, they will be removed during the reset process and after reset the system will not have the WDAC policy.
+
+This behavior is true for [Lightly managed](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices), [Allow Microsoft](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-policy-for-Fully-managed-device---Variant-3) and [Default Windows](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-policy-for-Fully-managed-device---Variant-4) WDAC policy types.
+
+<br>
