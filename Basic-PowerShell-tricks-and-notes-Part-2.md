@@ -2,17 +2,17 @@
 
 This page is part 2 of the **Basic PowerShell tricks and notes** series. You can find the [part 1 here.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Basic-PowerShell-tricks-and-notes)
 
-Designed for beginners and newcomers to PowerShell who want to quickly learn the essential basics, the most frequently used syntaxes, elements and and tricks. It should help you jump start your journey as a PowerShell user.
+Designed for beginners and newcomers to PowerShell who want to quickly learn the essential basics, the most frequently used syntaxes, elements and tricks. It should help you jump start your journey as a PowerShell user.
 
 The main source for learning PowerShell is Microsoft Learn websites. There are extensive and complete guides about each command/cmdlet with examples.
 
 [PowerShell core at Microsoft Learn](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/?view=powershell-7.4)
 
-**Also Use Bing Chat for your PowerShell questions. The AI is fantastic at creating code and explaning everything.**
+**Also Use Bing Chat for your PowerShell questions. The AI is fantastic at creating code and explaining everything.**
 
 <br>
 
-## View all  Predictive IntelliSense suggestions based on past history
+## View all Predictive IntelliSense suggestions based on past history
 
 Press F2 to see the complete list of the Predictive IntelliSense suggestions as you type on the PowerShell console.
 
@@ -20,7 +20,7 @@ Press F2 to see the complete list of the Predictive IntelliSense suggestions as 
 
 <br>
 
-## Where is the PowerShell command history stored ?
+## Where is the PowerShell command history stored?
 
 In this directory
 
@@ -66,19 +66,19 @@ Get-ChildItem -Path C:\Windows\system32\* -Include *.msc, *.cpl | Sort-Object -P
 
 <br>
 
-## How to mount the EFI system partition ?
+## How to mount the EFI system partition?
 
 ```powershell
 mountvol u: /s
 ```
 
-This isn't a native PowerShell cmdlet, it uses [mounvol cli.](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mountvol)
+This isn't a native PowerShell cmdlet, it uses [mountvol CLI.](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/mountvol)
 
 With that command you can mount the EFI partition and assign the letter `U` to it, it will appear in This PC. You can browse it in PowerShell as admin.
 
 <br>
 
-## How to check if a file is in use in PowerShell ?
+## How to check if a file is in use in PowerShell?
 
 Here is an example function that tries to rename files given to it with the same names and if it was successful, it will consider that file not in use.
 
@@ -97,10 +97,10 @@ function IsFileAccessible {
 }
 ```
 
-You can use it like this
+You can use it like this:
 
 ```powershell
-(Get-ChildItem -Path 'C:\Program Files\Windows Defender' -Filter '*.exe*' ).FullName | ForEach-Object { IsFileAccessible -FullFileName $_ }
+(Get-ChildItem -Path 'C:\Program Files\Windows Defender' -Filter '*.exe*').FullName | ForEach-Object { IsFileAccessible -FullFileName $_ }
 ```
 
 <br>
@@ -131,7 +131,7 @@ In PowerShell, or for programming languages in general, 0 = success, 1 or anythi
 
 <br>
 
-## How to get the names and AppIDs of installed apps of the current user in PowerShell ?
+## How to get the names and AppIDs of installed apps of the current user in PowerShell?
 
 ```powershell
 Get-StartApps
@@ -165,13 +165,13 @@ $log.IsEnabled=$true
 $log.SaveChanges() 
 ```
 
-We can confirm the change by running this command
+We can confirm the change by running this command:
 
 ```powershell
 Get-WinEvent -ListLog Microsoft-Windows-DNS-Client/Operational | Format-List *
 ```
 
-Using the same method we can configure many other options of the log file, just take a look at the EventLogConfiguration Class for a list of configurable properties.
+Using the same method we can configure many other options of the log file, just take a look at the `EventLogConfiguration` Class for a list of configurable properties.
 
 <br>
 
