@@ -5,7 +5,6 @@ The same Git executables are bundled with GitHub desktop app. In order to use Gi
 You can use this PowerShell command to automatically add all Git executables bundled with GitHub desktop, to the exclusion for Mandatory ASLR
 
 ```powershell
-Get-ChildItem -Recurse -Path "C:\Users\UserName\AppData\Local\GitHubDesktop\*\resources\app\git\*.exe" | %{ Set-ProcessMitigation -Name $_.Name -Disable ForceRelocateImages } 
+Get-ChildItem -Recurse -Path "C:\Users\$env:username\AppData\Local\GitHubDesktop\*\resources\app\git\*.exe" | %{ Set-ProcessMitigation -Name $_.Name -Disable ForceRelocateImages }
 ```
 
-Replace `UserName` with your own username
