@@ -1,0 +1,180 @@
+# WDAC policy for BYOVD Kernel mode only protection
+
+This scenario involves removing the trust to any Kernel mode driver, whether they are vulnerable or not. It does not affect User-mode binaries or drivers.
+
+Any 3rd party and hardware kernel drivers need to be explicitly allowed. This scenario protects against all BYOVD scenarios.
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
+## How to make this policy
+
+We take the Default Windows example policy from `C:\Windows\schemas\CodeIntegrity\ExamplePolicies` and remove the following items from it:
+
+### From the EKUs section
+
+* `ID_EKU_WHQL` which is for [WHQL (Windows Hardware Quality Labs)](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/whql-release-signature), it allows 3rd party drivers that have WHQL certification to run, but since we are making a strict Kernel-mode WDAC policy, we want to handpick which Kernel mode drivers get to run on the system.
+
+* `"ID_EKU_RT_EXT"` belongs to Windows Runtime, Usermode only.
+
+* `"ID_EKU_STORE"` for Microsoft Store apps, Usermode only.
+
+* `"ID_EKU_DCODEGEN"` for .NET hardening [Dynamic Code Security](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-dynamic-code-security), user mode only, the linked document mentions it's Usermode too.
+
+* `"ID_EKU_AM"` Usermode only.
+
+  * `<EKU ID="ID_EKU_AM" FriendlyName="AntiMalware EKU -1.3.6.1.4.1.311.76.11.1 " Value="010a2b0601040182374c0b01" />`
+
+  * EKU (Enhanced Key Usage) is a field in a digital certificate that specifies the purposes for which the certificate can be used.
+
+  * The FriendlyName attribute of the EKU is a human-readable name that describes the purpose of the certificate. The FriendlyName also includes the Object Identifier (OID) of the certificate, which is a numeric code that identifies who issued the certificate and what it is for. The OID follows a hierarchical structure, where each dot-separated number represents a level of authority or category.
+
+  * The Value attribute of the EKU, `010a2b0601040182374c0b01` is a hexadecimal representation of the OID, which is used by WDAC to validate the certificate. The Value must match the OID exactly, otherwise WDAC will not trust the certificate. It corresponds to the AntiMalware EKU certificate, which has an OID of `1.3.6.1.4.1.311.76.11.1`.
+
+  * This certificate is used to verify files that are signed by an antimalware vendor whose product is using Protected Process Light (PPL). The AntiMalware EKU does not apply to kernel mode drivers, only to user mode processes that are signed by an antimalware vendor.
+
+```xml
+<EKU ID="ID_EKU_WHQL" Value="010A2B0601040182370A0305" />
+<EKU ID="ID_EKU_RT_EXT" Value="010a2b0601040182370a0315" />
+<EKU ID="ID_EKU_STORE" FriendlyName="Windows Store EKU - 1.3.6.1.4.1.311.76.3.1 Windows Store" Value="010a2b0601040182374c0301" />
+<EKU ID="ID_EKU_DCODEGEN" FriendlyName="Dynamic Code Generation EKU - 1.3.6.1.4.1.311.76.5.1" Value="010A2B0601040182374C0501" />
+<EKU ID="ID_EKU_AM" FriendlyName="AntiMalware EKU -1.3.6.1.4.1.311.76.11.1 " Value="010a2b0601040182374c0b01" />
+```
+
+<br>
+
+### From the FileRules section
+
+User Mode Refresh policy program
+
+```xml
+<FileAttrib ID="ID_FILEATTRIB_REFRESH_POLICY" FriendlyName="RefreshPolicy.exe FileAttribute" FileName="RefreshPolicy.exe" MinimumFileVersion="10.0.19042.0" />
+```
+
+<br>
+
+### From the Signers section
+
+* Any Signer with `_USER` in its ID indicating that it only applies to User Mode binaries/drivers
+
+* The following WHQL related Signers
+
+  * These are the certificates that Microsoft uses to sign 3rd party OEM drivers
+
+  * They are actually 1 certificate but in 3 different Hashing algorithms
+
+```xml
+<Signer ID="ID_SIGNER_WHQL_SHA2" Name="Microsoft Product Root 2010 WHQL EKU">
+  <CertRoot Type="Wellknown" Value="06" />
+  <CertEKU ID="ID_EKU_WHQL" />
+</Signer>
+<Signer ID="ID_SIGNER_WHQL_SHA1" Name="Microsoft Product Root WHQL EKU SHA1">
+  <CertRoot Type="Wellknown" Value="05" />
+  <CertEKU ID="ID_EKU_WHQL" />
+</Signer>
+<Signer ID="ID_SIGNER_WHQL_MD5" Name="Microsoft Product Root WHQL EKU MD5">
+  <CertRoot Type="Wellknown" Value="04" />
+  <CertEKU ID="ID_EKU_WHQL" />
+</Signer>
+```
+
+<br>
+
+* And this Signer which allows WHQL for insider builds
+
+```xml
+<Signer ID="ID_SIGNER_WHQL_FLIGHT_SHA2" Name="Microsoft Flighting Root 2014 WHQL EKU">
+  <CertRoot Type="Wellknown" Value="0E" />
+  <CertEKU ID="ID_EKU_WHQL" />
+</Signer>
+```
+
+<br>
+
+* Test Signer, for when [Driver signing test](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/the-testsigning-boot-configuration-option) is used, `Bcdedit.exe -set TESTSIGNING ON`
+
+```xml
+<Signer ID="ID_SIGNER_TEST2010" Name="MincryptKnownRootMicrosoftTestRoot2010">
+<CertRoot Type="Wellknown" Value="0A" />
+</Signer>
+```
+
+<br>
+
+### From the SigningScenarios section
+
+#### In the Kernel Mode Signing Scenario block
+
+* Responsible for WHQL Signers we removed above
+
+```xml
+<AllowedSigner SignerId="ID_SIGNER_WHQL_SHA2" />
+<AllowedSigner SignerId="ID_SIGNER_WHQL_SHA1" />
+<AllowedSigner SignerId="ID_SIGNER_WHQL_MD5" />
+```
+
+<br>
+
+* Responsible for insider builds WHQL signers
+
+```xml
+<AllowedSigner SignerId="ID_SIGNER_WHQL_FLIGHT_SHA2" />
+```
+
+<br>
+
+* Responsible for Test Signer we removed above
+
+```xml
+<AllowedSigner SignerId="ID_SIGNER_TEST2010" />
+```
+
+<br>
+
+#### In the User Mode Signing Scenario block
+
+This entire block should be removed
+
+```xml
+<!--User Mode Signing Scenario-->
+<SigningScenario Value="12" ID="ID_SIGNINGSCENARIO_UMCI" FriendlyName="User Mode Signing Scenario">
+  <ProductSigners>
+    <AllowedSigners>
+      <AllowedSigner SignerId="ID_SIGNER_WINDOWS_PRODUCTION_USER" />
+      <AllowedSigner SignerId="ID_SIGNER_ELAM_PRODUCTION_USER" />
+      <AllowedSigner SignerId="ID_SIGNER_HAL_PRODUCTION_USER" />
+      <AllowedSigner SignerId="ID_SIGNER_WHQL_SHA2_USER" />
+      <AllowedSigner SignerId="ID_SIGNER_WHQL_SHA1_USER" />
+      <AllowedSigner SignerId="ID_SIGNER_WHQL_MD5_USER" />
+      <AllowedSigner SignerId="ID_SIGNER_WINDOWS_FLIGHT_ROOT_USER" />
+      <AllowedSigner SignerId="ID_SIGNER_ELAM_FLIGHT_USER" />
+      <AllowedSigner SignerId="ID_SIGNER_HAL_FLIGHT_USER" />
+      <AllowedSigner SignerId="ID_SIGNER_WHQL_FLIGHT_SHA2_USER" />
+      <AllowedSigner SignerId="ID_SIGNER_STORE" />
+      <AllowedSigner SignerId="ID_SIGNER_STORE_FLIGHT_ROOT" />
+      <AllowedSigner SignerId="ID_SIGNER_RT_PRODUCTION" />
+      <AllowedSigner SignerId="ID_SIGNER_DRM" />
+      <AllowedSigner SignerId="ID_SIGNER_DCODEGEN" />
+      <AllowedSigner SignerId="ID_SIGNER_AM" />
+      <AllowedSigner SignerId="ID_SIGNER_RT_FLIGHT" />
+      <AllowedSigner SignerId="ID_SIGNER_RT_STANDARD" />
+      <AllowedSigner SignerId="ID_SIGNER_MICROSOFT_REFRESH_POLICY" />
+      <!-- Test signer is trusted by ConfigCI, however, it will not be trusted by CI unless testsigning BCD is set -->
+      <AllowedSigner SignerId="ID_SIGNER_TEST2010_USER" />
+    </AllowedSigners>
+  </ProductSigners>
+</SigningScenario>
+```
+
+<br>
+
+### Flight root signers
+
+They can also be removed if you don't intend to use Windows insider builds. They all have `flight` or `_flight` in their ID.
+
+When removing them, also use the [4 Disabled:Flight Signing policy rule option.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create)
+
+<br>
