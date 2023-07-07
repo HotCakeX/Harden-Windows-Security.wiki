@@ -2,7 +2,9 @@
 
 This scenario involves removing the trust to any Kernel mode driver, whether they are vulnerable or not. It does not affect User-mode binaries or drivers.
 
-Any 3rd party and hardware kernel drivers need to be explicitly allowed. This scenario protects against all BYOVD scenarios.
+Any 3rd party software or hardware Kernel mode driver needs to be explicitly allowed. This scenario protects against all **BYOVD** scenarios and much more.
+
+Drivers can access the Kernel which is the core of the operating system. Microsoft requires all drivers to be digitally signed. BYOVD (Bring Your Own Vulnerable Driver) scenario involves using one of the digitally signed drivers that has a security hole to gain direct access to the core of the OS. **This attack vector applies to all OSes, not just Windows.**
 
 <br>
 
@@ -10,7 +12,37 @@ Any 3rd party and hardware kernel drivers need to be explicitly allowed. This sc
 
 <br>
 
-## How to make this policy
+## There are 3 types of Kernel mode drivers that can run on Windows
+
+### Regular drivers
+
+A regular signed driver is a driver that has been digitally signed by the developer using a software publisher certificate (SPC) issued by a Microsoft approved Certificate Authority (CA).
+
+These are regular signed Kernel mode drivers from 3rd parties that shouldn't be trusted by default in a secure and high-risk environment.
+
+### WHQL drivers
+
+A WHQL driver is a driver that has been tested and certified by Microsoft's Windows Hardware Quality Labs (WHQL). A WHQL driver has passed Microsoft's compatibility tests and can be distributed through Windows Update or other Microsoft-supported channels, while a regular signed driver may not have passed those tests and may not be eligible. A WHQL driver is also signed by Microsoft, but with a different certificate than a regular signed driver.
+
+WHQL drivers have a slightly higher security bar than regular Kernel mode drivers. Any driver updates are required to pass the WHQL testing too.
+
+### EV Signed Drivers
+
+EV signed kernel mode drivers are drivers that have been signed with an extended validation (EV) code signing certificate issued by a trusted certificate authority (CA).
+
+EV certificates cost more than regular code signing certificates, they require to be on an HSM (to ensure the private key is stored properly) and CAs issuing them only validate that the company of the person requesting them exists. Anyone can get EV certificate as long as they have a HSM and a company, which is not hard to come by, costs about ~100$ to set up in the US as a resident.
+
+Sometimes the issuing CA also needs you to send in your driver's license and a picture of you holding it, but things like extended background checks, criminal history check, nationality check, or [the proper checks explained in here](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod#background-screening) are not performed.
+
+
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
+## How to make a strict Kernel mode WDAC policy
 
 We take the Default Windows example policy from `C:\Windows\schemas\CodeIntegrity\ExamplePolicies` and remove the following items from it:
 
@@ -59,6 +91,27 @@ User Mode Refresh policy program
 ### From the Signers section
 
 * Any Signer with `_USER` in its ID indicating that it only applies to User Mode binaries/drivers
+
+<br>
+
+* Any Signer with `_RT` in its ID indicating that it belongs to Windows Runtime, which is User mode only.
+
+```xml
+<Signer ID="ID_SIGNER_RT_PRODUCTION" Name="Microsoft Product Root 2010 RT EKU">
+    <CertRoot Type="Wellknown" Value="06" />
+    <CertEKU ID="ID_EKU_RT_EXT" />
+</Signer>
+<Signer ID="ID_SIGNER_RT_FLIGHT" Name="Microsoft Flighting Root 2014 RT EKU">
+    <CertRoot Type="Wellknown" Value="0E" />
+    <CertEKU ID="ID_EKU_RT_EXT" />
+</Signer>
+<Signer ID="ID_SIGNER_RT_STANDARD" Name="Microsoft Standard Root 2011 RT EKU">
+    <CertRoot Type="Wellknown" Value="07" />
+    <CertEKU ID="ID_EKU_RT_EXT" />
+</Signer>
+```
+
+<br>
 
 * The following WHQL related Signers
 
@@ -171,7 +224,7 @@ This entire block should be removed
 
 <br>
 
-### Flight root signers
+### Flight root signers - Optional
 
 They can also be removed if you don't intend to use Windows insider builds. They all have `flight` or `_flight` in their ID.
 
