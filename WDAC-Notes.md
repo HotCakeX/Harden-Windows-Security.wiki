@@ -437,7 +437,7 @@ Normally, `.cip` files would have to have the same name as the GUID of the xml f
 
 ## Policies with Required:EV Signers rule option
 
-If a base policy has rule option number 8, Required:EV Signers, it will require all kernel-mode drivers to have EV signer certificates. You cannot bypass this requirement with a Supplemental policy, you cannot allowlist non-EV signed files in any way. **Non-EV signed files will be blocked even if the base policy is in Audit mode.**
+If a base policy has rule option number 8, Required:EV Signers, it will require all kernel-mode drivers to have EV signer certificates. You cannot bypass this requirement with a Supplemental policy, you cannot allowlist non-EV signed files in any way. **Non-EV signed files will be blocked even if the base policy is in Audit mode.** This is true for any type of base policy such as Default Windows, Allow Microsoft, Strict Kernel mode etc.
 
 <br>
 
@@ -481,6 +481,21 @@ Merge-CIPolicy .\Policy.xml -OutputFilePath .\Policy1.xml
 ```
 
 It essentially merges a policy with itself, adding `_0` to each ID and SingerID of the xml nodes which is easily removable using WDACConfig module, **although it's not necessary to remove them at all, they are perfectly fine.**
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
+## -Audit parameter of the ConfigCI cmdlets
+
+When you use `-Audit` parameter of ConfigCI cmdlets such as [Get-SystemDriver](https://learn.microsoft.com/en-us/powershell/module/configci/get-systemdriver) and [New-CIPolicy](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy), these 2 event logs are scanned
+
+1. AppLocker – MSI and Script event log
+2. CodeIntegrity - Operational
+
+[**Explained more in here**](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/event-id-explanations)
 
 <br>
 
