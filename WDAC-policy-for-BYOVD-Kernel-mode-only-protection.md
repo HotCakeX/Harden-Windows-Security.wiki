@@ -78,6 +78,20 @@ We take the Default Windows example policy from `C:\Windows\schemas\CodeIntegrit
 
 <br>
 
+<br>
+
+For our strict Kernel-mode-only WDAC policy, only the following EKUs are necessary
+
+```xml
+<EKUs>
+    <EKU ID="ID_EKU_WINDOWS" Value="010A2B0601040182370A0306" FriendlyName="" />
+    <EKU ID="ID_EKU_ELAM" Value="010A2B0601040182373D0401" FriendlyName="" />
+    <EKU ID="ID_EKU_HAL_EXT" Value="010a2b0601040182373d0501" FriendlyName="" />
+</EKUs>
+```
+
+<br>
+
 ### From the FileRules section
 
 User Mode Refresh policy program
