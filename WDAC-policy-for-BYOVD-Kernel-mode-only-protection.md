@@ -189,7 +189,7 @@ User Mode Refresh policy program
 
 #### In the User Mode Signing Scenario block
 
-This entire block should be removed
+This entire block should be replaced
 
 ```xml
 <!--User Mode Signing Scenario-->
@@ -222,6 +222,14 @@ This entire block should be removed
 </SigningScenario>
 ```
 
+With
+
+```xml
+<SigningScenario Value="12" ID="ID_SIGNINGSCENARIO_UMCI" FriendlyName="User Mode Signing Scenario">
+  <ProductSigners />
+</SigningScenario>
+```
+
 <br>
 
 ### Flight root signers - Optional
@@ -229,5 +237,15 @@ This entire block should be removed
 They can also be removed if you don't intend to use Windows insider builds. They all have `flight` or `_flight` in their ID.
 
 When removing them, also use the [4 Disabled:Flight Signing policy rule option.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/select-types-of-rules-to-create)
+
+<br>
+
+### From CiSigners
+
+Remove this item which is for Windows Store EKU
+
+```xml
+<CiSigner SignerId="ID_SIGNER_STORE" />
+```
 
 <br>
