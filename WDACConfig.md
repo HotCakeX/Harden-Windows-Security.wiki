@@ -109,6 +109,8 @@ WDACConfig -<Press Tab for auto parameter completion>
 
 ### [Set-CommonWDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Set-CommonWDACConfig)
 
+### [New-KernelModeWDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New%E2%80%90KernelModeWDACConfig)
+
 <br>
 
 ## Feedback and Feature request
