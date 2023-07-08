@@ -203,7 +203,7 @@ User Mode Refresh policy program
 
 #### In the User Mode Signing Scenario block
 
-This entire block should be replaced
+This entire block should either be removed
 
 ```xml
 <!--User Mode Signing Scenario-->
@@ -236,7 +236,7 @@ This entire block should be replaced
 </SigningScenario>
 ```
 
-With
+Or replaced with
 
 ```xml
 <SigningScenario Value="12" ID="ID_SIGNINGSCENARIO_UMCI" FriendlyName="User Mode Signing Scenario">
