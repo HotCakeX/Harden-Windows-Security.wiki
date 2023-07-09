@@ -47,15 +47,15 @@ If correct and valid values for the missing parameters exist in User Configurati
 
 ### 7 optional parameters
 
-* `-SignedPolicyPath <String>`: Path to the xml file of a Signed policy.
+* `-SignedPolicyPath <String>`: Path to the xml file of a Signed policy. Supports tab completion by showing only the base policies in the current working directory.
 
-* `-UnSignedPolicyPath <String>`: Path to the xml file of an Unsigned policy.
+* `-UnSignedPolicyPath <String>`: Path to the xml file of an Unsigned policy. Supports tab completion by showing only the base policies in the current working directory.
 
-* `-SignToolPath`: Path to the SignTool executable.
+* `-SignToolPath`: Path to the SignTool executable. Supports tab completion by opening a file picker dialog GUI to help you select your `.exe` SignTool executable easily.
 
-* `-CertCN`: Common Name of an installed certificate.
+* `-CertCN`: Common Name of an installed certificate. Supports argument completion so you don't have to manually enter the Certificate's CN, just make sure the certificate is installed in the personal store of the user certificates, then press TAB to auto complete the name. You can however enter it manually if you want to.
 
-* `-CertPath`: Path to a certificate `.cer` file.
+* `-CertPath`: Path to a certificate `.cer` file. Support tab completion by opening a file picker dialog GUI to help you select your `.cer` certificate file easily.
 
 * `-DeleteUserConfig`: Deletes the `.WDACConfig` folder in User directory and everything in it.
 
