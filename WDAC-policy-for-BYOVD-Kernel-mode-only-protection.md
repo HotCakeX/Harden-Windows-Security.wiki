@@ -291,11 +291,15 @@ Then I deploy Strict Kernel-mode WDAC policy, which also only applies to Kernel-
 
 Now the Allow all rules that exist in the first policy are neutralized. [Only applications allowed by both policies run without generating block events.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies), so since the same allow all rules do not exist in our Strict Kernel-mode base policy, they no longer apply.
 
+<br>
+
 ## What about User-mode binaries?
 
 So far we've only been doing Kernel-mode administration. We can use User-mode WDAC policies as well.
 
 After using those 2 Kernel-mode policies, I deploy a 3rd policy which is going to authorize and validate User-mode binaries too. I choose the [Lightly managed WDAC policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices) that utilizes [ISG (Intelligent Security Graph)](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph). This policy applies to both Kernel and User modes, but since we already know the logic and learned that only applications allowed by all base policies are allowed to run, we're confident that our Strict Kernel-mode base policy is the only one in charge of authorizing and validating Kernel-mode files/drivers. Our User-mode WDAC policy that utilizes ISG validates User-mode binaries only.
+
+<br>
 
 ### A rule of thumb
 
@@ -303,8 +307,15 @@ The strictest policy wins the race in multiple base policy deployments, which in
 
 So only the policy that has the least allow listings in common with all other policies takes priority.
 
+<br>
+
 ### Supplemental policy
 
 Each of the deployed policies (except for the automatically deployed block rules by HVCI) support having supplemental policies. So, whenever you feel the need to allow additional files that are Kernel-mode drivers or User-mode binaries blocked by ISG, you can add a Supplemental policy for them.
 
 <br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
