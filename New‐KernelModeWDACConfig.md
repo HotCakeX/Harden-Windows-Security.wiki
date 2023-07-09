@@ -12,6 +12,18 @@
 
 <br>
 
+### During the PrepModes, [the following event log categories](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/event-id-explanations) are cleared
+
+* Applications and Services logs – Microsoft – Windows – CodeIntegrity – Operational includes events about Application Control policy activation and the control of executables, dlls, and drivers.
+
+* Applications and Services logs – Microsoft – Windows – AppLocker – MSI and Script includes events about the control of MSI installers, scripts, and COM objects.
+
+This behavior is required so that the audit phase will have the correct logs to scan and add to the base policy for allow listing. This behavior can be changed/improved in a future module update.
+
+Before the audit mode phase, make sure you trust all the files and programs installed on your system, otherwise you risk allow listing vulnerable or malicious drivers in your policy.
+
+<br>
+
 ## New-KernelModeWDACConfig -Default
 
 ![image](https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/images/Wiki%20APNGs/New-KernelModeWDACConfig%20-Default%20-PrepMode.apng)
@@ -29,6 +41,8 @@ This cmdlet creates a Kernel-mode WDAC policy based on the Default Windows examp
 The default parameter indicates that the Strict Kernel-mode WDAC policy will be deployed with flight root certificates, allowing you to use insider builds of the OS.
 
 First you need to use the **PrepMode** parameter to deploy the base policy in Audit mode, then restart your system, after restart event logs are generated for Kernel-mode drivers that are running but would otherwise get blocked if the policy was not deployed in Audit mode.
+
+<br>
 
 Now you need to use the **AuditAndEnforce** parameter to create the final base policy. This parameter will scan the event logs, create a supplemental policy for the drivers detected in event logs, merge the supplemental policy with the Strict Kernel-mode base policy and deploy it as a single base policy.
 
