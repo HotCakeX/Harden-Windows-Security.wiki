@@ -12,7 +12,7 @@ As you will see below, people who are requesting and acquiring code signing cert
 
 * Do not waste your time playing cat and mouse with threat actors.
 
-* Do not use blacklisting for highly secure workstations, sensitive environments and such, it's ineffective and insecure.
+* Do not use blacklisting for highly secure workstations, sensitive environments and such; it’s ineffective and insecure for a high security level.
 
 * Whitelisting is the proper answer. This entire document and others in this repository, are exactly for this purpose.
 
