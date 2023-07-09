@@ -16,6 +16,18 @@ As you will see below, people who are requesting and acquiring code signing cert
 
 * Whitelisting is the proper answer. This entire document and others in this repository, are exactly for this purpose.
 
+<br> 
+
+<p align="center">
+<b>YOUTUBE VIDEO: How to easily protect against BYOVD attack scenarios with WDAC policy in Windows</b><br><br>
+  <a href="https://www.youtube.com/watch?v=SQCo9l2P7uw">
+    <img src="https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/images/YouTubeLogoBYOVD.png" width="700"
+         alt="YOUTUBE VIDEO: How to easily protect against BYOVD attack scenarios with WDAC policy in Windows - Windows Defender">
+  </a>
+  </p>
+
+<br>
+
 <br>
 
 <img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
