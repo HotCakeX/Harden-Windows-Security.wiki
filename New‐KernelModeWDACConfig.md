@@ -92,7 +92,7 @@ Edit-WDACConfig -AllowNewAppsAuditEvents -SuppPolicyName "Kernel mode drivers fo
 
 <br>
 
-### 3 optional parameter
+### 4 optional parameter
 
 * `-PrepMode`: Deploys the Strict Kernel-mode WDAC policy in Audit mode, preparing the system for an Audit.
 
