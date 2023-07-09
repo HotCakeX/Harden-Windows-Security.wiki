@@ -21,3 +21,5 @@ Get-ChildItem -Recurse -Path "C:\Users\$env:username\AppData\Local\GitHubDesktop
 ```powershell
 Get-ChildItem -Recurse -Path "C:\Program Files\Git\*.exe" | %{ Set-ProcessMitigation -Name $_.Name -Disable ForceRelocateImages }
 ```
+
+<br>
