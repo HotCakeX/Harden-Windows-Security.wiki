@@ -6,6 +6,16 @@ Any 3rd party software or hardware Kernel mode driver needs to be explicitly all
 
 Drivers can access the Kernel which is the core of the operating system. Microsoft requires all drivers to be digitally signed. BYOVD (Bring Your Own Vulnerable Driver) scenario involves using one of the digitally signed drivers that has a security hole to gain direct access to the core of the OS. **This attack vector applies to all OSes, not just Windows.**
 
+As you will see below, people who are requesting and acquiring code signing certificates, even for Extended Validation certificates, aren't being [properly verified](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod#background-screening).
+
+* Kernel is the key to your kingdom.
+
+* Do not waste your time playing cat and mouse with threat actors.
+
+* Do not use blacklisting for highly secure workstations, sensitive environments and such, it's ineffective and insecure.
+
+* Whitelisting is the proper answer. This entire document and others in this repository, are exactly for this purpose.
+
 <br>
 
 <img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
@@ -33,7 +43,6 @@ EV signed kernel mode drivers are drivers that have been signed with an extended
 EV certificates cost more than regular code signing certificates, they require to be on an HSM (to ensure the private key is stored properly) and CAs issuing them only validate that the company of the person requesting them exists. Anyone can get EV certificate as long as they have a HSM and a company, which is not hard to come by, costs about ~100$ to set up in the US as a resident.
 
 Sometimes the issuing CA also needs you to send in your driver's license and a picture of you holding it, but things like extended background checks, criminal history check, nationality check, or [the proper checks explained in here](https://learn.microsoft.com/en-us/office365/servicedescriptions/office-365-platform-service-description/office-365-us-government/gcc-high-and-dod#background-screening) are not performed.
-
 
 
 <br>
@@ -261,5 +270,41 @@ Remove this item which is for Windows Store EKU
 ```xml
 <CiSigner SignerId="ID_SIGNER_STORE" />
 ```
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
+## How to use and automate this entire process
+
+**Use the [WDACConfig module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New%E2%80%90KernelModeWDACConfig)** to automatically Audit and deploy the Strict Kernel-mode WDAC policies.
+
+As mentioned earlier, this policy only enforces and applies to Kernel-mode drivers, so your non-Kernel mode files are unaffected. Keep in mind that Kernel-mode does not mean programs that require Administrator privileges, those 2 categories are completely different. Also, not all drivers are Kernel mode, [**there are user-mode drivers too.**](https://learn.microsoft.com/en-us/windows-hardware/drivers/gettingstarted/user-mode-and-kernel-mode)
+
+This strict Kernel mode policy can be perfectly deployed side by side any other WDAC policy.
+
+For instance, since HVCI is turned on by default on my system, the [Microsoft Recommended driver block rules](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules) is automatically deployed and it's only Kernel mode. It has 2 allow all rules, making it primarily a block-list policy.
+
+Then I deploy Strict Kernel-mode WDAC policy, which also only applies to Kernel-mode drivers. It doesn't have allow all rules of course, instead it allows Windows components that are required for Windows to function properly to run and then will let you hand pick any 3rd party Kernel-mode drivers and easily allow them in your policy.
+
+Now the Allow all rules that exist in the first policy are neutralized. [Only applications allowed by both policies run without generating block events.](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/deploy-multiple-windows-defender-application-control-policies), so since the same allow all rules do not exist in our Strict Kernel-mode base policy, they no longer apply.
+
+## What about User-mode binaries?
+
+So far we've only been doing Kernel-mode administration. We can use User-mode WDAC policies as well.
+
+After using those 2 Kernel-mode policies, I deploy a 3rd policy which is going to authorize and validate User-mode binaries too. I choose the [Lightly managed WDAC policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-for-Lightly-Managed-Devices) that utilizes [ISG (Intelligent Security Graph)](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/use-windows-defender-application-control-with-intelligent-security-graph). This policy applies to both Kernel and User modes, but since we already know the logic and learned that only applications allowed by all base policies are allowed to run, we're confident that our Strict Kernel-mode base policy is the only one in charge of authorizing and validating Kernel-mode files/drivers. Our User-mode WDAC policy that utilizes ISG validates User-mode binaries only.
+
+### A rule of thumb
+
+The strictest policy wins the race in multiple base policy deployments, which in this case is the Strict Kernel-Mode policy. Even though ISG policy which uses Allow Microsoft rules and allows all the WHQL signed drivers, they still won't be able to run unless the Kernel-Mode policy authorizes them, because for a Kernel driver to be allowed to run in this scenario, all base policies must allow it.
+
+So only the policy that has the least allow listings in common with all other policies takes priority.
+
+### Supplemental policy
+
+Each of the deployed policies (except for the automatically deployed block rules by HVCI) support having supplemental policies. So, whenever you feel the need to allow additional files that are Kernel-mode drivers or User-mode binaries blocked by ISG, you can add a Supplemental policy for them.
 
 <br>
