@@ -85,6 +85,7 @@ WDACConfig -<Press Tab for auto parameter completion>
 "Get-Help Confirm-WDACConfig"
 "Get-Help New-DenyWDACConfig"
 "Get-Help Set-CommonWDACConfig"
+"Get-Help New-KernelModeWDACConfig"
 ```
 
 <br>
