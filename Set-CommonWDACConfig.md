@@ -16,7 +16,8 @@
 
 ```powershell
 Set-CommonWDACConfig [[-SignedPolicyPath] <string>] [[-UnsignedPolicyPath] <string>] [[-SignToolPath] <string>]
-[[-CertCN] <string>] [[-CertPath] <string>] [-DeleteUserConfig] [-Open]
+[[-CertCN] <string>] [[-StrictKernelPolicyGUID] <guid>] [[-StrictKernelNoFlightRootsPolicyGUID] <guid>]
+[[-CertPath] <string>] [-DeleteUserConfig] 
 ```
 
 <br>
@@ -45,7 +46,7 @@ If correct and valid values for the missing parameters exist in User Configurati
 
 <br>
 
-### 7 optional parameters
+### 8 optional parameters
 
 * `-SignedPolicyPath <String>`: Path to the xml file of a Signed policy. Supports tab completion by showing only the base policies in the current working directory.
 
@@ -59,6 +60,8 @@ If correct and valid values for the missing parameters exist in User Configurati
 
 * `-DeleteUserConfig`: Deletes the `.WDACConfig` folder in User directory and everything in it.
 
-* `-Open`: Opens the Configuration Json file with the default viewer.
+* `-StrictKernelPolicyGUID`: GUID of the Strict Kernel mode policy (Mainly used Internally by the module)
+
+* `-StrictKernelNoFlightRootsPolicyGUID`:  GUID of the Strict Kernel no Flights root mode policy (Mainly used Internally by the module)
 
 <br>
