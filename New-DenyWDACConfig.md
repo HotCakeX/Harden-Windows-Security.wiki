@@ -82,3 +82,27 @@ Creates a Deny base policy by scanning a directory, this parameter uses [DriverF
 * `-Fallbacks <String[]>`: Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) for scanning of the specified directory path. If no fallbacks is specified the default, which is set to ***Hash*** in this module, will be used.
 
 <br>
+
+***
+
+<br>
+
+## New-DenyWDACConfig -InstalledAppXPackages
+
+```powershell
+New-DenyWDACConfig [-InstalledAppXPackages] -PackageName <String> -PolicyName <String> [-Deployit]
+```
+
+Creates a Deny base policy for one or more installed Windows Apps (Appx) based on their PFN (Package Family Name). The base policy will have 2 allow all rules, meaning it can be deployed as a standalone base policy, side-by-side any other Base/Supplemental policies.
+
+### 2 mandatory parameters
+
+- `-PackageName <String>`: Enter the [package name](https://learn.microsoft.com/en-us/powershell/module/appx/get-appxpackage) of an installed app. Supports wildcard `*` character. e.g, `*Edge*` or `"*Microsoft*"`.
+
+- ` -PolicyName <String>`: Add a descriptive name for the Deny base policy. Accepts only alphanumeric and space characters.
+
+### 1 optional parameters
+
+- `-Deployit`: Indicates that the module will automatically deploy the Deny base policy after creation.
+
+<br>
