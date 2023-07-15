@@ -89,9 +89,13 @@ Creates a Deny base policy by scanning a directory, this parameter uses [DriverF
 
 ## New-DenyWDACConfig -InstalledAppXPackages
 
+![image](https://raw.githubusercontent.com/HotCakeX/Harden-Windows-Security/main/images/Wiki%20APNGs/New-DenyWDACConfig%20-InstalledAppXPackages.apng)
+
 ```powershell
 New-DenyWDACConfig [-InstalledAppXPackages] -PackageName <String> -PolicyName <String> [-Deployit]
 ```
+
+<br>
 
 Creates a Deny base policy for one or more installed Windows Apps (Appx) based on their PFN (Package Family Name). The base policy will have 2 allow all rules, meaning it can be deployed as a standalone base policy, side-by-side any other Base/Supplemental policies.
 
