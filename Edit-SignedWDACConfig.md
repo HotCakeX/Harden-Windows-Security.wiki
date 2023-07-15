@@ -81,7 +81,7 @@ This parameter is specially useful for applications that install files outside o
 
 <br>
 
-***
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
@@ -131,7 +131,7 @@ A new supplemental policy will be created, it will be signed and deployed on the
 
 <br>
 
-***
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
@@ -172,7 +172,7 @@ Merge multiple deployed **Signed** Supplemental policies into 1 and deploy it, r
 
 <br>
 
-***
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
@@ -219,7 +219,7 @@ It can rebootlessly change the type of the deployed signed base policy. It can u
 
 <br>
 
-***
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
@@ -228,3 +228,5 @@ It can rebootlessly change the type of the deployed signed base policy. It can u
 1. If [Windows SDK](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) Signing Tools for Desktop Apps components is installed in the default location `C:\Program Files (x86)\Windows Kits`, then `-SignToolPath <String>` parameter isn't necessary.
 
 2. If Windows SDK Signing Tools for Desktop Apps components is not installed in the default location or you want to manually browse for the `signtool.exe`, then make sure you use the `-SignToolPath <String>` parameter.
+
+<br>
