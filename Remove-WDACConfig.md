@@ -36,7 +36,7 @@ Uses [the official procedure](https://learn.microsoft.com/en-us/windows/security
 
 <br>
 
-***
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
