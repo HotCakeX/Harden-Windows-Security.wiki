@@ -31,7 +31,7 @@ Lists the non-System Base and Supplemental WDAC Policies using [CITool](https://
 
 <br>
 
-***
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
@@ -49,7 +49,7 @@ Shows the [status](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC
 
 <br>
 
-***
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
