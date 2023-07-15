@@ -78,7 +78,7 @@ This parameter is specially useful for applications that install files outside o
 
 <br>
 
-***
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
@@ -129,7 +129,7 @@ A new supplemental policy will be created, it will be deployed on the system. Th
 
 <br>
 
-***
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
@@ -162,7 +162,7 @@ Merge multiple deployed Supplemental policies into 1 and deploy it, remove the i
 
 <br>
 
-***
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
