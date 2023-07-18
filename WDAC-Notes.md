@@ -502,3 +502,47 @@ When you use `-Audit` parameter of ConfigCI cmdlets such as [Get-SystemDriver](h
 <img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
+
+## About double-signed files and FilePublisher level
+
+Sometimes there are files that are signed by 2 certificates, aka double signed files.
+
+When FilePublisher level is used, WDAC creates rules for both of the intermediate certificates of those files, and each rule will have a singer assigned to it. If the file is either User mode only or Kernel mode only, then 2 Signers will be created for it, one for each certificate.
+
+Depending on Kernel or use mode, 2 Allowed Signers are created for the file in either UMCI or KMCI Signing scenario sections.
+
+However, if the file is a kernel mode driver and user mode driver, then 4 signers are created for it, 2 Allowed Signers in the UMCI Signing Scenario and 2 in the KMCI Signing scenario.
+
+### An example
+
+<br>
+
+In the signer below
+
+```xml
+<Signer ID="ID_SIGNER_F_2" Name="Microsoft Windows Third Party Component CA 2014">
+    <CertRoot Type="TBS" Value="D8BE9E4D9074088EF818BC6F6FB64955E90378B2754155126FEEBBBD969CF0AE" />
+    <CertPublisher Value="Microsoft Windows Hardware Compatibility Publisher" />
+    <FileAttribRef RuleID="ID_FILEATTRIB_F_46" />
+</Signer>
+```
+
+<br>
+
+* `Name="Microsoft Windows Third Party Component CA 2014"` is the Common name of the Intermediate certificate of the file
+* `Value="D8BE9E4D9074088EF818BC6F6FB64955E90378B2754155126FEEBBBD969CF0AE"` is the TBS (To Be Signed) values of the same Intermediate certificate
+* `Value="Microsoft Windows Hardware Compatibility Publisher"` is the Common name of the Leaf certificate of the file
+
+<br>
+
+### Some Notes
+
+1. If 2 files have the same Leaf certificate CN and also have an Intermediate certificate in common (that has the same TBS and CN) then they should be listed under the same Signer.
+
+2. Any Intermediate certificate in the certificate chain/path of a file can be used to allow a file using FilePublisher.
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
