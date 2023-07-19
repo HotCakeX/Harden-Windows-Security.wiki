@@ -32,7 +32,6 @@ This cmdlet allows you to simulate a WDAC deployment. Select a folder and a poli
 
 *This is the newest addition to the WDACConfig module.*
 
-
 <br>
 
 ### 2 mandatory parameters
@@ -40,6 +39,10 @@ This cmdlet allows you to simulate a WDAC deployment. Select a folder and a poli
 * `-FolderPath <string>`: Path to a folder. Supports argument tab completion, select the parameter then press TAB to open the Folder picker GUI.
 
 * `-XmlFilePath <string>`: Path to a xml file. Supports argument tab completion, select the parameter then press TAB to open the file picker that shows only xml files.
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
