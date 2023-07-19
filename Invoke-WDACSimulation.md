@@ -48,3 +48,5 @@ This cmdlet allows you to simulate a WDAC deployment. Select a folder and a poli
 A small part of this cmdlet's code includes Vadims Podāns's code for nested certificate calculation of double signed files.
 1. https://www.sysadmins.lv/disclaimer.aspx
 2. https://www.sysadmins.lv/blog-en/reading-multiple-signatures-from-signed-file-with-powershell.aspx
+
+<br>
