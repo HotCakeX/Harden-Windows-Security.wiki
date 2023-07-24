@@ -56,6 +56,10 @@ You should change the values for `$CertificateLocation` and `$CertificatePasswor
 
 <br>
 
+---
+
+<br>
+
 ## How to enable Nested Virtualization for all the VMs on the Hyper-V host
 
 Source:
@@ -81,6 +85,10 @@ This is how to verify nested virtualization is enabled for all of your VMs
 ```powershell
 (Get-VM).name | ForEach-Object {get-VMProcessor -VMName $_} | Select-Object -Property VMName,ExposeVirtualizationExtensions
 ```
+
+<br>
+
+---
 
 <br>
 
@@ -125,6 +133,88 @@ Note that this configuration is for standalone systems. an actual shielded virtu
 
 </details>
 
+<br>
+
+---
+
+<br>
+
 ## Scenario: Hyper-V, Enhanced session mode, no authentication in the VM's OS
 
 When you create a VM in Hyper-V that doesn't have any authentication method for login such as Password or PIN, and use Enhanced session-mode to connect to it, there might be an issue where the RDP disconnects once after each restart of the VM and Hyper-V virtual machine connection asks you to connect to the VM again by clicking/tapping on the connect button. **To fix this, set a local password for the user account of the OS in VM.**
+
+<br>
+
+---
+
+<br>
+
+## Native boot Hyper-V VMs, VHDX
+
+There are [guides](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/deploy-windows-on-a-vhd--native-boot?view=windows-11) for native booting a VHDX and it's very easy to do. If you already have a Hyper-V VM, you can add it to the Windows boot manager so that during a reboot you will have the option to boot the VHDX.
+
+### You need to pay attention to a few things though:
+
+1. The VHDX should be on a drive that is NTFS formatted, for now booting from ReFS is not supported.
+
+2. The drive that hosts the VHDX file must have more free space than the assigned size of the VHDX. The size you see in the file explorer is not the same as the size of the disk you assigned to the VHDX when creating it. It's easier if you have a fixed size VHDX instead of a dynamically expanding one. To find the real size of the VHDX, you can boot it in Hyper-V and check the drives inside it.
+
+3. Merge all checkpoints and delete them before attepting to native boot VHDX.
+
+<br>
+
+### VHDX native booting is very easy and flexible, you can do it even if:
+
+1. Your host has Secure boot enabled
+
+2. Uses WDAC Signed policies
+
+3. Your VM wasn't sysprepped before natively booting it on physical machine
+
+4. VM has secure boot and TPM
+
+<br>
+
+### How to make the VHDX bootable:
+
+1. Double-click/tap on the VHDX file to mount it
+2. Run this in CMD or PowerShell
+
+```
+bcdboot D:\Windows /d
+```
+
+> [Bcdboot](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcdboot-command-line-options-techref-di)
+
+> Use the /d option to preserve the existing boot order.
+
+<br>
+
+### Verify the change by running this command
+
+```
+bcdedit /enum
+```
+
+> [Bcdedit](https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/bcdedit)
+
+<br>
+
+The description of the boot entry is the same one you see during OS selection menu. You can change it with this command in PowerShell
+
+```
+bcdedit /set '{default}' description 'VHDX Boot'
+```
+
+or CMD
+
+```
+bcdedit /set {default} description 'VHDX Boot'
+```
+
+If `{default}` is not the correct identifier then change it according to the result of the `bcdedit /enum`
+
+There are three different identifiers: The chosen default OS has identifier {default}, the current OS you are signed in at the moment is {current}. All other entries have a long hexadecimal identifier.
+
+<br>
+
