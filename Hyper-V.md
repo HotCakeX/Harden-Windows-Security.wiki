@@ -159,7 +159,7 @@ There are [guides](https://learn.microsoft.com/en-us/windows-hardware/manufactur
 
 2. The drive that hosts the VHDX file must have more free space than the assigned size of the VHDX. The size you see in the file explorer is not the same as the size of the disk you assigned to the VHDX when creating it. It's easier if you have a fixed size VHDX instead of a dynamically expanding one. To find the real size of the VHDX, you can boot it in Hyper-V and check the drives inside it.
 
-3. Merge all checkpoints and delete them before attepting to native boot VHDX.
+3. Merge all checkpoints and delete them before attempting to native boot VHDX.
 
 <br>
 
@@ -167,9 +167,9 @@ There are [guides](https://learn.microsoft.com/en-us/windows-hardware/manufactur
 
 1. Your host has Secure boot enabled
 
-2. Uses WDAC Signed policies
+2. You use Signed WDAC policies
 
-3. Your VM wasn't sysprepped before natively booting it on physical machine
+3. Your VM wasn't [SysPrepped](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/sysprep--generalize--a-windows-installation) before natively booting it on physical machine
 
 4. VM has secure boot and TPM
 
@@ -200,19 +200,19 @@ bcdedit /enum
 
 <br>
 
-The description of the boot entry is the same one you see during OS selection menu. You can change it with this command in PowerShell
+The description of the boot entry is the same one you see during OS selection menu. You can change it with this command in PowerShell:
 
 ```
 bcdedit /set '{default}' description 'VHDX Boot'
 ```
 
-or CMD
+or in CMD:
 
 ```
 bcdedit /set {default} description 'VHDX Boot'
 ```
 
-If `{default}` is not the correct identifier then change it according to the result of the `bcdedit /enum`
+If `{default}` is not the correct identifier, then change it according to the result of the `bcdedit /enum`
 
 There are three different identifiers: The chosen default OS has identifier {default}, the current OS you are signed in at the moment is {current}. All other entries have a long hexadecimal identifier.
 
