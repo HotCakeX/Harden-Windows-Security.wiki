@@ -349,6 +349,13 @@ Deploying a Signed WDAC policy without restarting is the same as deploying Unsig
 After completely deploying the Signed WDAC policy, if we turn on Smart App Control, which is [a variation of WDAC](https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/example-wdac-base-policies), then it will take control of the Windows Defender Application Control User Mode Policy. After turning off Smart App Control, the signed WDAC policy will automatically take the control. So, after deploying the Signed WDAC policy, Smart App Control can either be turned on or turned off, either way, the signed WDAC policy will not be disabled and will turn on as soon as Smart App Control is turned off.
 
 <br>
+
+### Dual boot OS configurations
+
+When you deploy a Signed WDAC policy on a system that uses Secure Boot, it will be enforced on all of the OSes that boot on the physical machine, because the policy resides on the EFI partition. This means that if you perform a clean install of a second Windows OS or natively boot a VHDX (Hyper-V VM), the policy will apply to them as well.
+
+<br>
+
 <br>
 
 ## Extras
