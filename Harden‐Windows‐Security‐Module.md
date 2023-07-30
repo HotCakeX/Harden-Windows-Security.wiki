@@ -1,0 +1,76 @@
+# Harden-Windows-Security-Module
+
+This module offers rigorous compliance verification and security assessment. It enables you to evaluate the conformity of your system based on the security standards and recommendations of this repository. The module employs various techniques such as Group Policy, Security Policy, PowerShell cmdlet and Registry keys to conduct the checks.
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
+## Quick demo
+
+https://github.com/HotCakeX/Harden-Windows-Security/assets/118815227/0fdbd34b-6bf6-4eae-b081-83b43d60bd0d
+
+<br>
+
+## Requirements
+
+* Administrator privileges
+* [PowerShell core version 7.3 and above](https://github.com/PowerShell/PowerShell/releases)
+
+<br>
+
+## How to install and use
+
+### You can install this module from [PowerShell gallery](https://www.powershellgallery.com/packages/Harden-Windows-Security-Module/)
+
+```powershell
+Install-Module -Name Harden-Windows-Security-Module -Force
+```
+
+### Perform Compliance test
+
+```powershell
+Confirm-SystemCompliance
+```
+
+### Applying the hardening script
+
+```powershell
+Protect-WindowsSecurity
+```
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
+## Available parameters
+
+You can see all the available parameters
+
+```powershell
+Confirm-SystemCompliance [-ExportToCSV] [-ShowAsObjectsOnly]
+```
+
+The module has 2 optional parameters, they can be used together or individually.
+
+<br>
+
+* `[-ExportToCSV]`: In addition to displaying the results on the screen, also exports them in a nicely formatted CSV for easier viewing. The CSV is fully compatible with GitHub too so you can upload it to GitHub and view it.
+
+* `[-ShowAsObjectsOnly]`: Instead of displaying strings on the console, outputs actionable objects and properties. You can use this parameter for when you need to store the output of the function in a variable and use it that way. This provides a very detailed nested object and suppresses the normal string output on the console.
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
+<br>
+
+Any feedback and suggestions? Please use GitHub [issues](https://github.com/HotCakeX/Harden-Windows-Security/issues) or [discussions](https://github.com/HotCakeX/Harden-Windows-Security/discussions)
+
+<br>
