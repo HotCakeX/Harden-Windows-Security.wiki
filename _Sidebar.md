@@ -1,7 +1,5 @@
 # Table of contents
 
-<br>
-
 ## [WDACConfig Module Main](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig)
  - [New-WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-WDACConfig)
  - [New-SupplementalWDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/New-SupplementalWDACConfig)
@@ -16,11 +14,7 @@
  - [Get-CommonWDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Get-CommonWDACConfig)
  - [Invoke-WDACSimulation](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Invoke-WDACSimulation)
 
-<br>
-
 ## [Harden‐Windows‐Security‐Module](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Harden%E2%80%90Windows%E2%80%90Security%E2%80%90Module)
-
-<br>
 
 ## Windows Defender Application Control (WDAC)
  - [Introduction](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Introduction)
@@ -34,8 +28,6 @@
  - [Fast and Automatic Microsoft Recommended Driver Block Rules updates](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Fast-and-Automatic-Microsoft-Recommended-Driver-Block-Rules-updates)
  - [WDAC policy for BYOVD Kernel mode only protection](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDAC-policy-for-BYOVD-Kernel-mode-only-protection)
 
-<br>
-
 ## Miscellaneous
 
 - [Create Bootable USB flash drive with no 3rd party tools](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Create-Bootable-USB-flash-drive-with-no-3rd-party-tools)
@@ -47,8 +39,6 @@
 - [Git GitHub Desktop and Mandatory ASLR](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Git-GitHub-Desktop-and-Mandatory-ASLR)
 - [Signed and Verified commits with GitHub desktop](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Signed-and-Verified-commits-with-GitHub-desktop)
 - [About TLS, DNS, Encryption and OPSEC concepts](https://github.com/HotCakeX/Harden-Windows-Security/wiki/About-TLS,-DNS,-Encryption-and-OPSEC-concepts)
-
-<br>
 
 ## PowerShell
  - [Basic PowerShell tricks and notes](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Basic-PowerShell-tricks-and-notes)
