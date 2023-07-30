@@ -16,7 +16,8 @@ https://github.com/HotCakeX/Harden-Windows-Security/assets/118815227/0fdbd34b-6b
 
 ## Requirements
 
-* Administrator privileges
+* Administrator privileges for compliance checking
+* Administrator OR Standard user privileges for the hardening mode, just like the Harden Windows Security script
 * [PowerShell core version 7.3 and above](https://github.com/PowerShell/PowerShell/releases)
 
 <br>
