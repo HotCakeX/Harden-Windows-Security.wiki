@@ -90,6 +90,6 @@ The current max score is ***89***, meaning there are 89 options that produce `$t
 
 <br>
 
-Any feedback and suggestions? Please use GitHub [issues](https://github.com/HotCakeX/Harden-Windows-Security/issues) or [discussions](https://github.com/HotCakeX/Harden-Windows-Security/discussions)
+Any feedback or suggestions? Please use GitHub [issues](https://github.com/HotCakeX/Harden-Windows-Security/issues) or [discussions](https://github.com/HotCakeX/Harden-Windows-Security/discussions)
 
 <br>
