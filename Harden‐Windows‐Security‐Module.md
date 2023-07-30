@@ -48,7 +48,7 @@ Install-Module -Name Harden-Windows-Security-Module -Force
 Confirm-SystemCompliance
 ```
 
-### Applying the hardening script
+### Apply the Hardening measures described in the [Readme](https://github.com/HotCakeX/Harden-Windows-Security)
 
 ```powershell
 Protect-WindowsSecurity
@@ -62,15 +62,11 @@ Protect-WindowsSecurity
 
 ## Available parameters
 
-You can see all the available parameters
-
 ```powershell
 Confirm-SystemCompliance [-ExportToCSV] [-ShowAsObjectsOnly]
 ```
 
-The module has 2 optional parameters, they can be used together or individually.
-
-<br>
+### The module has 2 optional parameters, they can be used together or individually.
 
 * `[-ExportToCSV]`: In addition to displaying the results on the screen, also exports them in a nicely formatted CSV for easier viewing. The CSV is fully compatible with GitHub too so you can upload it to GitHub and view it.
 
