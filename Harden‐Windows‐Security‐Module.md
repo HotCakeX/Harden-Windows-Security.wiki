@@ -2,6 +2,18 @@
 
 This module offers rigorous compliance verification and security assessment. It enables you to evaluate the conformity of your system based on the security standards and recommendations of this repository. The module employs various techniques such as Group Policy, Security Policy, PowerShell cmdlet and Registry keys to conduct the checks.
 
+Compliance checking strictly follows the guidelines and security measures of this GitHub repository. Any minor deviation from them will result in a `$false` value for the corresponding check.
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
+## How it works
+
+This module verifies and validates the security measures applied by the Harden Windows Security script using the same method as the script. For example, it checks Group Policy settings if the script uses Group Policy, registry keys if the script modifies the registry, and PowerShell cmdlets if the script invokes them.
+
 <br>
 
 <img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
@@ -72,7 +84,7 @@ The module has 2 optional parameters, they can be used together or individually.
 
 ## Security Scoring System
 
-The current max score is 89, meaning there are 89 options that produce `$true` value if they are compliant. Based on the score that you get you will see a different ASCII art!
+The current max score is ***89***, meaning there are 89 options that produce `$true` value if they are compliant. Based on the score that you get you will see a different ASCII art!
 
 <br>
 
