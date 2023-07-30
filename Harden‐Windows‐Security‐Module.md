@@ -70,6 +70,16 @@ The module has 2 optional parameters, they can be used together or individually.
 
 <br>
 
+## Security Scoring System
+
+The current max score is 89, meaning there are 89 options that produce `$true` value if they are compliant. Based on the score that you get you will see a different ASCII art!
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
 <br>
 
 Any feedback and suggestions? Please use GitHub [issues](https://github.com/HotCakeX/Harden-Windows-Security/issues) or [discussions](https://github.com/HotCakeX/Harden-Windows-Security/discussions)
