@@ -37,12 +37,9 @@ Export-PfxCertificate -Cert $_ -FilePath ".\$($_.Issuer)-$($_.Thumbprint).pfx" -
 
 ```powershell
 $ShieldedCertsPath = 'Cert:\LocalMachine\Shielded VM Local Certificates'
-if (-NOT (Test-Path $ShieldedCertsPath)) { New-Item -Path 'Cert:\LocalMachine' -Name 'Shielded VM Local Certificates' -Force }
-$CertificatePassword = ConvertTo-SecureString -String "hotcakex" -Force -AsPlainText
-$CertificateLocation = "C:\Users\HotCakeX\OneDrive\Desktop\Hyper-V Guardian certificates\*.pfx"
-get-item $CertificateLocation | ForEach-Object {
-    Import-PfxCertificate -FilePath $_ -CertStoreLocation $ShieldedCertsPath -Password $CertificatePassword -Exportable
-}
+if (-NOT (Test-Path $ShieldedCertsPath)) { New-Item -Path $ShieldedCertsPath -Force }
+$CertificatePassword = 'hotcakex' | ConvertTo-SecureString -AsPlainText -Force
+Get-Item "C:\Users\$($env:USERNAME)\OneDrive\Desktop\Hyper-V Guardian certificates\*.pfx" | Import-PfxCertificate -CertStoreLocation $ShieldedCertsPath -Password $CertificatePassword -Exportable
 ```
 
 <br>
