@@ -26,11 +26,28 @@ https://github.com/HotCakeX/Harden-Windows-Security/assets/118815227/0fdbd34b-6b
 
 <br>
 
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
 ## Requirements
 
 * **Administrator privileges for compliance checking**
 * **Administrator OR Standard user privileges for the hardening mode, just like the Harden Windows Security script**
 * [PowerShell core version 7.3 and above](https://github.com/PowerShell/PowerShell/releases)
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
+## Automatic updates
+The module checks for updates every time you run it and updates itself if there is a new version available, so you don't have to manually do anything.
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
 
