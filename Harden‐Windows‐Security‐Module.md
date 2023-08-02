@@ -12,7 +12,7 @@ Compliance checking strictly follows the guidelines and security measures of thi
 
 ## How it works
 
-This module verifies and validates the security measures applied by the Harden Windows Security script using the same method as the script. For example, it checks Group Policy settings if the script uses Group Policy, registry keys if the script modifies the registry, and PowerShell cmdlets if the script invokes them.
+This module verifies and validates all of the security measures applied by the Harden Windows Security script using the same method as the script. For example, it checks Group Policy settings if the script uses Group Policy, registry keys if the script modifies the registry, and PowerShell cmdlets if the script invokes them.
 
 <br>
 
@@ -63,14 +63,16 @@ Protect-WindowsSecurity
 ## Available parameters
 
 ```powershell
-Confirm-SystemCompliance [-ExportToCSV] [-ShowAsObjectsOnly]
+Confirm-SystemCompliance [-ExportToCSV] [-ShowAsObjectsOnly] [-DetailedDisplay]
 ```
 
-### The module has 2 optional parameters, they can be used together or individually.
+### The module has 3 optional parameters, they can be used together or individually.
 
 * `[-ExportToCSV]`: In addition to displaying the results on the screen, also exports them in a nicely formatted CSV for easier viewing. The CSV is fully compatible with GitHub too so you can upload it to GitHub and view it.
 
 * `[-ShowAsObjectsOnly]`: Instead of displaying strings on the console, outputs actionable objects and properties. You can use this parameter for when you need to store the output of the function in a variable and use it that way. This provides a very detailed nested object and suppresses the normal string output on the console.
+
+* `[-DetailedDisplay]`: Shows the output on the PowerShell console with more details and in the list format instead of table format
 
 <br>
 
@@ -80,7 +82,7 @@ Confirm-SystemCompliance [-ExportToCSV] [-ShowAsObjectsOnly]
 
 ## Security Scoring System
 
-The current max score is ***89***, meaning there are 89 options that produce `$true` value if they are compliant. Based on the score that you get you will see a different ASCII art!
+Based on the score that you get you will see a different ASCII art!
 
 <br>
 
