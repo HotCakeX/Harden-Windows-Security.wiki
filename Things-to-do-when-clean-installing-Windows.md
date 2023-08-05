@@ -6,9 +6,9 @@ There are certain tasks that need to be performed for a proper Windows clean ins
 
 Preparing for a clean installation in this way helps ensure that the new operating system can fully deploy any TPM-based functionality that it includes, such as attestation.
 
-* https://learn.microsoft.com/en-us/windows/security/information-protection/tpm/initialize-and-configure-ownership-of-the-tpm#clear-all-the-keys-from-the-tpm
+* [Clear all the keys from the TPM](https://learn.microsoft.com/en-us/windows/security/information-protection/tpm/initialize-and-configure-ownership-of-the-tpm#clear-all-the-keys-from-the-tpm)
 
-* https://learn.microsoft.com/en-us/windows/security/information-protection/tpm/how-windows-uses-the-tpm
+* [How Windows uses the Trusted Platform Module](https://learn.microsoft.com/en-us/windows/security/information-protection/tpm/how-windows-uses-the-tpm)
 
 <br>
 
