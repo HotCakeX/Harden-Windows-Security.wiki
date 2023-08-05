@@ -270,7 +270,7 @@ There are other ways that are not native PowerShell cmdlets, such as
 net view \\$env:computername /all
 ```
 
-and
+And
 
 ```
 net share
@@ -307,7 +307,6 @@ Select-Object -Property name, position
 ```powershell
 (Get-CimInstance -Namespace root/CIMV2 -ClassName Win32_Fan).count
 Get-CimInstance -Namespace root/CIMV2 -ClassName Win32_Fan
-
 ```
 
 > P.S VMs don't have fans.
@@ -324,7 +323,7 @@ Get-CimInstance -Namespace root/CIMV2 -ClassName Win32_Fan
 
 ## How to add a PS custom object to another PS custom object
 
-You can use the `Add-Member`` cmdlet with the `-InputObject`` parameter. The `-InputObject`` parameter specifies the custom object that you want to add a property to, and the `-Value`` parameter specifies the custom object that you want to add as a property. For example, you can use this code to add the `$CustomObject`` to another custom object called `$ParentObject``:
+You can use the `Add-Member` cmdlet with the `-InputObject` parameter. The `-InputObject` parameter specifies the custom object that you want to add a property to, and the `-Value` parameter specifies the custom object that you want to add as a property. For example, you can use this code to add the `$CustomObject` to another custom object called `$ParentObject`:
 
 ```powershell
 $HashTable = @{
