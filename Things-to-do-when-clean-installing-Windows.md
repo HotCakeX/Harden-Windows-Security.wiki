@@ -8,7 +8,6 @@ Preparing for a clean installation in this way helps ensure that the new operati
 
 * https://learn.microsoft.com/en-us/windows/security/information-protection/tpm/initialize-and-configure-ownership-of-the-tpm#clear-all-the-keys-from-the-tpm
 
-
 * https://learn.microsoft.com/en-us/windows/security/information-protection/tpm/how-windows-uses-the-tpm
 
 <br>
@@ -32,3 +31,5 @@ Let Windows recreate them during clean installation process
 ## How to create a bootable USB drive without 3rd party tools
 
 [Refer to this Wiki post](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Create-Bootable-USB-flash-drive-with-no-3rd-party-tools)
+
+<br>
