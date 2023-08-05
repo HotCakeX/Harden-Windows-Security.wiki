@@ -218,3 +218,130 @@ $(Get-MpPreference).puaprotection
 ```
 
 <br>
+
+## Dot-sourcing
+
+To dot-source a PowerShell function in the same script file, you can use the dot operator `.` followed by the path of the script file containing the function. The path can be relative or absolute. Here's an example:
+
+
+```powershell
+# Contents of MyFunctions.ps1
+function MyFunction {
+    Write-Host "Hello World!"
+}
+
+# Contents of Main.ps1
+. ./MyFunctions.ps1
+MyFunction
+```
+
+In this example, `Main.ps1` dot-sources `MyFunctions.ps1` using the dot operator and then calls `MyFunction`. When you run `Main.ps1`, it will output `Hello World!` to the console.
+
+The dot operator tells PowerShell to execute the script file in the current scope instead of a new scope. This means that any functions or variables defined in the script file will be available in the current scope.
+
+<br>
+
+## A custom script to generate random words in PowerShell
+
+```powershell
+# Generate four variables with random names
+$TotallyRandomNamesArray = @() # Create an empty array to store the names
+for ($i = 0; $i -lt 4; $i++) {
+    # Loop four times
+    $Chars = [CHAR[]](Get-Random -Minimum 97 -Maximum 123 -Count 11) # Generate random English letters
+    $Chars[0] = [CHAR]::ToUpper($Chars[0]) # Change the first character to upper-case
+    $TotallyRandomNamesArray += -join $Chars # Add the name to the array
+}
+# Assign the names from the Names array to the individual variables
+$TotallyRandomName1, $TotallyRandomName2, $TotallyRandomName3, $TotallyRandomName4 = $TotallyRandomNamesArray
+```
+
+<br>
+
+## How to see all the shared folders and drives
+
+```powershell
+Get-CimInstance -Class Win32_Share
+```
+
+There are other ways that are not native PowerShell cmdlets, such as
+
+```
+net view \\$env:computername /all
+```
+
+and
+
+```
+net share
+```
+
+> Also visible from Computer => System Tools => Shared Folders => Shares
+
+<br>
+
+## An example of using -f format operator
+
+```powershell
+Write-output("The drivername {0} is vulnerable with a matching SHA256 hash of {1}" -f $Filename, $SHA256)
+```
+
+[More info](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_operators?view=powershell-7.3#format-operator--f)
+
+<br>
+
+## How to list all of the Positional Parameters of a Cmdlet
+
+In this example we use the 
+
+```powershell
+Get-Help -Name "Get-ChildItem" -Parameter * |
+Sort-Object -Property position |
+Select-Object -Property name, position
+```
+
+<br>
+
+## How to get the number of fans and details about them in PowerShell
+
+```powershell
+(Get-CimInstance -Namespace root/CIMV2 -ClassName Win32_Fan).count
+Get-CimInstance -Namespace root/CIMV2 -ClassName Win32_Fan
+
+```
+
+> P.S VMs don't have fans.
+
+<br>
+
+## How to get the last reboot time in PowerShell
+
+```powershell
+[datetime](Get-CimInstance -ClassName win32_operatingsystem -ComputerName $_.Name).LastBootUpTime
+```
+
+<br>
+
+## How to add a PS custom object to another PS custom object
+
+You can use the `Add-Member`` cmdlet with the `-InputObject`` parameter. The `-InputObject`` parameter specifies the custom object that you want to add a property to, and the `-Value`` parameter specifies the custom object that you want to add as a property. For example, you can use this code to add the `$CustomObject`` to another custom object called `$ParentObject``:
+
+```powershell
+$HashTable = @{
+    Name = 'Alice'
+    Age = 25
+    Occupation = 'Teacher'
+}
+$CustomObject = [PSCustomObject]$HashTable
+
+# Create another custom object
+$ParentObject = [PSCustomObject]@{
+    ID = 123
+    Location = 'London'
+}
+
+# Add the $CustomObject as a property to the $ParentObject
+Add-Member -InputObject $ParentObject -MemberType NoteProperty -Name Child -Value $CustomObject
+```
+
+<br>
