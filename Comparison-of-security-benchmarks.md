@@ -56,7 +56,7 @@ $searcher.FindAll() | Where-Object { $_.Sid -Like "*-500" } | Select-Object SamA
 
 <br>
 
-### <img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Gifs/bandage-bleed.gif" width="30"> Disabling Windows Hello PIN and use traditional passwords instead !
+### <img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Gifs/bandage-bleed.gif" width="30"> Disabling Windows Hello PIN and using traditional passwords instead !
 
 These benchmarks recommend disabling Windows Hello PIN and opting for passwords instead. Stig V-253423 and CIS 18.9.27.4.
 
