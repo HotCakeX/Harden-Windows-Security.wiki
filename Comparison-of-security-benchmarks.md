@@ -33,7 +33,15 @@ Both CIS and STIG suggest altering the name of the built-in administrator and gu
 
 This is futile as those built-in accounts can be readily identified by PowerShell, regardless of any modifications to its name or description (which I have done).
 
-For example, the BUILTIN\Administrator account always has a relative identifier (RID) of 500. 
+For example, the `BUILTIN\Administrator` account always has a relative identifier (RID) of `500`. 
+
+```powershell
+Get-LocalUser | Where-Object -FilterScript {$_.SID -like 'S-1-5-*-500'}
+```
+
+> Thanks [Elliot Huffman](https://github.com/elliot-huffman) for suggesting the shorter command! 
+
+<details>
 
 ```powershell
 Add-Type -AssemblyName System.DirectoryServices.AccountManagement
@@ -41,8 +49,10 @@ $principalContext = New-Object System.DirectoryServices.AccountManagement.Princi
 $userPrincipal = New-Object System.DirectoryServices.AccountManagement.UserPrincipal($principalContext)
 $searcher = New-Object System.DirectoryServices.AccountManagement.PrincipalSearcher
 $searcher.QueryFilter = $userPrincipal
-$searcher.FindAll() | Where-Object { $_.Sid -Like "*-500" } | Select-Object SamAccountName
+$searcher.FindAll() | Where-Object { $_.Sid -Like "*-500" } | Select-Object SamAccountName</details>
 ```
+
+</details>
 
 <br>
 
