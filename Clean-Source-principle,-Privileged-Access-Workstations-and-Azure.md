@@ -197,3 +197,5 @@ In this article, we have explored the clean source principle, which states that 
 We have also learned about some of the solutions that Microsoft offers to help us achieve clean source, such as Privileged Access Workstations (PAW) and Azure Confidential Compute. These solutions leverage advanced technologies such as Intel SGX and AMD SEV-SNP to protect our sensitive workloads from upstream attacks and side channel threats.
 
 By following the clean source principle and using these solutions, we can enhance our security posture and reduce our risk exposure in the cloud and beyond.
+
+<br>
