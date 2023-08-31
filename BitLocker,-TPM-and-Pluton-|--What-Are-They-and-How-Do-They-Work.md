@@ -1,7 +1,7 @@
 # BitLocker, TPM and Pluton
 
 <div align="center">
-<img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/PNG%20and%20JPG/dsadasdas.jpg" alt="AI generated photo of a girl - BitLocker, TPM and Pluton What Are They and How Do They Work" width="800">
+<img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/PNG%20and%20JPG/dsadasdas.jpg" alt="AI generated photo of a girl - BitLocker, TPM and Pluton What Are They and How Do They Work" width="700">
 </div>
 
 # Introduction
