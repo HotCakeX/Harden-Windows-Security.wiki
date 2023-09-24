@@ -374,9 +374,9 @@ $ClientCert = New-SelfSignedCertificate -Type Custom -DnsName 'AzureVirtualGatew
 # Export the Client certificate with private keys as PFX file
 Export-PfxCertificate -Cert $ClientCert `
 -FilePath ".\P2SClientCert.pfx" `
--Password $(ConvertTo-SecureString -String "P@ssw0rd" -Force -AsPlainText) -CryptoAlgorithmOption AES256_SHA256 -Force
+-Password $(ConvertTo-SecureString -String "123" -Force -AsPlainText) -CryptoAlgorithmOption AES256_SHA256 -Force
 ```
- 
+
 <br>
 
 ### Run on Azure Cloud PowerShell
