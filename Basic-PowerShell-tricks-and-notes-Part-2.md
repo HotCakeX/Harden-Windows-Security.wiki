@@ -457,3 +457,7 @@ powershell.exe -Command "$UserSID = [System.Security.Principal.WindowsIdentity]:
 ```
 
 <br>
+
+A good related answer from [StackOverflow](https://stackoverflow.com/a/66847929/21243735)
+
+<br>
