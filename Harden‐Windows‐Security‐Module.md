@@ -24,7 +24,9 @@ The module is compatible with any system locale and language.
 
 ## Quick Demo
 
-https://github.com/HotCakeX/Harden-Windows-Security/assets/118815227/0fdbd34b-6bf6-4eae-b081-83b43d60bd0d
+<video controls>
+<source src="https://raw.githubusercontent.com/HotCakeX/.github/main/Videos/Harden-Windows-Security-Module.mp4" type="video/mp4">
+</video>
 
 <br>
 
@@ -142,6 +144,20 @@ Unprotect-WindowsSecurity [-OnlyProcessMitigations]
 ## Security Scoring System
 
 Based on the score that you get you will see a different ASCII art!
+
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
+## How to Uninstall the Module
+
+<br>
+
+```powershell
+Uninstall-Module -Name 'Harden-Windows-Security-Module' -Force -AllVersions
+```
 
 <br>
 
