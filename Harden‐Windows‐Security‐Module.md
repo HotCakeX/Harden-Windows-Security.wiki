@@ -24,9 +24,7 @@ The module is compatible with any system locale and language.
 
 ## Quick Demo
 
-<video controls>
-<source src="https://raw.githubusercontent.com/HotCakeX/.github/main/Videos/Harden-Windows-Security-Module.mp4" type="video/mp4">
-</video>
+https://github.com/HotCakeX/Harden-Windows-Security/assets/118815227/0fdbd34b-6bf6-4eae-b081-83b43d60bd0d
 
 <br>
 
