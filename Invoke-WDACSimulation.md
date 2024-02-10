@@ -3,13 +3,13 @@
 ![image](https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Wiki%20APNGs/Invoke-WDACSimulation/Invoke-WDACSimulation.apng)
 
 ```powershell
-Invoke-WDACSimulation 
-    [-XmlFilePath] <FileInfo> 
-    [[-FolderPath] <DirectoryInfo>] 
-    [[-FilePath] <FileInfo>] 
+Invoke-WDACSimulation
+    [-XmlFilePath] <FileInfo>
+    [[-FolderPath] <DirectoryInfo>]
+    [[-FilePath] <FileInfo>]
     [-BooleanOutput]
-    [-Log] 
-    [-SkipVersionCheck] 
+    [-Log]
+    [-SkipVersionCheck]
     [<CommonParameters>]
 ```
 
@@ -64,7 +64,7 @@ Upon completion of the simulation, you will obtain a CSV file in the current wor
 
 * And many more.
 
-<br>
+## Parameters
 
 ### -FolderPath
 
