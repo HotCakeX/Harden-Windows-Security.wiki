@@ -148,7 +148,10 @@ Can be used with any parameter to return a boolean value instead of displaying t
 
 ### -Log
 
-Use this switch to start a transcript of the WDAC simulation and log everything displayed on the screen. Highly recommended to use the `-Verbose` parameter with this switch to log the verbose output as well.
+Use this switch to start a transcript of the WDAC simulation and log everything displayed on the screen.
+
+> [!IMPORTANT]\
+> Highly recommended to use the `-Verbose` parameter with this switch to log the verbose output as well.
 
 <div align='center'>
 
