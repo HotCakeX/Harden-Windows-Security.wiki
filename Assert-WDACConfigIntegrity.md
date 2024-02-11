@@ -48,7 +48,6 @@ Can define a different path for the `Hashes.csv` file. This parameter shouldn't 
 
 | Type: |[FileInfo](https://learn.microsoft.com/en-us/dotnet/api/system.io.fileinfo)|
 | :-------------: | :-------------: |
-| :-------------: | :-------------: |
 | Position: | Named |
 | Default value: | Module's Root Directory |
 | Required: | False |
