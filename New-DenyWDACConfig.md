@@ -406,7 +406,7 @@ Indicates that the cmdlet won't ask for confirmation and will proceed with creat
 New-DenyWDACConfig
     [-PathWildCards]
     -PolicyName <String>
-    -FolderPath <String>
+    -FolderPath <DirectoryInfo>
     [-Deploy]
     [-SkipVersionCheck]
     [-Confirm]
