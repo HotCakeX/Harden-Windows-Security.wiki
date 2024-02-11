@@ -22,7 +22,7 @@
 
 * This variant helps you create and deploy a WDAC policy for fully managed device ***using only Event Viewer audit logs.***
 
-* This scenario includes using explicit Allow rules for files and certificates/singers, anything not allowed by the policies we are going to make are automatically denied/blocked.
+* This scenario includes using explicit Allow rules for files and certificates/signers, anything not allowed by the policies we are going to make are automatically denied/blocked.
 
 <br>
 
@@ -126,7 +126,7 @@ New-WDACConfig -MakePolicyFromAuditLogs -BasePolicyType 'Default Windows Base' -
 
 <br>
 
-All of the outputs are saved in a folder named "WDAC" inside the current working directory.
+All of the outputs are saved in an easily identified folder inside the current working directory.
 
 **If you use the `-Deploy` optional switch parameter with the commands above, 3 things will automatically happen:**
 
