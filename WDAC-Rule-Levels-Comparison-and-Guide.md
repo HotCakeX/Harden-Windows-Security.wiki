@@ -1,4 +1,4 @@
-# WDAC Rule Levels Guide
+# WDAC Rule Levels Comparison and Guide
 
 This document lists all of the levels of WDAC rules. From Top to bottom, from the most secure to the least secure, the levels are:
 
