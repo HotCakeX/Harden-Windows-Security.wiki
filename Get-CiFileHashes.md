@@ -4,20 +4,20 @@
 
 ```powershell
 Get-CiFileHashes
-    [-FilePath] <FileInfo> 
+    [-FilePath] <FileInfo>
     [<CommonParameters>]
 ```
 
 ## Description
 
-Calculates the Authenticode hash and first page hash of the PEs with SHA1 and SHA256 algorithms. The hashes are compliant wih the Windows Defender Application Control (WDAC) policy. 
+Calculates the Authenticode hash and first page hash of the PEs with SHA1 and SHA256 algorithms. The hashes are compliant wih the Windows Defender Application Control (WDAC) policy.
 
 The cmdlet outputs an ordered hashtable. The keys are the hash algorithm names and the values are the hashes.
 
 For more information please visit [this page](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/windows-defender-application-control/design/select-types-of-rules-to-create#more-information-about-hashes)
 
 > [!NOTE]\
->  If the is non-conformant, the function will calculate the flat hash of the file using the specified hash algorithm and return them as the Authenticode hashes. This is compliant with how the WDAC engine in Windows works.
+>  If the file is non-conformant, the function will calculate the flat hash of the file using the specified hash algorithm and return them as the Authenticode hashes. This is compliant with how the WDAC engine in Windows works.
 
 ## Parameters
 
