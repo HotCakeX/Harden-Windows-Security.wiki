@@ -165,6 +165,12 @@ More info in this [PR](https://github.com/HotCakeX/Harden-Windows-Security/pull/
 Computer Configuration\Administrative Templates\Windows Components\Cloud Content
 ```
 
+<br>
+
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
 ## 10. Disabled "Configure password backup directory"
 
 Microsoft Security Baselines set its value to "Active Directory", but since the Harden Windows Security module does not apply to computers managed by domain controllers or Entra ID, there is no need for this policy to be active.
