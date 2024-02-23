@@ -155,6 +155,10 @@ Computer Configuration\Administrative Templates\Windows Components\Microsoft Def
 
 <br>
 
+<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
+
+<br>
+
 ## 9. Disabled "Turn off Microsoft Consumer Experiences"
 
 It disables some important features in Windows Settings -> Bluetooth & Devices -> Mobile Devices
