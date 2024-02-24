@@ -4,6 +4,8 @@
 
 ![image](https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Wiki%20APNGs/New-DenyWDACConfig/New-DenyWDACConfig%20-Normal.apng)
 
+## Syntax
+
 ```powershell
 New-DenyWDACConfig
     [-Normal]
@@ -20,7 +22,7 @@ New-DenyWDACConfig
     [<CommonParameters>]
 ```
 
-<br>
+## Description
 
 Creates a Deny base policy by scanning a directory. The base policy will have 2 allow all rules, meaning it can be deployed as a standalone base policy, side-by-side any other Base/Supplemental policies.
 
@@ -187,22 +189,25 @@ By default the module includes user PEs in the scan, but when you use this switc
 
 ![image](https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Wiki%20APNGs/New-DenyWDACConfig/New-DenyWDACConfig%20-Drivers.apng)
 
+## Syntax
+
 ```powershell
 New-DenyWDACConfig
     [-Drivers]
     -PolicyName <String>
     [-ScanLocations <DirectoryInfo[]>]
-    [-Level <String>]
-    [-Fallbacks <String[]>]
     [-Deploy]
     [-SkipVersionCheck]
     [-Confirm]
     [<CommonParameters>]
 ```
 
-<br>
+## Description
 
 Creates a Deny base policy by scanning a directory, this parameter uses [DriverFile objects](https://learn.microsoft.com/en-us/powershell/module/configci/get-systemdriver) so it's best suitable for driver files. The base policy will have 2 allow all rules, meaning it can be deployed as a standalone base policy, side-by-side any other Base/Supplemental policies.
+
+> [!NOTE]\
+> The scan uses **WHQLFilePublisher** level without any fallbacks, and includes both usermode and kernel mode drivers.
 
 ## Parameters
 
@@ -260,42 +265,6 @@ Indicates that the module will automatically deploy the Deny base policy after c
 
 <br>
 
-### -Levels
-
-Offers the same official [Levels](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-level) to scan the specified directory path(s).
-
-<div align='center'>
-
-| Type: |[String](https://learn.microsoft.com/en-us/dotnet/api/system.string)|
-| :-------------: | :-------------: |
-| Position: | Named |
-| Default value: | FilePublisher |
-| Required: | False |
-| Accept pipeline input: | False |
-| Accept wildcard characters: | False |
-
-</div>
-
-<br>
-
-### -Fallbacks
-
-Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershell/module/configci/new-cipolicy#-fallback) to scan the specified directory path(s).
-
-<div align='center'>
-
-| Type: |[String](https://learn.microsoft.com/en-us/dotnet/api/system.string)[]|
-| :-------------: | :-------------: |
-| Position: | Named |
-| Default value: | Hash |
-| Required: | False |
-| Accept pipeline input: | False |
-| Accept wildcard characters: | False |
-
-</div>
-
-<br>
-
 <img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
@@ -303,6 +272,8 @@ Offers the same official [Fallbacks](https://learn.microsoft.com/en-us/powershel
 ## New-DenyWDACConfig -InstalledAppXPackages
 
 ![image](https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Wiki%20APNGs/New-DenyWDACConfig/New-DenyWDACConfig%20-InstalledAppXPackages.apng)
+
+## Syntax
 
 ```powershell
 New-DenyWDACConfig
@@ -316,7 +287,7 @@ New-DenyWDACConfig
     [<CommonParameters>]
 ```
 
-<br>
+## Description
 
 Creates a Deny base policy for one or more installed Windows Apps (Appx) based on their PFN (Package Family Name). The base policy will have 2 allow all rules, meaning it can be deployed as a standalone base policy, side-by-side any other Base/Supplemental policies.
 
@@ -401,6 +372,8 @@ Indicates that the cmdlet won't ask for confirmation and will proceed with creat
 ## New-DenyWDACConfig -PathWildCards
 
 ![New-DenyWDACConfig -PathWildCards demo](https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Wiki%20APNGs/New-DenyWDACConfig/New-DenyWDACConfig%20-PathWildCards.apng)
+
+## Syntax
 
 ```powershell
 New-DenyWDACConfig
