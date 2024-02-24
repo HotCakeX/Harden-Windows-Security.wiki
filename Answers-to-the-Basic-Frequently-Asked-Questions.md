@@ -37,7 +37,7 @@ No, you can use it any time.
 
 ## Do I Need to Install a 3rd Party Antivirus or Security Software?
 
-Absolutely not. 
+Absolutely not.
 
 Every security feature needed is already available in Windows. After Installing the Harden Windows Security Module, run PowerShell as Admin and use the command `Protect-WindowsSecurity` to activate them.
 
@@ -100,14 +100,6 @@ Only 1 time.
 ## Should I Enable Smart App Control?
 
 Yes, it's a very capable automated AI-driven security feature.
-
-<br>
-
-## Does It Affect My Gaming Performance or FPS?
-
-No. Because Modern hardware are built for Windows security features such as Virtualization Based Security, BitLocker etc. They expect these advanced security features to be turned on and running on a secure system.
-
-Only very old and unsupported hardware *might* experience degraded performance when using modern security features.
 
 <br>
 
