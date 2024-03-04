@@ -26,7 +26,7 @@ It possesses the ability to operate entirely in isolation, useful for systems or
 
 ## How the Compliance Checking Works
 
-This module verifies and validates all of the security measures applied by the `Protect-windowsSecurity` cmdlet. It checks registry keys if the script uses Group Policy or registry, PowerShell cmdlets if the script invokes them and Security Group Policy if the script applies them.
+This module verifies and validates all of the security measures applied by the `Protect-windowsSecurity` cmdlet. It checks registry keys if the module uses Group Policy or registry, PowerShell cmdlets if the module invokes them and Security Group Policy if the module applies them.
 
 Compliance checking strictly follows the guidelines and security measures of this GitHub repository. Any minor deviation from them will result in a `false` value for the corresponding check.
 
@@ -116,7 +116,11 @@ Uninstall-Module -Name 'Harden-Windows-Security-Module' -Force -AllVersions
 ## Available Parameters for Protect-WindowsSecurity Cmdlet
 
 ```powershell
-Protect-WindowsSecurity [-Categories <String[]>] [-Log] [-Offline] [<CommonParameters>]
+Protect-WindowsSecurity
+    [-Categories <String[]>] 
+    [-Log] 
+    [-Offline] 
+    [<CommonParameters>]
 ```
 
 <br>
@@ -270,7 +274,10 @@ Protect-WindowsSecurity -Verbose -Offline -PathToLGPO 'C:\Users\Admin\Desktop\LG
 ## Available Parameters for Confirm-SystemCompliance Cmdlet
 
 ```powershell
-Confirm-SystemCompliance [-ExportToCSV] [-ShowAsObjectsOnly] [-DetailedDisplay]
+Confirm-SystemCompliance
+    [-ExportToCSV] 
+    [-ShowAsObjectsOnly] 
+    [-DetailedDisplay]
 ```
 
 ### 3 Optional Parameters, They Can Be Used Together or Individually.
@@ -290,12 +297,17 @@ Confirm-SystemCompliance [-ExportToCSV] [-ShowAsObjectsOnly] [-DetailedDisplay]
 ## Available Parameters for Unprotect-WindowsSecurity Cmdlet
 
 ```powershell
-Unprotect-WindowsSecurity [-OnlyProcessMitigations]
+Unprotect-WindowsSecurity
+    [-OnlyProcessMitigations]
+    [-OnlyDownloadsDefenseMeasures] 
+    [-Force]
 ```
 
-### 1 Optional Parameter
+### 2 Optional Parameter
 
-* `[-OnlyProcessMitigations]`: Indicates that the cmdlet will only remove Process Mitigations (Exploit Protection) settings and doesn't change anything else.
+* `-OnlyProcessMitigations`: Indicates that the cmdlet will only remove Process Mitigations (Exploit Protection) settings and doesn't change anything else.
+
+* `-OnlyDownloadsDefenseMeasures`: Indicates that the cmdlet will only remove the[ Downloads Defense Measures](https://github.com/HotCakeX/Harden-Windows-Security?tab=readme-ov-file#downloads-defense-measures-) WDAC policy from the system and doesn't change anything else.
 
 <br>
 
