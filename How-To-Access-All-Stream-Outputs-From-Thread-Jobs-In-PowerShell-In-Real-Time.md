@@ -53,10 +53,10 @@ while ($Jobs.Count -ne 0) {
         $Job.Progress
         # $Job.Error - not required - Receive-Job shows it
         $Job.Information # Also displays the Write-Host message
-        
+
         # Gets the success, error, warning and host stream from Write-Host
-        Receive-Job -Job $Job      
-        
+        Receive-Job -Job $Job
+
         if ($Job.State -eq 'Completed' -or $Job.State -eq 'Failed') {
 
             #  if ($Job.State -eq 'Failed') {
@@ -86,7 +86,7 @@ Get-Job
 
 <br>
 
-## Highly recommended to read the following related articles
+## Highly recommended to read the following related articles:
 
 * [about_Output_Streams](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_output_streams)
 * [Start-ThreadJob](https://learn.microsoft.com/en-us/powershell/module/threadjob/start-threadjob)
