@@ -156,6 +156,17 @@ The path(s) to use MDE AH CSV files.
 > [!NOTE]\
 > This is a dynamic parameter and will only be available if the Source parameter is set to MDEAdvancedHunting.
 
+> [!TIP]\
+> Use the following KQL query to get the logs from the MDE Advanced Hunting portal
+> ```sql
+>DeviceEvents
+>| where ActionType startswith "AppControlCodeIntegrity"
+>    or ActionType startswith "AppControlCIScriptBlocked"
+>    or ActionType startswith "AppControlCIScriptAudited"
+>```
+
+<br>
+
 <div align='center'>
 
 | Type: |[FileInfo](https://learn.microsoft.com/en-us/dotnet/api/system.io.fileinfo)[]|
