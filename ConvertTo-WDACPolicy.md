@@ -166,6 +166,48 @@ The path(s) to use MDE AH CSV files.
 
 <br>
 
+### -TimeSpan
+
+The unit of time to use when filtering the logs by the time.
+The allowed values are: Minutes, Hours, Days
+
+<div align='center'>
+
+| Type: |[String](https://learn.microsoft.com/en-us/dotnet/api/system.string)|
+| :-------------: | :-------------: |
+| Aliases: | Duration |
+| Position: | Named |
+| Default value: | None |
+| Required: | False |
+| Accept pipeline input: | False |
+| Accept wildcard characters: | False |
+
+</div>
+
+<br>
+
+### -TimeSpanAgo
+
+The number of the selected time unit to go back in time from the current time.
+
+> [!NOTE]\
+> This is a dynamic parameter and will only be available if the TimeSpan parameter is set.
+
+<div align='center'>
+
+| Type: |[String](https://learn.microsoft.com/en-us/dotnet/api/system.string)|
+| :-------------: | :-------------: |
+| Aliases: | Past |
+| Position: | Named |
+| Default value: | None |
+| Required: | False |
+| Accept pipeline input: | False |
+| Accept wildcard characters: | False |
+
+</div>
+
+<br>
+
 ### -FilterByPolicyNames
 
 The names of the policies to filter the logs by. Supports auto-completion, press TAB key to view the list of the deployed base policy names to choose from.
