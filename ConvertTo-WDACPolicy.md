@@ -126,6 +126,7 @@ The GUID of the base policy to associate the supplemental policy with.
 ### -Source
 
 The source of the logs: Local Event logs (LocalEventLogs) or Microsoft Defender for Endpoint Advanced Hunting results (MDEAdvancedHunting)
+
 Supports validate set and auto-completion, press TAB key to view the list of the available options.
 
 <div align='center'>
