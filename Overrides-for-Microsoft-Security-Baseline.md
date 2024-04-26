@@ -70,7 +70,7 @@ The Group policies that we change back to default values are located in:
 Computer Configuration\Windows Settings\Security Settings\Windows Defender Firewall with Advanced Security\
 ```
 
-From there you need to select ***properties*** and then in each relevant tab, you need to select ***Customize*** and change the 2 settings for ***Rule merging*** to ***Yes (Default)*** and also set ***Display a notification*** to ***Yes***, which is the default value in Windows.
+From there you need to select ***properties*** and then in each relevant profile tab, you need to select ***Customize*** and change the 2 settings for ***Rule merging*** to ***Yes (Default)*** and also set ***Display a notification*** to ***Yes***, which is the default value in Windows.
 
 Here is an screenshot of the settings for the Public Profile tab:
 
