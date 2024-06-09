@@ -2,7 +2,12 @@
 
 <br>
 
-<img src="" alt="Only a Small Portion of The Windows OS Security Apparatus">
+<img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Only%20a%20Small%20Portion%20of%20The%20Windows%20OS%20Security%20Apparatus/Smaller%20version.png" alt="Only a Small Portion of The Windows OS Security Apparatus">
+
+<br>
+
+* [Full Resolution Available here](https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Only%20a%20Small%20Portion%20of%20The%20Windows%20OS%20Security%20Apparatus/Full%20Res.png)
+* [SVG Vectorized Version Available Here](https://raw.githubusercontent.com/HotCakeX/.github/73d020c821f5c91e2cad877aea91601a183ebcc4/Pictures/Only%20a%20Small%20Portion%20of%20The%20Windows%20OS%20Security%20Apparatus/Full%20Res.svg)
 
 <br>
 
@@ -222,7 +227,7 @@ The only way to disable UEFI locked security measures is to have physical access
 
 <br>
 
-### Early-Launched Anti-Malware (ELAM)
+### Early Launch AntiMalware (ELAM)
 
 A security model in the kernel to better defend against malicious attacks on system-critical components. This security model extends the protected process infrastructure into a general-purpose model that can be used by 3rd party anti-malware vendors. The protected process infrastructure only allows trusted, signed code to load and has built-in defense against code injection attacks.
 
