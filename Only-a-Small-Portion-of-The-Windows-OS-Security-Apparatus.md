@@ -11,6 +11,11 @@
 
 <br>
 
+> [!Tip]\
+> Many of the features mentioned in the map above can be automatically deployed and configured via the [Harden Windows Security repository's](https://github.com/HotCakeX/Harden-Windows-Security) offerings.
+
+<br>
+
 <img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width= "300000" alt="horizontal super thin rainbow RGB line">
 
 <br>
