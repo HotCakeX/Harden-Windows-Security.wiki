@@ -1,6 +1,6 @@
 # Basic PowerShell Tricks and Notes Part 2
 
-This page is designed for beginners and newcomers to PowerShell who want to quickly learn the essential basics, the most frequently used syntaxes, elements and and tricks. It should help you jump start your journey as a PowerShell user.
+This page is designed for beginners and newcomers to PowerShell who want to quickly learn the essential basics, the most frequently used syntaxes, elements and tricks. It should help you jump start your journey as a PowerShell user.
 
 The main source for learning PowerShell is Microsoft Learn websites. There are extensive and complete guides about each command/cmdlet with examples.
 
@@ -12,6 +12,7 @@ This is part 2 of this series, find other parts here:
 
 * [Part 1](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Basic-PowerShell-tricks-and-notes)
 * [Part 3](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Basic-PowerShell-Tricks-and-Notes-Part-3)
+* [Part 4](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Basic-PowerShell-Tricks-and-Notes-Part-4)
 
 <br>
 
@@ -375,15 +376,6 @@ $ParentObject = [PSCustomObject]@{
 # Add the $CustomObject as a property to the $ParentObject
 Add-Member -InputObject $ParentObject -MemberType NoteProperty -Name Child -Value $CustomObject
 ```
-
-<br>
-
-## Some Best Practices for Powershell Code
-
-1. Specify variable types explicitly
-2. Use Single quotes instead of double quotes for strings whenever possible, for example when the string value isn't interpolated.
-
-You can access the settings page of PowerShell extension in VS Code and enable options that automatically apply the aforementioned best practices when you format your code with (CTRL + Shift + F) shortcut.
 
 <br>
 
