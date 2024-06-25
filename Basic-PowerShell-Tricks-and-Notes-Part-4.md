@@ -170,3 +170,15 @@ For comparison, the following command takes ~20 minutes to complete on my system
 ```
 
 <br>
+
+## How To View The Loaded Assemblies In PowerShell
+
+```PowerShell
+[System.AppDomain]::CurrentDomain.GetAssemblies() | 
+Where-Object -FilterScript { $_.Location } | 
+Sort-Object -Property FullName | 
+Select-Object -Property FullName, Location, GlobalAssemblyCache, IsFullyTrusted | 
+Out-GridView -OutputMode Multiple
+```
+
+<br>
