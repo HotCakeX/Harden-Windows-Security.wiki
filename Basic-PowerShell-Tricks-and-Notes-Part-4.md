@@ -215,4 +215,9 @@ Manually importing DLLs can be advantageous, particularly when transitioning fro
 
 To streamline this process, incorporate that code into your `RootModule.psm1` or `ScriptsToProcess.ps1` file. This ensures the code executes solely during the module's import phase, optimizing performance.
 
+> [!NOTE]\
+> The `-ReferencedAssemblies` in `Add-Type -Path <Paths> -ReferencedAssemblies <Assemblies>` uses lazy loading, if a referenced assembly is not part of the type being added or the type doesn't reference a member from that assembly, nothing really happens.
+>
+> Shout out to [SeeminglyScience](https://github.com/SeeminglyScience) for providing this info.
+
 <br>
