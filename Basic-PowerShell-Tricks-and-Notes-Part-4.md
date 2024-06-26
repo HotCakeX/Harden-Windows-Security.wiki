@@ -221,3 +221,43 @@ To streamline this process, incorporate that code into your `RootModule.psm1` or
 > Shout out to [SeeminglyScience](https://github.com/SeeminglyScience) for providing this info.
 
 <br>
+
+## Instead of PSCustomObjects, Define And Use Custom Types Wherever Possible
+
+If you don't need the extra features of PSCustomObjects such as dynamically adding/removing properties then consider defining and using custom classes in `C#` and use them in PowerShell. They are at least twice faster and this is very visible in loops. Run the benchmark below to see the difference.
+
+<br>
+
+```PowerShell
+# Define a C# class in PowerShell
+Add-Type -TypeDefinition @'
+public class CustomCSharpClass {
+    public string Property { get; set; }
+    public CustomCSharpClass(string property) {
+        Property = property;
+    }
+}
+'@
+
+# Benchmark PSCustomObject creation
+$psCustomObjectTime = Measure-Command {
+    for ($i = 0; $i -lt 10000; $i++) {
+        $obj = [PSCustomObject]@{Property = 'Value' }
+    }
+}
+
+# Benchmark C# class object creation
+$csharpClassTime = Measure-Command {
+    for ($i = 0; $i -lt 10000; $i++) {
+        $obj = [CustomCSharpClass]::new(
+            'Value'
+        )
+    }
+}
+
+# Output the results
+"PSCustomObject creation time: $($psCustomObjectTime.TotalMilliseconds) ms"
+"C# class object creation time: $($csharpClassTime.TotalMilliseconds) ms"
+```
+
+<br>
