@@ -90,3 +90,9 @@
 - <img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Gifs/wings/redwings.gif" width="20"> [RunSpaces In PowerShell](https://github.com/HotCakeX/Harden-Windows-Security/wiki/RunSpaces-In-PowerShell)
 
 <br>
+
+## <img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Gifs/wings/whitewings.gif" width="30"> [Microsoft Cloud](#-powershell)
+
+- <img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/Gifs/wings/whitewings.gif" width="23">[ Microsoft Graph Explorer and API Basics](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Microsoft-Graph-Explorer-and-API-Basics)
+
+<br>
