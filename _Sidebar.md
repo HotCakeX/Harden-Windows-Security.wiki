@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/SVG/Welcome%20to%20the%20wiki%202.svg" width="210" alt="Welcome to Harden Windows Security Wiki">
+<a href="https://github.com/HotCakeX/Harden-Windows-Security/wiki"> <img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/SVG/Welcome%20to%20the%20wiki%202.svg" width="210" alt="Welcome to Harden Windows Security Wiki"> </a>
 
 </div>
 
