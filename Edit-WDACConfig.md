@@ -18,7 +18,6 @@ Edit-WDACConfig
      [-NoUserPEs]
      [-SpecificFileNameLevel <String>]
      [-LogSize <UInt64>]
-     [-SkipVersionCheck]
      [<CommonParameters>]
 ```
 
@@ -230,7 +229,6 @@ Edit-WDACConfig
      [-PolicyPath <FileInfo>]
      -SuppPolicyPaths <FileInfo[]>
      [-KeepOldSupplementalPolicies]
-     [-SkipVersionCheck]
      [<CommonParameters>]
 ```
 
@@ -329,7 +327,6 @@ Edit-WDACConfig
      -CurrentBasePolicyName <String[]>
      -NewBasePolicyType <String>
      [-RequireEVSigners]
-     [-SkipVersionCheck]
      [<CommonParameters>]
 ```
 
