@@ -17,7 +17,6 @@ New-DenyWDACConfig
     [-SpecificFileNameLevel <String>]
     [-NoUserPEs]
     [-NoScript]
-    [-WhatIf]
     [-Confirm]
     [<CommonParameters>]
 ```
