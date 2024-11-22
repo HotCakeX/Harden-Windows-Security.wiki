@@ -151,7 +151,7 @@ Launch `regedit.exe` to enable the built-in Administrator account in WinRE. Afte
 
 Once the recovery steps are complete, use `lusrmgr.msc` to disable the built-in Administrator account for security reasons.
 
-> [!TIP]\
+> [!NOTE]\
 >
 > To enable the built-in Administrator account with a blank password from WinRE:
 >
