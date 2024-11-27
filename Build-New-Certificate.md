@@ -21,7 +21,7 @@ You will see a prompt asking for password during certificate building process. T
 
 <br>
 
-> [!IMPORTANT]\
+> [!NOTE]\
 >  HSM (Hardware Security Module)
 >
 > The most secure method of storing code signing certificates is to use a hardware security module (HSM) or a similar device. Furthermore, obtaining certificates from a regulated or publicly trusted certificate authority (CA) requires the use of an HSM. The HSMs must also comply with the Federal Information Processing Standards (FIPS).
