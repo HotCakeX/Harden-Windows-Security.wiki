@@ -2,7 +2,7 @@
 
 AppControl Manager is a modern secure app that provides easy to use graphical user interface to manage App Control and Code Integrity on your device.
 
-The short-term goal is for the AppControl manager to reach feature parity with the [WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) PowerShell module, as fast as possible, and then to surpass it with new unique features and improvements.
+The short-term goal is for the AppControl manager to reach feature parity with the [WDACConfig](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WDACConfig) Powershell module, as fast as possible, and then to surpass it with new unique features and improvements.
 
 > [!IMPORTANT]\
 > The AppControl Manager application is built publicly using a [GitHub action](https://github.com/HotCakeX/Harden-Windows-Security/actions/workflows/Build%20AppControl%20Manager%20MSIX%20Package.yml) and uploaded to the GitHub release. The action uses [Artifact Attestation](https://github.com/HotCakeX/Harden-Windows-Security/attestations) and [SBOM (Software Bill of Materials)](https://github.com/HotCakeX/Harden-Windows-Security/network/dependencies) generation to comply with [SLSA](https://slsa.dev/spec/v1.0/levels) level 2 and [security standards](https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds). The source code as well as the package is [uploaded to Virus Total](https://github.com/HotCakeX/Harden-Windows-Security/actions/workflows/VirusTotal.yml) automatically. Also [GitHub's CodeQL Advanced workflow](https://github.com/HotCakeX/Harden-Windows-Security/actions/workflows/codeql.yml) with extended security model scans the entire repository.
@@ -21,7 +21,6 @@ Use the following PowerShell [command](https://github.com/HotCakeX/Harden-Window
 
 > [!TIP]\
 > [AppControl Manager supports auto-update and has built-in updater.](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Update)
-
 
 <br>
 
@@ -169,5 +168,23 @@ Here is the complete list of all of the URLs the AppControl Manager application 
 | https://icons8.com | Mentioned in the Links section at the bottom of the About section in Settings as credit |
 
 </div>
+
+<br>
+
+## How To Install AppControl Manager Completely Offline?
+
+1. Download [this PowerShell script](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/Harden-Windows-Security.ps1).
+
+2. Have `SignTool.exe`. You can find it in [here](https://www.nuget.org/packages/Microsoft.Windows.SDK.BuildTools/) if you don't already have it.
+
+3. Download the latest MSIX package of the AppControl Manager from the [GitHub releases](https://github.com/HotCakeX/Harden-Windows-Security/releases) or build it from [the source code](https://github.com/HotCakeX/Harden-Windows-Security/tree/main/AppControl%20Manager) yourself.
+
+4. Start an elevated PowerShell and import the script file via `Import-Module "Path to script file"`.
+
+5. Use the following syntax to Install the AppControl Manager
+
+```powershell
+AppControl -MSIXPath "Path To the MSIX" -SignTool "Path to signtool.exe" -Verbose
+```
 
 <br>
