@@ -188,3 +188,15 @@ AppControl -MSIXPath "Path To the MSIX" -SignTool "Path to signtool.exe" -Verbos
 ```
 
 <br>
+
+# FAQs
+
+* Q: Why isn't AppControl Manager on Microsoft Store?
+* A: Because Microsoft Store currently does not accept apps that require Administrator privileges to run (i.e., MediumIL).
+
+<br>
+
+* Q: Why isn't the MSIX package pre-signed?
+* A: Because I haven't started paying for a code-signing certificate yet.
+
+<br>
