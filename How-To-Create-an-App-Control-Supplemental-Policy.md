@@ -43,3 +43,17 @@ After you've submitted the necessary details, press the `Create Supplemental Pol
 You can customize the XML file further using different pages and features of the AppControl Manager.
 
 <br>
+
+### FAQs
+
+Q: What happens if you create a supplemental policy with the same name as an existing one?
+
+A: Although not recommended as it will make it hard to differentiate between the two in [System Information](https://github.com/HotCakeX/Harden-Windows-Security/wiki/System-Information), you can create a supplemental policy with the same name as an existing one. It won't overwrite the existing one as they will still have different PolicyIDs.
+
+<br>
+
+Q: What if you create a supplemental policy for an app and then that app is updated?
+
+A: It all depends on the level you selected for the supplemental policy. If you selected `File Publisher` or `Publisher`, then the policy will still apply to the updated app as long as it is signed by the same publisher. If you selected `Hash`, then the policy will no longer apply to the updated app as the binaries are changed. You will have to scan the new binaries and create a new supplemental policy for them and preferably remove the old one.
+
+<br>
