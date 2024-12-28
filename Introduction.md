@@ -35,11 +35,83 @@ This fundamentally changes the security landscape. Instead of allowing everythin
 
 By preventing the execution of any unauthorized files or programs, App Control imposes significant barriers to attackers, potentially deterring them from even attempting to breach your system. For instance, even if an attacker manages to deceive you into downloading seemingly legitimate software or file to exploit vulnerabilities or infect your device (such as through social engineering, phishing and other techniques), it will be denied execution unless it adheres to the locally defined policy(ies) on your system.
 
+> [!TIP]\
+> [App Control Frequently Asked Questions (FAQs)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Application-Control-(WDAC)-Frequently-Asked-Questions-(FAQs))
+
+<br>
+
+## What Are The Different Ways to Use App Control in Windows?
+
 Windows includes a feature called [Smart App Control](https://support.microsoft.com/en-us/topic/what-is-smart-app-control-285ea03d-fa88-4d56-882e-6698afdb7003). It acts as a fully automated Application Control system for your device. Being fully automated means it cannot be manually configured or overridden. Smart App Control leverages [the Microsoft Intelligent Security Graph](https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/use-appcontrol-with-intelligent-security-graph#how-does-wdac-work-with-the-isg), which utilizes AI and advanced technologies to assess whether a file or program is safe to execute.
 
 For those seeking more granular control, [**the AppControl Manager**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/AppControl-Manager) offers a highly intuitive graphical interface. It allows you to create detailed policies, specifying which files or programs are permitted to run. Policies can be defined using various criteria within the XML format. For example, you can create rules to block all files from running in a particular folder or allow only files signed with a specific certificate, effectively blocking unsigned or differently signed files. AppControl Manager provides a comprehensive suite of tools to manage and configure App Control on your system. With all functionalities built directly into the app, it eliminates the need to switch between different tools or interfaces, making the process seamless and efficient.
 
 App Control is deeply integrated into Windows core and a component known as Code Integrity is mainly responsible for enforcing App Control policies that we create. It runs very early during the system boot, ensuring tight policy enforcement from the very beginning.
+
+<br>
+
+## App Control Concepts and Keywords
+
+### Base Policy
+
+App Control policies come in different types, one of which is the base policy. A base policy is a standalone policy that can be deployed independently, without relying on other policies. It can contain both allow and deny rules. Multiple base policies can coexist on the same system.
+
+<br>
+
+### Supplemental policy
+
+Supplemental policies depend on base policies and cannot function without an associated base policy. The only purpose of a supplemental policy is to add more allow rules to a base policy, thereby expanding its scope.
+
+<br>
+
+### AppID Tagging Policy
+
+This type of policy does not allow or block any files. Instead, it programmatically tags files and programs based on the rules defined within it. Other programs can then detect these tags and treat the tagged programs differently.
+
+<br>
+
+### Table: Policy Types and Their Capabilities
+
+| Features                                                                    | Base Policy | Supplemental Policy | AppID Tagging Policy |
+|-----------------------------------------------------------------------------|-------------|---------------------|----------------------|
+| Can be Standalone                                                           | Yes         | No                  | Yes                  |
+| Can Have Deny Rules                                                         | Yes         | No                  | No                   |
+| Applies to User and Kernel Mode Files?                                      | Yes         | Yes                 | No - User Mode only                   |
+| Can be Signed                                                               | Yes         | Yes                 | Yes                  |
+| Can the Signed Version be Removed Without Access to the Certificate?          | No          | Yes                 | No                   |
+| Can be Used for Auditing                                                    | Yes         | No                  | No                   |
+
+<br>
+
+### Policy ID
+
+All policy types are assigned a unique ID in GUID format. No two policies with the same ID can exist on the same system. Attempting to deploy a policy with a duplicate ID will overwrite the existing policy.
+
+<br>
+
+### Deployment
+
+The terms deploy or deployment refer to the process of installing policies on the system. Deployment involves:
+
+* Copying the policy to specific system locations.
+
+* Refreshing the system's policy repository to recognize and enforce the new policies.
+
+<br>
+
+### Audit Mode
+
+Audit Mode is a feature available for base policies. When deployed in audit mode, the policy does not block any files. Instead, it generates event logs for any files that would have been blocked if the policy were deployed in enforced mode.
+
+<br>
+
+### Enforced Mode
+
+If a policy is not deployed in audit mode, it is considered to be in enforced mode. In this mode:
+
+* The policy enforces its rules by allowing specified files and programs.
+
+* All other files and programs are blocked.
 
 <br>
 
