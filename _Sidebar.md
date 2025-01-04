@@ -22,6 +22,8 @@
 - [Get Secure Policy Settings](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Get-Secure-Policy-Settings)
 - [Update](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Update)
 - [Sidebar](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Sidebar)
+- [Validate Policies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Validate-Policies)
+- [View File Certificates](https://github.com/HotCakeX/Harden-Windows-Security/wiki/View-File-Certificates)
 
 <br>
 
