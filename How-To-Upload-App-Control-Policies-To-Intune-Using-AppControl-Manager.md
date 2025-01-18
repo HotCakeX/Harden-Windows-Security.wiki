@@ -12,11 +12,17 @@ To do that, navigate to the [Deploy App Control Policy](https://github.com/HotCa
 
 <br>
 
+<br>
+
 <img src="https://raw.githubusercontent.com/HotCakeX/.github/7ccc3793b4d21d2fe7d5a79b56d1cc78fa1d0aac/Pictures/PNG%20and%20JPG/How%20To%20Upload%20App%20Control%20Policies%20To%20Intune%20Using%20AppControl%20Manager/Azure%20SignIn%20page.png" Height="600" alt="Azure Sign in pages">
 
 <br>
 
+<br>
+
 <img src="https://raw.githubusercontent.com/HotCakeX/.github/7ccc3793b4d21d2fe7d5a79b56d1cc78fa1d0aac/Pictures/PNG%20and%20JPG/How%20To%20Upload%20App%20Control%20Policies%20To%20Intune%20Using%20AppControl%20Manager/Permissions%20acceptance%20page.png" alt="Azure Permissions page">
+
+<br>
 
 <br>
 
@@ -47,6 +53,8 @@ The name defined in the XML file will become the name of the corresponding Intun
 You can optionally use the `Refresh` button and select a group to assign to the policies you upload to Intune.
 
 <img src="https://raw.githubusercontent.com/HotCakeX/.github/7ccc3793b4d21d2fe7d5a79b56d1cc78fa1d0aac/Pictures/PNG%20and%20JPG/How%20To%20Upload%20App%20Control%20Policies%20To%20Intune%20Using%20AppControl%20Manager/Group%20Names.png" alt="Intune Groups DropDown">
+
+<br>
 
 <br>
 
