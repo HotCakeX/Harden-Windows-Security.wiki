@@ -46,7 +46,7 @@ By ensuring these permissions are in place, you can seamlessly deploy App Contro
 
 ## Select Policies To Deploy
 
-Select one or more XML files to deploy to Intune. You have the option to deploy them as-is (unsigned) or cryptographically sign them before deployment. Each XML file will be deployed as a separate Intune configuration policy, as Intune does not allow two OMA-URI custom policies to exist within the same configuration policy.
+Select one or more XML files to deploy to Intune. You have the option to deploy them as-is (unsigned) or cryptographically sign them before deployment. Each XML file will be deployed as a separate Intune configuration policy for better management of policies.
 
 The name defined in the XML file will become the name of the corresponding Intune configuration policy visible in the Intune portal.
 
