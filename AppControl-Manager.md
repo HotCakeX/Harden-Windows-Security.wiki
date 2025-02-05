@@ -228,6 +228,8 @@ AppControl -MSIXPath "Path To the MSIX" -SignTool "Path to signtool.exe" -Verbos
 
 You can build the AppControl Manager application directly from the source code locally on your device without using any 3rd party tools in a completely automated way.
 
+It will create the MSIXBundle file containing the X64 and ARM64 MSIX packages. You can even optionally chain it with the [Bootstrapper script](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/Harden-Windows-Security.ps1) to sign and install the application on your system at the end.
+
 <details>
 
 <summary>
@@ -237,13 +239,17 @@ Click/Tap here to see the PowerShell code
 <br>
 
 ```powershell
+# Requires -Version 5.1
+# Requires -RunAsAdministrator
+# Start the stopwatch
+$Stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
 [System.String]$RepoUrl = 'https://github.com/HotCakeX/Harden-Windows-Security/archive/refs/heads/main.zip'
 [System.String]$ZipPath = [System.IO.Path]::Combine($env:TEMP, 'HardenWindowsSecurity.zip')
-[System.String]$ExtractPath = $PWD
+[System.String]$InitialWorkingDirectory = $PWD
 Invoke-WebRequest -Uri $RepoUrl -OutFile $ZipPath
-Expand-Archive -Path $ZipPath -DestinationPath $ExtractPath -Force
-[System.String]$PathToNavigateTo = [System.IO.Path]::Combine($ExtractPath, 'Harden-Windows-Security-main', 'AppControl Manager')
-Set-Location -Path $PathToNavigateTo
+Expand-Archive -Path $ZipPath -DestinationPath $InitialWorkingDirectory -Force
+[System.String]$AppControlManagerDirectory = [System.IO.Path]::Combine($InitialWorkingDirectory, 'Harden-Windows-Security-main', 'AppControl Manager')
+Set-Location -Path $AppControlManagerDirectory
 
 winget source update
 winget install --id Microsoft.DotNet.SDK.9 --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
@@ -258,16 +264,191 @@ winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --accept-pack
 # Downloads the online installer and automatically runs it and installs the full Windows SDK
 winget install --id Microsoft.WindowsSDK.10.0.26100 --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
 
+# https://github.com/microsoft/winget-cli/issues/1705
 winget install --id Microsoft.AppInstaller --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
+
 winget install --id Microsoft.VCRedist.2015+.x64 --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
-winget install --id Microsoft.VCRedist.2015+.x86 --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
 
 # Refresh the environment variables so the current session detects the new dotnet installation
-$Env:Path = [System.Environment]::GetEnvironmentVariable('Path', [System.EnvironmentVariableTarget]::Machine) + ';' + 
+$Env:Path = [System.Environment]::GetEnvironmentVariable('Path', [System.EnvironmentVariableTarget]::Machine) + ';' +
 [System.Environment]::GetEnvironmentVariable('Path', [System.EnvironmentVariableTarget]::User)
 
+Write-Host -Object "`nChecking .NET info`n`n" -ForegroundColor Magenta
+dotnet --info
+Write-Host -Object "`nListing installed .NET SDKs`n`n" -ForegroundColor Magenta
+dotnet --list-sdks
+
+# https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-build
+# https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference
+# https://learn.microsoft.com/en-us/visualstudio/msbuild/common-msbuild-project-properties
+
+# Generate for X64 architecture
 dotnet build 'AppControl Manager.sln' --configuration Release --verbosity normal /p:Platform=x64
-dotnet msbuild 'AppControl Manager.sln' /p:Configuration=Release /p:AppxPackageDir="MSIXOutput\" /p:GenerateAppxPackageOnBuild=true /p:Platform=x64 -v:normal
+dotnet msbuild 'AppControl Manager.sln' /p:Configuration=Release /p:AppxPackageDir="MSIXOutputX64\" /p:GenerateAppxPackageOnBuild=true /p:Platform=x64 -v:normal
+# Generate for ARM64 architecture
+dotnet build 'AppControl Manager.sln' --configuration Release --verbosity normal /p:Platform=ARM64
+dotnet msbuild 'AppControl Manager.sln' /p:Configuration=Release /p:AppxPackageDir="MSIXOutputARM64\" /p:GenerateAppxPackageOnBuild=true /p:Platform=ARM64 -v:normal
+
+Function Get-MSIXFile {
+    Param(
+        [System.String]$BasePath,
+        [System.String]$FolderPattern,
+        [System.String]$FileNamePattern,
+        [System.String]$ErrorMessageFolder,
+        [System.String]$ErrorMessageFile
+    )
+    # Get all subdirectories in the base path matching the folder pattern
+    [System.String[]]$Folders = [System.IO.Directory]::GetDirectories($BasePath)
+    [System.String]$DetectedFolder = $null
+    foreach ($Folder in $Folders) {
+        if ([System.Text.RegularExpressions.Regex]::IsMatch($Folder, $FolderPattern)) {
+            $DetectedFolder = $Folder
+            break
+        }
+    }
+
+    if (!$DetectedFolder) {
+        Throw [System.InvalidOperationException]::New($ErrorMessageFolder)
+    }
+
+    # Get the full path of the first file matching the file name pattern inside the found folder
+    [System.String[]]$Files = [System.IO.Directory]::GetFiles($DetectedFolder)
+    [System.String]$DetectedFile = $null
+    foreach ($File in $Files) {
+        if ([System.Text.RegularExpressions.Regex]::IsMatch($File, $FileNamePattern)) {
+            $DetectedFile = $File
+            break
+        }
+    }
+
+    if (!$DetectedFile) {
+        Throw [System.InvalidOperationException]::New($ErrorMessageFile)
+    }
+    return $DetectedFile
+}
+
+#region Finding X64 outputs
+[System.String]$FinalMSIXX64Path = Get-MSIXFile -BasePath ([System.IO.Path]::Combine($PWD.Path, 'MSIXOutputX64')) -FolderPattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_Test' -FileNamePattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_x64\.msix' -ErrorMessageFolder 'Could not find the directory for X64 MSIX file' -ErrorMessageFile 'Could not find the X64 MSIX file'
+[System.String]$FinalMSIXX64Name = [System.IO.Path]::GetFileName($FinalMSIXX64Path)
+#endregion
+
+#region Finding ARM64 outputs
+[System.String]$FinalMSIXARM64Path = Get-MSIXFile -BasePath ([System.IO.Path]::Combine($PWD.Path, 'MSIXOutputARM64')) -FolderPattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_Test' -FileNamePattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_arm64\.msix' -ErrorMessageFolder 'Could not find the directory for ARM64 MSIX file' -ErrorMessageFile 'Could not find the ARM64 MSIX file'
+[System.String]$FinalMSIXARM64Name = [System.IO.Path]::GetFileName($FinalMSIXARM64Path)
+#endregion
+
+#region Detect and Validate File Versions
+[System.Text.RegularExpressions.Regex]$versionRegexX64 = [System.Text.RegularExpressions.Regex]::New('AppControl Manager_(\d+\.\d+\.\d+\.\d+)_x64\.msix')
+[System.Text.RegularExpressions.Regex]$versionRegexARM64 = [System.Text.RegularExpressions.Regex]::New('AppControl Manager_(\d+\.\d+\.\d+\.\d+)_arm64\.msix')
+
+[System.Text.RegularExpressions.Match]$MatchX64 = $versionRegexX64.Match($FinalMSIXX64Name)
+[System.Text.RegularExpressions.Match]$MatchARM64 = $versionRegexARM64.Match($FinalMSIXARM64Name)
+
+if (!$MatchX64.Success) {
+    Throw [System.InvalidOperationException]::New('Could not detect version from X64 file name')
+}
+
+if (!$MatchARM64.Success) {
+    Throw [System.InvalidOperationException]::New('Could not detect version from ARM64 file name')
+}
+
+[System.String]$versionX64 = $MatchX64.Groups[1].Value
+[System.String]$versionARM64 = $MatchARM64.Groups[1].Value
+
+if ($versionX64 -ne $versionARM64) {
+    Throw [System.InvalidOperationException]::New('The versions in X64 and ARM64 files do not match')
+}
+
+# Craft the file name for the MSIX Bundle file
+[System.String]$FinalBundleFileName = "AppControl Manager_$versionX64.msixbundle"
+#endregion
+
+# Creating the directory where the MSIX packages will be copied to
+[System.String]$MSIXBundleOutput = [System.IO.Directory]::CreateDirectory([System.IO.Path]::Combine($AppControlManagerDirectory, 'MSIXBundleOutput')).FullName
+
+[System.IO.File]::Copy($FinalMSIXX64Path, [System.IO.Path]::Combine($MSIXBundleOutput, $FinalMSIXX64Name), $true)
+[System.IO.File]::Copy($FinalMSIXARM64Path, [System.IO.Path]::Combine($MSIXBundleOutput, $FinalMSIXARM64Name), $true)
+
+# The path to the final MSIX Bundle file
+[System.String]$MSIXBundle = [System.IO.Path]::Combine($MSIXBundleOutput, $FinalBundleFileName)
+
+Function Get-MakeAppxPath {
+    [System.String]$BasePath = 'C:\Program Files (x86)\Windows Kits\10\bin'
+
+    # Get all subdirectories under the base path
+    [System.String[]]$VersionDirs = [System.IO.Directory]::GetDirectories($BasePath)
+
+    # Initialize the highest version with a minimal version value.
+    [System.Version]$HighestVersion = [System.Version]::New('0.0.0.0')
+    [System.String]$HighestVersionFolder = $null
+
+    # Loop through each directory to find the highest version folder.
+    foreach ($Dir in $VersionDirs) {
+        # Extract the folder name
+        [System.String]$FolderName = [System.IO.Path]::GetFileName($Dir)
+        [System.Version]$CurrentVersion = $null
+        # Try parsing the folder name as a Version.
+        if ([System.Version]::TryParse($FolderName, [ref] $CurrentVersion)) {
+            # Compare versions
+            if ($CurrentVersion.CompareTo($HighestVersion) -gt 0) {
+                $HighestVersion = $CurrentVersion
+                $HighestVersionFolder = $FolderName
+            }
+        }
+    }
+
+    # If no valid version folder is found
+    if (!$HighestVersionFolder) {
+        throw [System.IO.DirectoryNotFoundException]::New("No valid version directories found in $BasePath")
+    }
+
+    [string]$CPUArch = @{AMD64 = 'x64'; ARM64 = 'arm64' }[$Env:PROCESSOR_ARCHITECTURE]
+    if ([System.String]::IsNullOrWhiteSpace($CPUArch)) { throw [System.PlatformNotSupportedException]::New('Only AMD64 and ARM64 architectures are supported.') }
+
+    # Combine the base path, the highest version folder, the architecture folder, and the file name.
+    [System.String]$MakeAppxPath = [System.IO.Path]::Combine($BasePath, $HighestVersionFolder, $CPUArch, 'makeappx.exe')
+
+    return $MakeAppxPath
+}
+
+[System.String]$MakeAppxPath = Get-MakeAppxPath
+
+if ([System.string]::IsNullOrWhiteSpace($MakeAppxPath)) {
+    throw [System.IO.FileNotFoundException]::New('Could not find the makeappx.exe')
+}
+
+# https://learn.microsoft.com/en-us/windows/win32/appxpkg/make-appx-package--makeappx-exe-#to-create-a-package-bundle-using-a-directory-structure
+. $MakeAppxPath bundle /d $MSIXBundleOutput /p $MSIXBundle /o /v
+
+if ($LASTEXITCODE -ne 0) { Throw [System.InvalidOperationException]::New("MakeAppx failed creating the MSIXBundle. Exit Code: $LASTEXITCODE") }
+
+#Endregion
+
+Write-Host -Object "ARM64 MSIX File Path: $FinalMSIXARM64Path" -ForegroundColor Cyan
+Write-Host -Object "ARM64 MSIX File Name: $FinalMSIXARM64Name" -ForegroundColor Cyan
+
+Write-Host -Object "X64 MSIX File Path: $FinalMSIXX64Path" -ForegroundColor Green
+Write-Host -Object "X64 MSIX File Name: $FinalMSIXX64Name" -ForegroundColor Green
+
+Write-Host -Object "MSIX Bundle File Path: $MSIXBundle" -ForegroundColor Yellow
+Write-Host -Object "MSIX Bundle File Name: $FinalBundleFileName" -ForegroundColor Yellow
+
+$Stopwatch.Stop()
+
+$Elapsed = $Stopwatch.Elapsed
+[string]$Result = @"
+Execution Time:
+----------------------------
+Total Time   : $($Elapsed.ToString('g'))
+Hours        : $($Elapsed.Hours)
+Minutes      : $($Elapsed.Minutes)
+Seconds      : $($Elapsed.Seconds)
+Milliseconds : $($Elapsed.Milliseconds)
+----------------------------
+"@
+
+Write-Host -Object $Result -ForegroundColor Cyan
+
 ```
 
 <br>
