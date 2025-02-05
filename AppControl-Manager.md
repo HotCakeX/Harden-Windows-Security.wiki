@@ -241,6 +241,7 @@ It will create the MSIXBundle file containing the X64 and ARM64 MSIX packages. Y
 ```powershell
 # Requires -Version 5.1
 # Requires -RunAsAdministrator
+$ErrorActionPreference = 'Stop'
 # Start the stopwatch
 $Stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
 [System.String]$RepoUrl = 'https://github.com/HotCakeX/Harden-Windows-Security/archive/refs/heads/main.zip'
@@ -254,6 +255,8 @@ Set-Location -Path $AppControlManagerDirectory
 winget source update
 winget install --id Microsoft.DotNet.SDK.9 --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
 
+if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New('Failed to install .NET SDK') }
+
 # Downloads the online installer and automatically runs it and installs the build tools
 # https://learn.microsoft.com/en-us/windows/apps/windows-app-sdk/set-up-your-development-environment
 # https://learn.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-build-tools
@@ -261,13 +264,21 @@ winget install --id Microsoft.DotNet.SDK.9 --exact --accept-package-agreements -
 # https://learn.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-community
 winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget --override '--force --wait --passive --add Microsoft.VisualStudio.Workload.ManagedDesktop --add Microsoft.VisualStudio.Workload.MSBuildTools --add Microsoft.VisualStudio.Workload.UniversalBuildTools --add Microsoft.VisualStudio.ComponentGroup.WindowsAppSDK.Cs --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.v141.x86.x64 --includeRecommended'
 
+if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New('Failed to install Visual Studio Build Tools') }
+
 # Downloads the online installer and automatically runs it and installs the full Windows SDK
 winget install --id Microsoft.WindowsSDK.10.0.26100 --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
+
+if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New('Failed to install Windows SDK') }
 
 # https://github.com/microsoft/winget-cli/issues/1705
 winget install --id Microsoft.AppInstaller --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
 
+if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New('Failed to install App Installer') }
+
 winget install --id Microsoft.VCRedist.2015+.x64 --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
+
+if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New('Failed to install Visual C++ Redistributable') }
 
 # Refresh the environment variables so the current session detects the new dotnet installation
 $Env:Path = [System.Environment]::GetEnvironmentVariable('Path', [System.EnvironmentVariableTarget]::Machine) + ';' +
