@@ -233,7 +233,7 @@ It will create the MSIXBundle file containing the X64 and ARM64 MSIX packages. Y
 <details>
 
 <summary>
-Click/Tap here to see the PowerShell code
+✨ Click/Tap here to see the PowerShell code ✨
 </summary>
 
 <br>
