@@ -230,6 +230,8 @@ You can build the AppControl Manager application directly from the source code l
 
 It will create the MSIXBundle file containing the X64 and ARM64 MSIX packages. You can even optionally chain it with the [Bootstrapper script](https://github.com/HotCakeX/Harden-Windows-Security/blob/main/Harden-Windows-Security.ps1) to sign and install the application on your system at the end.
 
+The build process will generate complete log files and you can use the [MSBuild Structured Log Viewer](https://learn.microsoft.com/en-us/shows/visual-studio-toolbox/msbuild-structured-log-viewer) to inspect them.
+
 <details>
 
 <summary>
@@ -241,15 +243,18 @@ It will create the MSIXBundle file containing the X64 and ARM64 MSIX packages. Y
 ```powershell
 # Requires -Version 5.1
 # Requires -RunAsAdministrator
-$ErrorActionPreference = 'Stop'
+$global:ErrorActionPreference = 'Stop'
 # Start the stopwatch
 $Stopwatch = [System.Diagnostics.Stopwatch]::StartNew()
-[System.String]$RepoUrl = 'https://github.com/HotCakeX/Harden-Windows-Security/archive/refs/heads/main.zip'
-[System.String]$ZipPath = [System.IO.Path]::Combine($env:TEMP, 'HardenWindowsSecurity.zip')
+[System.String]$BranchName = "main"
+[System.String]$RepoName = "Harden-Windows-Security"
+[System.String]$RepoUrl = "https://github.com/HotCakeX/$RepoName/archive/refs/heads/$BranchName.zip"
+[System.String]$ZipPath = [System.IO.Path]::Combine($env:TEMP, "$RepoName.zip")
 [System.String]$InitialWorkingDirectory = $PWD
 Invoke-WebRequest -Uri $RepoUrl -OutFile $ZipPath
 Expand-Archive -Path $ZipPath -DestinationPath $InitialWorkingDirectory -Force
-[System.String]$AppControlManagerDirectory = [System.IO.Path]::Combine($InitialWorkingDirectory, 'Harden-Windows-Security-main', 'AppControl Manager')
+Remove-Item -Path $ZipPath -Force
+[System.String]$AppControlManagerDirectory = [System.IO.Path]::Combine($InitialWorkingDirectory, "$RepoName-$BranchName", 'AppControl Manager')
 Set-Location -Path $AppControlManagerDirectory
 
 winget source update
@@ -262,23 +267,11 @@ if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New('Failed
 # https://learn.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-build-tools
 # https://learn.microsoft.com/en-us/visualstudio/install/use-command-line-parameters-to-install-visual-studio
 # https://learn.microsoft.com/en-us/visualstudio/install/workload-component-id-vs-community
-winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget --override '--force --wait --passive --add Microsoft.VisualStudio.Workload.ManagedDesktop --add Microsoft.VisualStudio.Workload.MSBuildTools --add Microsoft.VisualStudio.Workload.UniversalBuildTools --add Microsoft.VisualStudio.ComponentGroup.WindowsAppSDK.Cs --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.v141.x86.x64 --includeRecommended'
+winget install --id Microsoft.VisualStudio.2022.BuildTools --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget --override '--force --wait --passive --add Microsoft.VisualStudio.Workload.ManagedDesktop --add Microsoft.VisualStudio.Workload.MSBuildTools --add Microsoft.VisualStudio.Workload.UniversalBuildTools --add Microsoft.VisualStudio.ComponentGroup.WindowsAppSDK.Cs --add Microsoft.VisualStudio.Component.VC.Tools.x86.x64 --add Microsoft.VisualStudio.Component.VC.v141.x86.x64 --add Microsoft.VisualStudio.Component.Windows11SDK.26100 --includeRecommended'
 
 if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New('Failed to install Visual Studio Build Tools') }
 
-# Downloads the online installer and automatically runs it and installs the full Windows SDK
-winget install --id Microsoft.WindowsSDK.10.0.26100 --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
-
-if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New('Failed to install Windows SDK') }
-
-# https://github.com/microsoft/winget-cli/issues/1705
-winget install --id Microsoft.AppInstaller --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
-
-if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New('Failed to install App Installer') }
-
 winget install --id Microsoft.VCRedist.2015+.x64 --exact --accept-package-agreements --accept-source-agreements --uninstall-previous --force --source winget
-
-if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New('Failed to install Visual C++ Redistributable') }
 
 # Refresh the environment variables so the current session detects the new dotnet installation
 $Env:Path = [System.Environment]::GetEnvironmentVariable('Path', [System.EnvironmentVariableTarget]::Machine) + ';' +
@@ -289,16 +282,74 @@ dotnet --info
 Write-Host -Object "`nListing installed .NET SDKs`n`n" -ForegroundColor Magenta
 dotnet --list-sdks
 
+Function Find-mspdbcmf {
+    # "-products *" is necessary to detect BuildTools too
+    [string]$VisualStudioPath = . 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe' -prerelease -latest -property resolvedInstallationPath -products *
+
+    [string]$BasePath = [System.IO.Path]::Combine($VisualStudioPath, 'VC', 'Tools', 'MSVC')
+
+    # Get all subdirectories under the base path
+    [System.String[]]$VersionDirs = [System.IO.Directory]::GetDirectories($BasePath)
+
+    # Initialize the highest version with a minimal version value.
+    [System.Version]$HighestVersion = [System.Version]::New('0.0.0.0')
+    [System.String]$HighestVersionFolder = $null
+
+    # Loop through each directory to find the highest version folder.
+    foreach ($Dir in $VersionDirs) {
+        # Extract the folder name
+        [System.String]$FolderName = [System.IO.Path]::GetFileName($Dir)
+        [System.Version]$CurrentVersion = $null
+        # Try parsing the folder name as a Version.
+        if ([System.Version]::TryParse($FolderName, [ref] $CurrentVersion)) {
+            # Compare versions
+            if ($CurrentVersion.CompareTo($HighestVersion) -gt 0) {
+                $HighestVersion = $CurrentVersion
+                $HighestVersionFolder = $FolderName
+            }
+        }
+    }
+
+    # If no valid version folder is found
+    if (!$HighestVersionFolder) {
+        throw [System.IO.DirectoryNotFoundException]::New("No valid version directories found in $BasePath")
+    }
+
+    # Combine the base path, the highest version folder, the architecture folder, and the file name.
+    [System.String]$mspdbcmfPath = [System.IO.Path]::Combine($BasePath, $HighestVersionFolder, 'bin', 'Hostx64', 'x64', 'mspdbcmf.exe')
+
+    if (![System.IO.File]::Exists($mspdbcmfPath)) {
+        throw [System.IO.FileNotFoundException]::New("mspdbcmf.exe not found at $mspdbcmfPath")
+    }
+
+    return $mspdbcmfPath
+}
+
+[string]$mspdbcmfPath = Find-mspdbcmf
+
+# https://github.com/Microsoft/vswhere/wiki/Start-Developer-Command-Prompt#using-powershell
+$installationPath = . 'C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe' -prerelease -latest -property installationPath
+if ($installationPath -and (Test-Path -Path "$installationPath\Common7\Tools\vsdevcmd.bat" -PathType Leaf)) {
+    & "${env:COMSPEC}" /s /c "`"$installationPath\Common7\Tools\vsdevcmd.bat`" -no_logo && set" | ForEach-Object -Process {
+        $name, $value = $_ -split '=', 2
+        Set-Content -Path env:\"$name" -Value $value -Force
+        Write-Host -Object "Setting environment variable: $name=$value"
+    }
+}
+
 # https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-build
 # https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-command-line-reference
 # https://learn.microsoft.com/en-us/visualstudio/msbuild/common-msbuild-project-properties
 
 # Generate for X64 architecture
-dotnet build 'AppControl Manager.sln' --configuration Release --verbosity normal /p:Platform=x64
-dotnet msbuild 'AppControl Manager.sln' /p:Configuration=Release /p:AppxPackageDir="MSIXOutputX64\" /p:GenerateAppxPackageOnBuild=true /p:Platform=x64 -v:normal
+dotnet build 'AppControl Manager.sln' --configuration Release --verbosity minimal /p:Platform=x64
+
+dotnet msbuild 'AppControl Manager.sln' /p:Configuration=Release /p:AppxPackageDir="MSIXOutputX64\" /p:GenerateAppxPackageOnBuild=true /p:Platform=x64 -v:minimal /p:MsPdbCmfExeFullpath=$mspdbcmfPath -bl:X64MSBuildLog.binlog
+
 # Generate for ARM64 architecture
-dotnet build 'AppControl Manager.sln' --configuration Release --verbosity normal /p:Platform=ARM64
-dotnet msbuild 'AppControl Manager.sln' /p:Configuration=Release /p:AppxPackageDir="MSIXOutputARM64\" /p:GenerateAppxPackageOnBuild=true /p:Platform=ARM64 -v:normal
+dotnet build 'AppControl Manager.sln' --configuration Release --verbosity minimal /p:Platform=ARM64
+
+dotnet msbuild 'AppControl Manager.sln' /p:Configuration=Release /p:AppxPackageDir="MSIXOutputARM64\" /p:GenerateAppxPackageOnBuild=true /p:Platform=ARM64 -v:minimal /p:MsPdbCmfExeFullpath=$mspdbcmfPath -bl:ARM64MSBuildLog.binlog
 
 Function Get-MSIXFile {
     Param(
@@ -341,11 +392,13 @@ Function Get-MSIXFile {
 #region Finding X64 outputs
 [System.String]$FinalMSIXX64Path = Get-MSIXFile -BasePath ([System.IO.Path]::Combine($PWD.Path, 'MSIXOutputX64')) -FolderPattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_Test' -FileNamePattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_x64\.msix' -ErrorMessageFolder 'Could not find the directory for X64 MSIX file' -ErrorMessageFile 'Could not find the X64 MSIX file'
 [System.String]$FinalMSIXX64Name = [System.IO.Path]::GetFileName($FinalMSIXX64Path)
+[System.String]$FinalMSIXX64SymbolPath = Get-MSIXFile -BasePath ([System.IO.Path]::Combine($PWD.Path, 'MSIXOutputX64')) -FolderPattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_Test' -FileNamePattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_x64\.msixsym' -ErrorMessageFolder 'Could not find the directory for X64 symbol file' -ErrorMessageFile 'Could not find the X64 symbol file'
 #endregion
 
 #region Finding ARM64 outputs
 [System.String]$FinalMSIXARM64Path = Get-MSIXFile -BasePath ([System.IO.Path]::Combine($PWD.Path, 'MSIXOutputARM64')) -FolderPattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_Test' -FileNamePattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_arm64\.msix' -ErrorMessageFolder 'Could not find the directory for ARM64 MSIX file' -ErrorMessageFile 'Could not find the ARM64 MSIX file'
 [System.String]$FinalMSIXARM64Name = [System.IO.Path]::GetFileName($FinalMSIXARM64Path)
+[System.String]$FinalMSIXARM64SymbolPath = Get-MSIXFile -BasePath ([System.IO.Path]::Combine($PWD.Path, 'MSIXOutputARM64')) -FolderPattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_Test' -FileNamePattern 'AppControl Manager_\d+\.\d+\.\d+\.\d+_arm64\.msixsym' -ErrorMessageFolder 'Could not find the directory for ARM64 symbol file' -ErrorMessageFile 'Could not find the ARM64 symbol file'
 #endregion
 
 #region Detect and Validate File Versions
@@ -435,19 +488,23 @@ if ($LASTEXITCODE -ne 0) { Throw [System.InvalidOperationException]::New("MakeAp
 
 #Endregion
 
-Write-Host -Object "ARM64 MSIX File Path: $FinalMSIXARM64Path" -ForegroundColor Cyan
-Write-Host -Object "ARM64 MSIX File Name: $FinalMSIXARM64Name" -ForegroundColor Cyan
-
 Write-Host -Object "X64 MSIX File Path: $FinalMSIXX64Path" -ForegroundColor Green
 Write-Host -Object "X64 MSIX File Name: $FinalMSIXX64Name" -ForegroundColor Green
+Write-Host -Object "X64 Symbols: $FinalMSIXX64SymbolPath" -ForegroundColor Green
+
+Write-Host -Object "ARM64 MSIX File Path: $FinalMSIXARM64Path" -ForegroundColor Cyan
+Write-Host -Object "ARM64 MSIX File Name: $FinalMSIXARM64Name" -ForegroundColor Cyan
+Write-Host -Object "ARM64 Symbols: $FinalMSIXARM64SymbolPath" -ForegroundColor Cyan
 
 Write-Host -Object "MSIX Bundle File Path: $MSIXBundle" -ForegroundColor Yellow
 Write-Host -Object "MSIX Bundle File Name: $FinalBundleFileName" -ForegroundColor Yellow
 
-$Stopwatch.Stop()
+if ($null -ne $Stopwatch) {
 
-$Elapsed = $Stopwatch.Elapsed
-[string]$Result = @"
+    $Stopwatch.Stop()
+
+    $Elapsed = $Stopwatch.Elapsed
+    [string]$Result = @"
 Execution Time:
 ----------------------------
 Total Time   : $($Elapsed.ToString('g'))
@@ -458,7 +515,8 @@ Milliseconds : $($Elapsed.Milliseconds)
 ----------------------------
 "@
 
-Write-Host -Object $Result -ForegroundColor Cyan
+    Write-Host -Object $Result -ForegroundColor Cyan
+}
 
 ```
 
