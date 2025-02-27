@@ -79,6 +79,6 @@ Keep in mind that file rules are only supported for user-mode files. Using file 
 * **Deploy After Creation**: If toggled, only the Deny policy XML file will be available in the [User Configuration directory](https://github.com/HotCakeX/Harden-Windows-Security/wiki/AppControl-Manager#where-is-the-user-configurations-directory) at the end of the operation. If it's not toggled, the CIP file will also be made available. Both files will have the same name as the policy name that you choose.
 
 > [!TIP]\
-> Use the ***More Information*** section to view examples and description of different patters that you can use in this section.
+> Use the ***More Information*** section to view examples and description of different patterns that you can use in this section.
 
 <br>
