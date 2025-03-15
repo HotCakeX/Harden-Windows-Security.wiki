@@ -10,6 +10,7 @@
 - [Create Supplemental Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Create-Supplemental-App-Control-Policy)
 - [System Information](https://github.com/HotCakeX/Harden-Windows-Security/wiki/System-Information)
 - [Configure Policy Rule Options](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Configure-Policy-Rule-Options)
+- [Policy Editor](https://github.com/HotCakeX/Harden-Windows-Security/wiki/PolicyEditor)
 - [Simulation](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Simulation)
 - [Allow New Apps](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Allow-New-Apps)
 - [Build New Certificate](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Build-New-Certificate)
