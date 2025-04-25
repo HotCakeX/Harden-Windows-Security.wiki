@@ -25,6 +25,7 @@
 - [Sidebar](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Sidebar)
 - [Validate Policies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Validate-Policies)
 - [View File Certificates](https://github.com/HotCakeX/Harden-Windows-Security/wiki/View-File-Certificates)
+- [Microsoft Graph](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Microsoft-Graph)
 
 <br>
 
