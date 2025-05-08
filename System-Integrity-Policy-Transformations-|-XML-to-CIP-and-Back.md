@@ -15,48 +15,6 @@ The transformations involve intricate manipulations at the byte level, precise s
 
 <br>
 
-## Table of Contents
-
-1. [Overview of XML ⇄ Binary Workflow](#overview-of-xml--binary-workflow)
-
-2. [XML to Binary Transformation](#xml-to-binary-transformation)
-
-   2.1. [Deserialization of XML](#deserialization-of-xml)
-
-   2.2. [Binary File Structure](#binary-file-structure)
-   
-   2.3. [Header Layout and Version Identifier](#header-layout-and-version-identifier)
-
-   2.4. [Body Serialization](#body-serialization)
-
-     - [Common Conventions](#common-conventions)
-     
-     - [Sections and Versioned Blocks](#sections-and-versioned-blocks)
-
-   2.5. [Finalizing the Binary](#finalizing-the-binary)
-
-   2.6. [Data Exclusions](#data-exclusions)
-
-3. [Binary to XML Transformation](#binary-to-xml-transformation)
-
-   3.1. [Extract Raw CIP Content](#extract-raw-cip-content)
-
-   3.2. [Header Parsing](#header-parsing)
-
-   3.3. [Body Parsing](#body-parsing)
-
-   3.4. [Reconstruction into Object Model](#reconstruction-into-object-model)
-
-   3.5. [XML Serialization](#xml-serialization)
-
-4. [Appendix: Version Tags Reference](#appendix-version-tags-reference)
-
-<br>
-
-<img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Gifs/1pxRainbowLine.gif" width="300000" alt="horizontal super thin rainbow RGB line">
-
-<br>
-
 ## Overview of XML ⇄ Binary Workflow
 
 1. **XML → Object Model**
