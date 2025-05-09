@@ -101,7 +101,7 @@ The **Version Identifier** serves to signal exactly which subsequent versioned b
 2. **FileRules Section**
    - Sorted by rule type and key properties.
    - For each rule:
-     - `uint32 Type` (0 = Deny, 1 = Allow, 2 = FileAttrib)
+     - `uint32 Type` (0 = Deny, 1 = Allow, 2 = FileAttrib, 3 = FileRule).
      - Optional `FileName` string.
      - `UInt64 MinimumFileVersion` (two `uint32`s).
      - Hash byte array.
