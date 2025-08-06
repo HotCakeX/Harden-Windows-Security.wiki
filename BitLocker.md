@@ -1,0 +1,1 @@
+# BitLocker <img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Bitlocker.png" alt="BitLocker"> | Harden System Security
