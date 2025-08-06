@@ -1,0 +1,1 @@
+# Microsoft Security Baselines <img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/Microsoft-Security-Baseline.png" alt="Microsoft Security Baselines"> | Harden System Security
