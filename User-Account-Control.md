@@ -1,0 +1,1 @@
+# User Account Control <img src="https://github.com/HotCakeX/Harden-Windows-Security/raw/main/images/UAC.png" alt="User Account Control aka UAC"> | Harden System Security
