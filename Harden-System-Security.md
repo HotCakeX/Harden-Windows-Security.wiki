@@ -65,7 +65,7 @@ Please feel free to open a discussion if you have any questions about the build 
 
 ## Documentation
 
-Full documentation for every single feature of the Harden System Security app is available on [the GitHub Wiki](https://github.com/HotCakeX/Harden-Windows-Security/wiki)
+Full documentation for every single feature of the Harden System Security app is available on [the GitHub Wiki](https://github.com/HotCakeX/Harden-Windows-Security/wiki#-harden-system-security--)
 
 <br>
 
