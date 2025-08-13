@@ -23,7 +23,7 @@ You can change the download URL of the Microsoft 365 Apps Security Baselines in 
 <br>
 
 > [!NOTE]  
-> When applying the Microsoft Security Baseline, Harden System Security app will **automatically download the latest version directly from Microsoft's servers** or from the URL you provided, process it entirely **in memory**, and apply it without writing any temporary files to disk. The same is true for verification or removal processes.
+> When applying the Microsoft 365 Apps Security Baseline, Harden System Security app will **automatically download the latest version directly from Microsoft's servers** or from the URL you provided, process it entirely **in memory**, and apply it without writing any temporary files to disk. The same is true for verification or removal processes.
 >  
 > While this approach increases development complexity, it significantly improves security by preventing malicious interference with temporary files before application.  
 >  
