@@ -31,7 +31,9 @@
 
 ## <img src="https://raw.githubusercontent.com/HotCakeX/.github/9b2e88aad5ba54000a24c904e1f473b039202691/Pictures/Harden%20System%20Security%20Icons/ICON-SVG-SIMPLIFIED.svg" width="30"> [Harden System Security](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Harden-System-Security)  <img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/PNG%20and%20JPG/New.png" alt="New Label" width="25">
 
+- [Protect](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Protect)
 - [Microsoft Security Baselines](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Microsoft-Security-Baselines)
+- [Microsoft Security Baselines Overrides](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Overrides-for-Microsoft-Security-Baseline)
 - [Microsoft 365 Apps Security Baseline](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Microsoft-365-Apps-Security-Baseline)
 - [Microsoft Defender](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Microsoft-Defender)
 - [Attack Surface Reduction](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Attack-Surface-Reduction)
@@ -52,6 +54,7 @@
 - [Group Policy Editor](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Group-Policy-Editor)
 - [Manage Installed Apps](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Manage-Installed-Apps)
 - [File Reputation](https://github.com/HotCakeX/Harden-Windows-Security/wiki/File-Reputation)
+- [Audit Policies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Audit-Policies)
 
 <br>
 
@@ -88,7 +91,6 @@
 - [Group Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Group-Policy)
 - [How to compact your OS and free up extra space](https://github.com/HotCakeX/Harden-Windows-Security/wiki/How-to-compact-your-OS-and-free-up-extra-space)
 - [Hyper V](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Hyper-V)
-- [Overrides for Microsoft Security Baseline](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Overrides-for-Microsoft-Security-Baseline)
 - [Git GitHub Desktop and Mandatory ASLR](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Git-GitHub-Desktop-and-Mandatory-ASLR)
 - [Signed and Verified commits with GitHub desktop](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Signed-and-Verified-commits-with-GitHub-desktop)
 - [About TLS, DNS, Encryption and OPSEC concepts](https://github.com/HotCakeX/Harden-Windows-Security/wiki/About-TLS,-DNS,-Encryption-and-OPSEC-concepts)
