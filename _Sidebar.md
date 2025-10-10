@@ -55,6 +55,7 @@
 - [Manage Installed Apps](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Manage-Installed-Apps)
 - [File Reputation](https://github.com/HotCakeX/Harden-Windows-Security/wiki/File-Reputation)
 - [Audit Policies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Audit-Policies)
+- [Cryptographic Bill of Materials](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Cryptographic-Bill-of-Materials)
 
 <br>
 
