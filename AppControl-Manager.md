@@ -289,10 +289,10 @@ AppControl.exe --action=DeployRMMBlockPolicy
 * #### Open an App Control policy in the Policy Editor
 
 ```powershell
-Start-Process "appcontrol-manager: --action=PolicyEditor --file=C:\Program Files\AppControl Manager\AllowMicrosoft.CIP"
+Start-Process 'appcontrol-manager: --action=PolicyEditor --file="C:\Program Files\AppControl Manager\AllowMicrosoft.CIP"'
 ```
 ```powershell
-Start-Process "appcontrol-manager: --action=PolicyEditor --file=C:\Program Files\AppControl Manager\AllowMicrosoft.xml"
+Start-Process 'appcontrol-manager: --action=PolicyEditor --file="C:\Program Files\AppControl Manager\AllowMicrosoft.xml"'
 ```
 
 * #### View File Signature
