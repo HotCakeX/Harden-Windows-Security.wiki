@@ -289,34 +289,34 @@ AppControl.exe --action=DeployRMMBlockPolicy
 * #### Open an App Control policy in the Policy Editor
 
 ```powershell
-Start-Process "appcontrol-manager:--action=PolicyEditor--file=C:\Program Files\AppControl Manager\AllowMicrosoft.CIP"
+Start-Process "appcontrol-manager: --action=PolicyEditor --file=C:\Program Files\AppControl Manager\AllowMicrosoft.CIP"
 ```
 ```powershell
-Start-Process "appcontrol-manager:--action=PolicyEditor--file=C:\Program Files\AppControl Manager\AllowMicrosoft.xml"
+Start-Process "appcontrol-manager: --action=PolicyEditor --file=C:\Program Files\AppControl Manager\AllowMicrosoft.xml"
 ```
 
 * #### View File Signature
 
 ```powershell
-Start-Process "appcontrol-manager:--action=FileSignature--file=C:\Path\SomeFile.exe"
+Start-Process "appcontrol-manager: --action=FileSignature --file=C:\Path\SomeFile.exe"
 ```
 
 * #### Get Code Integrity Hashes
 
 ```powershell
-Start-Process "appcontrol-manager:--action=FileHashes--file=C:\Path\SomeFile.exe"
+Start-Process "appcontrol-manager: --action=FileHashes --file=C:\Path\SomeFile.exe"
 ```
 
 * #### Deploy the RMM (Remote Monitoring and Management) Software Blocking Policy In Audit Mode
 
 ```powershell
-Start-Process "appcontrol-manager:--action=DeployRMMAuditPolicy"
+Start-Process "appcontrol-manager: --action=DeployRMMAuditPolicy"
 ```
 
 * #### Deploy the RMM (Remote Monitoring and Management) Software Blocking Policy In Enforced Mode
 
 ```powershell
-Start-Process "appcontrol-manager:--action=DeployRMMBlockPolicy"
+Start-Process "appcontrol-manager: --action=DeployRMMBlockPolicy"
 ```
 
 <br>
