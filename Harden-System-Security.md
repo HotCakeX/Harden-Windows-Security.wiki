@@ -159,6 +159,7 @@ The following chart explains various symbols you will see throughout the documen
 - <img src="https://raw.githubusercontent.com/HotCakeX/.github/649f2b7c8e8c381722d3a3d95af16407d5187d94/Pictures/Gifs/Harden%20System%20Security%20Menu/kawaii.gif" alt="Harden System Security Menu Item" width="30"> [File Reputation](https://github.com/HotCakeX/Harden-Windows-Security/wiki/File-Reputation)
 - <img src="https://raw.githubusercontent.com/HotCakeX/.github/be5b79427cba6546ece58984428841a4d1a31789/Pictures/Gifs/Harden%20System%20Security%20Menu/ChocolateBar.gif" alt="Harden System Security Menu Item" width="30"> [Audit Policies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Audit-Policies)
 - <img src="https://raw.githubusercontent.com/HotCakeX/.github/d186f4e5b83d5097099d6ce05573bf1844d7a7b3/Pictures/Gifs/Harden%20System%20Security%20Menu/CBOM.gif" alt="Harden System Security Menu Item" width="30"> [Cryptographic Bill of Materials](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Cryptographic-Bill-of-Materials)
+- <img src="https://github.com/HotCakeX/.github/blob/a38f44e66f5eac033c255cbafa5d629ece92bd4d/Pictures/Gifs/Harden%20System%20Security%20Menu/Intune%20Cloud.gif?raw=true" alt="Harden System Security Menu Item" width="30"> [Intune](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Intune-%7C-Harden-System-Security)
 
 <br>
 
@@ -194,8 +195,8 @@ The service supports Arbitrary Code Guard exploit protection as well as many oth
 
 The Harden System Security app can be launched via command line for advanced users and automation scenarios. All CLI arguments are case-insensitive.
 
-When `--cli` is present the app runs headless (no GUI).  
-If an operation requires elevation, the app relaunches itself elevated and preserves all CLI arguments.  
+When `--cli` is present the app runs headless (no GUI).
+If an operation requires elevation, the app relaunches itself elevated and preserves all CLI arguments.
 If elevation is denied when required, no changes are performed and the process exits with code 0 (no-op).
 
 ---
@@ -242,10 +243,10 @@ Run a full preset across selected categories.
 HSS.exe --cli --preset=0|1|2 --op=Apply|Remove|Verify
 ```
 
-Presets:  
-- 0 = Basic  
-- 1 = Recommended  
-- 2 = Complete  
+Presets:
+- 0 = Basic
+- 1 = Recommended
+- 2 = Complete
 
 Examples:
 ```powershell
@@ -261,7 +262,7 @@ HSS.exe --cli --preset=0 --op=Remove
 
 #### Device Usage Intent Operations
 
-Apply protections tailored to a specific [device usage intent](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Protect#device-usage-intents).  
+Apply protections tailored to a specific [device usage intent](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Protect#device-usage-intents).
 
 > [!NOTE]\
 > Only `Apply` is supported for intents at this time.
