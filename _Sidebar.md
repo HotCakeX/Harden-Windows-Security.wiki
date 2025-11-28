@@ -56,6 +56,7 @@
 - [File Reputation](https://github.com/HotCakeX/Harden-Windows-Security/wiki/File-Reputation)
 - [Audit Policies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Audit-Policies)
 - [Cryptographic Bill of Materials](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Cryptographic-Bill-of-Materials)
+- [Intune](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Intune-%7C-Harden-System-Security)
 
 <br>
 
