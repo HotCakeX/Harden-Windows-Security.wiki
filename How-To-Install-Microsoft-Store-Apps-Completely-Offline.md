@@ -4,6 +4,7 @@
 
 * The app you're trying to install must be free on the Microsoft Store.
 * The app you're trying to install must be enrolled in [Enterprise and organization licensing](https://learn.microsoft.com/windows/apps/publish/distribute-lob-apps-to-enterprises) for online and offline deployments.
+   * All of the apps in this repository meet the requirements.
 * `Winget`, which is installed in the operating system by default.
 * An Entra ID account with *one* of the following roles: `Global Administrator`, `User Administrator`, or `License Administrator`.
 
