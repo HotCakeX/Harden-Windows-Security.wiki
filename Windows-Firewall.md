@@ -47,7 +47,7 @@ Use this tab to manage Windows Firewall rules created by the Harden System Secur
 
 ### Dual-Use Program Blocking via Windows Firewall
 
-You can now block network access through Windows Firewall for high-risk dual-use binaries to reduce abuse for malicious downloads or data exfiltration. This implements the requested feature in [#706](https://github.com/HotCakeX/Harden-Windows-Security/issues/706). The full list of these programs is available in the [Windows Firewall page in the wiki](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Windows-Firewall).
+You can now block network access through Windows Firewall for high-risk dual-use binaries to reduce abuse for malicious downloads or data exfiltration.
 
 > [!NOTE]\
 > All of the Windows Firewall rules are created in the Group Policy store instead of the regular local store so they are not affected by the local rules merges and they have more flexibility. All of rules created by the Harden System Security app are part of the `HardenSystemSecurity` group, so you can easily identify them.
