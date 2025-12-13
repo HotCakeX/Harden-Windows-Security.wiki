@@ -68,6 +68,7 @@ Please feel free to open a discussion if you have any questions about the build 
 * Natively supports X64 and ARM64 architectures.
 * Full [Trimming](https://learn.microsoft.com/dotnet/core/deploying/trimming/trim-self-contained) and [Native AOT](https://learn.microsoft.com/dotnet/core/deploying/native-aot) support.
 * Never uses runtime marshaling.
+* 0 dependency on any executable in the OS.
 
 <br>
 
