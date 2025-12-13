@@ -22,6 +22,10 @@ Each security measure has the following details:
 
 * Use the `Browse` button to browse for a Microsoft Security baseline ZIP file that you've already downloaded on your device, this way you can use it on systems that have no Internet connectivity.
 
+* Use the **Apply Optional Overrides** toggle button, which is toggled by default, to apply the [Overrides for Microsoft Security Baseline](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Overrides-for-Microsoft-Security-Baseline). They are recommended for enhanced user experience when using the Microsoft Security Baselines.
+
+   * Users usually apply the Microsoft Security Baseline on their system, which is mostly geared towards enterprise use, but then they find that some settings are not user-friendly for personal use. These optional overrides help to mitigate that situation. You can of course disable this toggle if you want to stick strictly to the Microsoft Security Baseline without any modifications.
+
 <br>
 
 > [!NOTE]
