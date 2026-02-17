@@ -26,6 +26,7 @@
 - [Validate Policies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Validate-Policies)
 - [View File Certificates](https://github.com/HotCakeX/Harden-Windows-Security/wiki/View-File-Certificates)
 - [Microsoft Graph](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Microsoft-Graph)
+- [Firewall Sentinel](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Firewall-Sentinel)
 
 <br>
 
