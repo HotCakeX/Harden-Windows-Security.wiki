@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/PNG%20and%20JPG/Harden%20System%20Security%20page%20screenshots/Duplicate%20Photo%20Finder.png" alt="Duplicate Photos Finder | Harden System Security">
+<img src="https://github.com/HotCakeX/.github/blob/44933916d5ec4be0f1ba29c52ae852be220c8d6e/Pictures/Gifs/HardenSystemSecurity_DuplicatePhotosFinder.gif?raw=true" alt="Duplicate Photos Finder | Harden System Security">
 
 </div>
 
