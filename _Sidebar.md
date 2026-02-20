@@ -59,6 +59,7 @@
 - [Cryptographic Bill of Materials](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Cryptographic-Bill-of-Materials)
 - [Intune](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Intune-%7C-Harden-System-Security)
 - [Configuration Service Provider (CSP)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Configuration-Service-Provider-%7C-Harden-System-Security)
+- [Duplicate Photos Finder](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Duplicate-Photo-Finder)
 
 <br>
 
