@@ -62,6 +62,7 @@
 - [Service Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Service-Manager)
 - [Duplicate Photos Finder](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Duplicate-Photo-Finder)
 - [EXIF Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/EXIF-Manager)
+- [Bootable Drive Maker](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Bootable-Drive-Maker)
 
 <br>
 
