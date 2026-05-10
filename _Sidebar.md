@@ -61,6 +61,7 @@
 - [Intune](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Intune-%7C-Harden-System-Security)
 - [Configuration Service Provider (CSP)](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Configuration-Service-Provider-%7C-Harden-System-Security)
 - [Service Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Service-Manager)
+- [Exploit Mitigations](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Exploit-Mitigations)
 - [Duplicate Photos Finder](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Duplicate-Photo-Finder)
 - [EXIF Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/EXIF-Manager)
 - [Bootable Drive Maker](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Bootable-Drive-Maker)
