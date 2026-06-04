@@ -65,6 +65,7 @@
 - [Sandbox Maker](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Sandbox-Maker)
 - [Duplicate Photos Finder](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Duplicate-Photo-Finder)
 - [EXIF Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/EXIF-Manager)
+- [Download Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Download-Manager)
 - [Bootable Drive Maker](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Bootable-Drive-Maker)
 
 <br>
