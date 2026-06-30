@@ -44,7 +44,7 @@ Please feel free to open a discussion if you have any questions about the build 
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/HotCakeX/.github/e98e3a322d2bd04b6a77e2cd4d2d8909d0eb6af0/Pictures/Gifs/HardenWindowsSecurityApp.gif" alt="Harden System Security preview"/>
+<img src="https://github.com/HotCakeX/.github/blob/main/Pictures/Gifs/HardenWindowsSecurityApp.gif?raw=true" alt="Harden System Security App Demo">
 
 </div>
 
