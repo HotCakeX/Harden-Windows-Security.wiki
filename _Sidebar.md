@@ -63,6 +63,7 @@
 - [Service Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Service-Manager)
 - [Exploit Mitigations](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Exploit-Mitigations)
 - [Sandbox Maker](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Sandbox-Maker)
+- [WinGet Management](https://github.com/HotCakeX/Harden-Windows-Security/wiki/WinGet-Management)
 - [Duplicate Photos Finder](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Duplicate-Photo-Finder)
 - [EXIF Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/EXIF-Manager)
 - [Download Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Download-Manager)
