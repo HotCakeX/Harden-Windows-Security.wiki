@@ -44,7 +44,7 @@ Please feel free to open a discussion if you have any questions about the build 
 
 <div align="center">
 
-<img src="https://github.com/HotCakeX/.github/blob/main/Pictures/Gifs/HardenWindowsSecurityApp.gif?raw=true" alt="Harden System Security App Demo">
+<img src="https://github.com/HotCakeX/.github/blob/main/Pictures/Gifs/HardenWindowsSecurityApp.gif?raw=true" alt="Harden System Security App Demo"/>
 
 </div>
 
@@ -457,7 +457,7 @@ function Build_HSS {
 
     Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name 'LongPathsEnabled' -Value 1 -Force
 
-    [System.String]$script:AppControlManagerDirectory
+    [System.String]$script:HardenSystemSecurityDirectory
 
     if ($DownloadRepo) {
 
@@ -466,19 +466,19 @@ function Build_HSS {
         [System.String]$RepoUrl = "https://github.com/HotCakeX/$RepoName/archive/refs/heads/$BranchName.zip"
         [System.String]$ZipPath = [System.IO.Path]::Combine($env:TEMP, "$RepoName.zip")
         [System.String]$InitialWorkingDirectory = $PWD.Path
-        $script:AppControlManagerDirectory = [System.IO.Path]::Combine($InitialWorkingDirectory, "$RepoName-$BranchName", 'Harden System Security')
+        $script:HardenSystemSecurityDirectory = [System.IO.Path]::Combine($InitialWorkingDirectory, "$RepoName-$BranchName", 'Harden System Security')
 
-        if (Test-Path -Path $script:AppControlManagerDirectory -PathType Container) {
-            Remove-Item -Path $script:AppControlManagerDirectory -Recurse -Force
+        if (Test-Path -Path $script:HardenSystemSecurityDirectory -PathType Container) {
+            Remove-Item -Path $script:HardenSystemSecurityDirectory -Recurse -Force
         }
 
         Invoke-WebRequest -Uri $RepoUrl -OutFile $ZipPath
         Expand-Archive -Path $ZipPath -DestinationPath $InitialWorkingDirectory -Force
         Remove-Item -Path $ZipPath -Force
-        Set-Location -Path $script:AppControlManagerDirectory
+        Set-Location -Path $script:HardenSystemSecurityDirectory
     }
     else {
-        $script:AppControlManagerDirectory = $PWD.Path
+        $script:HardenSystemSecurityDirectory = $PWD.Path
     }
 
     if ($InstallDeps) {
@@ -639,6 +639,95 @@ function Build_HSS {
     }
 
     [string]$MSBuildPath = Find-MSBuild
+
+    function Get-MakePriPath {
+        [System.String]$BasePath = 'C:\Program Files (x86)\Windows Kits\10\bin'
+
+        # Get all subdirectories under the base path
+        [System.String[]]$VersionDirs = [System.IO.Directory]::GetDirectories($BasePath)
+
+        # Initialize the highest version with a minimal version value.
+        [System.Version]$HighestVersion = [System.Version]::New('0.0.0.0')
+        [System.String]$HighestVersionFolder = $null
+
+        # Loop through each directory to find the highest version folder.
+        foreach ($Dir in $VersionDirs) {
+            # Extract the folder name
+            [System.String]$FolderName = [System.IO.Path]::GetFileName($Dir)
+            [System.Version]$CurrentVersion = $null
+
+            # Try parsing the folder name as a Version.
+            if ([System.Version]::TryParse($FolderName, [ref] $CurrentVersion)) {
+                # Compare versions
+                if ($CurrentVersion.CompareTo($HighestVersion) -gt 0) {
+                    $HighestVersion = $CurrentVersion
+                    $HighestVersionFolder = $FolderName
+                }
+            }
+        }
+
+        # If no valid version folder is found
+        if (!$HighestVersionFolder) {
+            throw [System.IO.DirectoryNotFoundException]::New("No valid version directories found in $BasePath")
+        }
+
+        [System.String]$CPUArch = @{AMD64 = 'x64'; ARM64 = 'arm64' }[$Env:PROCESSOR_ARCHITECTURE]
+        if ([System.String]::IsNullOrWhiteSpace($CPUArch)) {
+            throw [System.PlatformNotSupportedException]::New('Only AMD64 and ARM64 architectures are supported.')
+        }
+
+        # Combine the base path, the highest version folder, the architecture folder, and the file name.
+        [System.String]$MakePriPath = [System.IO.Path]::Combine($BasePath, $HighestVersionFolder, $CPUArch, 'makepri.exe')
+
+        return $MakePriPath
+    }
+
+    [string]$MakePriPath = Get-MakePriPath
+
+    function Get-MakeAppxPath {
+        [System.String]$BasePath = 'C:\Program Files (x86)\Windows Kits\10\bin'
+
+        # Get all subdirectories under the base path
+        [System.String[]]$VersionDirs = [System.IO.Directory]::GetDirectories($BasePath)
+
+        # Initialize the highest version with a minimal version value.
+        [System.Version]$HighestVersion = [System.Version]::New('0.0.0.0')
+        [System.String]$HighestVersionFolder = $null
+
+        # Loop through each directory to find the highest version folder.
+        foreach ($Dir in $VersionDirs) {
+            # Extract the folder name
+            [System.String]$FolderName = [System.IO.Path]::GetFileName($Dir)
+            [System.Version]$CurrentVersion = $null
+            # Try parsing the folder name as a Version.
+            if ([System.Version]::TryParse($FolderName, [ref] $CurrentVersion)) {
+                # Compare versions
+                if ($CurrentVersion.CompareTo($HighestVersion) -gt 0) {
+                    $HighestVersion = $CurrentVersion
+                    $HighestVersionFolder = $FolderName
+                }
+            }
+        }
+
+        # If no valid version folder is found
+        if (!$HighestVersionFolder) {
+            throw [System.IO.DirectoryNotFoundException]::New("No valid version directories found in $BasePath")
+        }
+
+        [string]$CPUArch = @{AMD64 = 'x64'; ARM64 = 'arm64' }[$Env:PROCESSOR_ARCHITECTURE]
+        if ([System.String]::IsNullOrWhiteSpace($CPUArch)) { throw [System.PlatformNotSupportedException]::New('Only AMD64 and ARM64 architectures are supported.') }
+
+        # Combine the base path, the highest version folder, the architecture folder, and the file name.
+        [System.String]$MakeAppxPath = [System.IO.Path]::Combine($BasePath, $HighestVersionFolder, $CPUArch, 'makeappx.exe')
+
+        return $MakeAppxPath
+    }
+
+    [System.String]$MakeAppxPath = Get-MakeAppxPath
+
+    if ([System.string]::IsNullOrWhiteSpace($MakeAppxPath)) {
+        throw [System.IO.FileNotFoundException]::New('Could not find the makeappx.exe')
+    }
 
     #region --- Compile C++ projects ---
 
@@ -830,6 +919,24 @@ function Build_HSS {
 
     if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New("Failed packaging ARM64 Harden System Security project. Exit Code: $LASTEXITCODE") }
 
+    #region Resource Package
+    [System.String]$AddonSource = (Resolve-Path -Path '..\AppControl Manager\eXclude\Harden System Security - Extra Languages Pack 1 Addon').Path
+    $BasePri = Get-ChildItem '.\bin\x64\Release\*\win-x64\resources.pri'
+    if ($null -eq $BasePri) { throw 'Build or publish Harden System Security first so its base resources.pri exists under bin.' }
+    [System.String]$Stage = Join-Path $env:TEMP ([guid]::NewGuid())
+    [System.String]$ExtraLanguagesPack1MSIXPathName = 'HardenSystemSecurity.ExtraLanguagesPack1.msix'
+    [System.String]$ExtraLanguagesPack1MSIXPath = [System.IO.Path]::Combine($AddonSource, $ExtraLanguagesPack1MSIXPathName)
+    New-Item -ItemType Directory -Path $Stage | Out-Null
+    Copy-Item (Join-Path $AddonSource 'AppxManifest.xml') $Stage
+    Copy-Item (Join-Path $AddonSource 'Assets') $Stage -Recurse
+    . $MakePriPath resourcepack /ProjectRoot (Join-Path $AddonSource 'Strings') /ConfigXml (Join-Path $AddonSource 'priconfig.xml') /IndexFile $BasePri.FullName /OutputFile (Join-Path $Stage 'resources.pri') /Overwrite
+    if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New("Failed creating resource package's PRI config via makepri.exe. Exit Code: $LASTEXITCODE") }
+    . $MakeAppxPath pack /d $Stage /p $ExtraLanguagesPack1MSIXPath /nv /o
+    if ($LASTEXITCODE -ne 0) { throw [System.InvalidOperationException]::New("Failed creating resource package's MSIX via makeappx.exe. Exit Code: $LASTEXITCODE") }
+    Remove-Item $Stage -Recurse -Force
+    Write-Host "Successfully created the Resource Package's MSIX at: $ExtraLanguagesPack1MSIXPath"
+    #endregion Resource Package
+
     function Get-MSIXFile {
         param(
             [System.String]$BasePath,
@@ -911,59 +1018,16 @@ function Build_HSS {
     #endregion
 
     # Creating the directory where the MSIX packages will be copied to
-    [System.String]$MSIXBundleOutput = [System.IO.Directory]::CreateDirectory([System.IO.Path]::Combine($script:AppControlManagerDirectory, 'MSIXBundleOutput')).FullName
+    [System.String]$MSIXBundleOutput = [System.IO.Directory]::CreateDirectory([System.IO.Path]::Combine($script:HardenSystemSecurityDirectory, 'MSIXBundleOutput')).FullName
 
     [System.IO.File]::Copy($FinalMSIXX64Path, [System.IO.Path]::Combine($MSIXBundleOutput, $FinalMSIXX64Name), $true)
 
     [System.IO.File]::Copy($FinalMSIXARM64Path, [System.IO.Path]::Combine($MSIXBundleOutput, $FinalMSIXARM64Name), $true)
 
+    [System.IO.File]::Copy($ExtraLanguagesPack1MSIXPath, [System.IO.Path]::Combine($MSIXBundleOutput, $ExtraLanguagesPack1MSIXPathName), $true)
+
     # The path to the final MSIX Bundle file
     [System.String]$MSIXBundle = [System.IO.Path]::Combine($MSIXBundleOutput, $FinalBundleFileName)
-
-    function Get-MakeAppxPath {
-        [System.String]$BasePath = 'C:\Program Files (x86)\Windows Kits\10\bin'
-
-        # Get all subdirectories under the base path
-        [System.String[]]$VersionDirs = [System.IO.Directory]::GetDirectories($BasePath)
-
-        # Initialize the highest version with a minimal version value.
-        [System.Version]$HighestVersion = [System.Version]::New('0.0.0.0')
-        [System.String]$HighestVersionFolder = $null
-
-        # Loop through each directory to find the highest version folder.
-        foreach ($Dir in $VersionDirs) {
-            # Extract the folder name
-            [System.String]$FolderName = [System.IO.Path]::GetFileName($Dir)
-            [System.Version]$CurrentVersion = $null
-            # Try parsing the folder name as a Version.
-            if ([System.Version]::TryParse($FolderName, [ref] $CurrentVersion)) {
-                # Compare versions
-                if ($CurrentVersion.CompareTo($HighestVersion) -gt 0) {
-                    $HighestVersion = $CurrentVersion
-                    $HighestVersionFolder = $FolderName
-                }
-            }
-        }
-
-        # If no valid version folder is found
-        if (!$HighestVersionFolder) {
-            throw [System.IO.DirectoryNotFoundException]::New("No valid version directories found in $BasePath")
-        }
-
-        [string]$CPUArch = @{AMD64 = 'x64'; ARM64 = 'arm64' }[$Env:PROCESSOR_ARCHITECTURE]
-        if ([System.String]::IsNullOrWhiteSpace($CPUArch)) { throw [System.PlatformNotSupportedException]::New('Only AMD64 and ARM64 architectures are supported.') }
-
-        # Combine the base path, the highest version folder, the architecture folder, and the file name.
-        [System.String]$MakeAppxPath = [System.IO.Path]::Combine($BasePath, $HighestVersionFolder, $CPUArch, 'makeappx.exe')
-
-        return $MakeAppxPath
-    }
-
-    [System.String]$MakeAppxPath = Get-MakeAppxPath
-
-    if ([System.string]::IsNullOrWhiteSpace($MakeAppxPath)) {
-        throw [System.IO.FileNotFoundException]::New('Could not find the makeappx.exe')
-    }
 
     # https://learn.microsoft.com/windows/win32/appxpkg/make-appx-package--makeappx-exe-#to-create-a-package-bundle-using-a-directory-structure
     . $MakeAppxPath bundle /d $MSIXBundleOutput /p $MSIXBundle /o /v
@@ -1061,7 +1125,6 @@ function Build_HSS {
 # Build_HSS -DownloadRepo $false -InstallDeps $true -Workflow $true -UpdateWorkLoads $false -Upload $true
 # Local - ARM64 + X64
 Build_HSS -DownloadRepo $true -InstallDeps $true -Workflow $false -UpdateWorkLoads $false -Upload $false
-
 ```
 
 <br>
