@@ -28,6 +28,7 @@
 - [Microsoft Graph](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Microsoft-Graph)
 - [Firewall Sentinel](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Firewall-Sentinel)
 - [Data Analysis in AppControl Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Data-Analysis-in-AppControl-Manager)
+- [Compare Policies](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Compare-Policies)
 
 <br>
 
