@@ -134,6 +134,12 @@ The AppControl Manager fully supports the following languages. You can request f
 * <img src="https://raw.githubusercontent.com/HotCakeX/.github/2f006adff77201f244cacdbe7c3ad8ac34f50199/Pictures/Country%20Flags/icons8-germany.svg" width="25" alt="Country flag"> German
 * <img src="https://raw.githubusercontent.com/HotCakeX/.github/2fd2894faa6e16175cb5088323a452bb90b08ea8/Pictures/Country%20Flags/france.svg" width="25" alt="Country flag"> French
 * <img src="https://github.com/HotCakeX/Harden-Windows-Security/blob/main/AppControl%20Manager/Assets/CountryFlags/japan-96.png?raw=true" width="25" alt="Country flag"> Japanese
+* <img src="https://github.com/HotCakeX/.github/blob/main/Pictures/Country%20Flags/ukraine.svg?raw=true" width="25" alt="Country flag"> Ukrainian
+* <img src="https://github.com/HotCakeX/.github/blob/main/Pictures/Country%20Flags/iran.svg?raw=true" width="25" alt="Country flag"> Persian
+* <img src="https://github.com/HotCakeX/.github/blob/main/Pictures/Country%20Flags/thailand.svg?raw=true" width="25" alt="Country flag"> Thai
+* <img src="https://github.com/HotCakeX/.github/blob/main/Pictures/Country%20Flags/indonesia.svg?raw=true" width="25" alt="Country flag"> Indonesian
+* <img src="https://github.com/HotCakeX/.github/blob/main/Pictures/Country%20Flags/china.svg?raw=true" width="25" alt="Country flag"> Mandarin Chinese
+* <img src="https://github.com/HotCakeX/.github/blob/main/Pictures/Country%20Flags/italy.svg?raw=true" width="25" alt="Country flag"> Italian
 
 <br>
 
