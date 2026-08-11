@@ -115,7 +115,7 @@ When the vault is unlocked and Paste mode is active, the **Select QR images** sp
 2. **Capture from screen** opens the Windows screen capture picker. Select the screen, window, or other available capture source that contains the QR code. Secure Vault captures a frame from the selected source, scans it, and adds the decoded TOTP token when a readable QR code is found.
 3. **Select area from screen** lets you draw a box around a QR code shown on your screen. Secure Vault will read the QR code from that selected area and add the account to your vault.
 
-QR import is available only while the vault is unlocked. While a scan is active, the QR selection controls are temporarily disabled and a progress indicator is shown. If the selected content does not contain a readable QR code with a supported TOTP URI, Secure Vault reports the issue without adding a token. Tokens whose secret already exists in the vault are skipped as duplicates.
+QR import is available only while the vault is unlocked. If the selected content does not contain a readable QR code with a supported TOTP URI, Secure Vault reports the issue without adding a token. Tokens whose secret already exists in the vault are skipped as duplicates.
 
 A search box allows tokens to be filtered quickly by their visible name or notes. This keeps large vaults usable without forcing the user to visually scan every stored entry.
 
