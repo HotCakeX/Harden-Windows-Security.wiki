@@ -427,7 +427,7 @@ When you install the Harden System Security app, you will be able to access the 
 > [!NOTE]\
 > The widgets run on a different process which only uses 5MB of RAM on average. The real-time monitoring data are only updated when the Windows widgets board is visible, when it is collapsed no data monitoring happens in the background which means 0% CPU usage.
 
-<div align="center>
+<div align="center">
 
 <img src="https://github.com/HotCakeX/.github/raw/main/Pictures/PNG%20and%20JPG/Widgets/Nettwork%20Windows%20Widgets%20Board.png?raw=true" alt="Windows Widgets" />
 
