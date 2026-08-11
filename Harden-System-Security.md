@@ -429,7 +429,7 @@ When you install the Harden System Security app, you will be able to access the 
 
 <div align="center>
 
-<img src="https://github.com/HotCakeX/.github/raw/main/Pictures/PNG%20and%20JPG/Widgets/Nettwork%20Windows%20Widgets%20Board.png?raw=true" alt="Windows Widgets">
+<img src="https://github.com/HotCakeX/.github/raw/main/Pictures/PNG%20and%20JPG/Widgets/Nettwork%20Windows%20Widgets%20Board.png?raw=true" alt="Windows Widgets" />
 
 <br>
 
