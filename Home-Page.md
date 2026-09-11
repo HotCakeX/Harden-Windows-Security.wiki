@@ -5,7 +5,7 @@ The **Home page** is the landing/overview surface of the app. It presents a live
 > [!NOTE]\
 > The page has two entry points into richer experiences for [the Harden System Security app](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Harden-System-Security) only.
 > 
-> - An entry to the **Windows TopBar**.
+> - An entry to the [**Windows TopBar**](https://github.com/HotCakeX/Harden-Windows-Security/wiki/TopBar).
 > - An entry to the **Live System Intelligence** window (documented in full at the end).
 
 ## What the Home Page Shows You
