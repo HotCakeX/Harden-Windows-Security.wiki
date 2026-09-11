@@ -12,7 +12,7 @@ The **TopBar** is a small, elegant companion bar that lives at the very top‑ce
 
 ## How To Start
 
-* By clicking/tapping on its access point button on the Home page.
+* By clicking/tapping on its access point button on [the Home page](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Home-Page).
 
 * By right-clicking on the Harden System Security app's pinned icon on Start menu or Taskbar and selecting "Windows Top Bar"
 
