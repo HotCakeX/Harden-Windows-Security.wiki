@@ -1,5 +1,13 @@
 ## TopBar in the Harden System Security App
 
+<div align="center">
+
+<img alt="TopBarDemoHSS" src="https://github.com/user-attachments/assets/df25bf1f-6cce-4f33-9961-feeec5e72ab1" />
+
+</div>
+
+<br>
+
 The **TopBar** is a small, elegant companion bar that lives at the very top‑center edge of your screen. Most of the time it stays tucked away as a tidy little "notch," quietly out of your way. When you move your pointer to it (or tap it), it smoothly expands into a compact panel packed with handy tools, and it slides back into its notch the moment you're done. It's designed to always be within easy reach without ever getting in the way of your work.
 
 ## How To Start
@@ -9,6 +17,16 @@ The **TopBar** is a small, elegant companion bar that lives at the very top‑ce
 * By right-clicking on the Harden System Security app's pinned icon on Start menu or Taskbar and selecting "Windows Top Bar"
 
 * Via Command Line: `hss.exe --windows-top-bar`
+
+<br>
+
+<div align="center">
+
+https://github.com/user-attachments/assets/a7c1e10a-0d33-4c52-8120-4cfd34e52780
+
+</div>
+
+<br>
 
 ## The Notch and How It Opens
 
@@ -144,6 +162,14 @@ When a session can't be armed, the status area tells you exactly why:
 * No microphone found / unsupported format, explained plainly.
 
 ## The Companion
+
+<div align="center">
+
+<img alt="TopBarNextVer" src="https://github.com/user-attachments/assets/c0f23c7b-0446-42a2-9e41-661be6fef334" />
+
+</div>
+
+<br>
 
 Beside the active view you can display a small, charming animated **companion**, a bit of personality for your bar. You can choose from several delightful characters:
 
