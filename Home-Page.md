@@ -8,19 +8,6 @@ The **Home page** is the landing/overview surface of the app. It presents a live
 > - An entry to the **Windows TopBar**.
 > - An entry to the **Live System Intelligence** window (documented in full at the end).
 
-<br>
-
-<div align="center">
-
-<a href="https://www.youtube.com/watch?v=-NH51-L80Tc">
-<img src="https://raw.githubusercontent.com/HotCakeX/.github/422e1331fb6e7c5fe2fe8317fb17056fd12ee2a1/Pictures/PNG%20and%20JPG/Live%20System%20Intelligence%20Video%20Thumbnail.png" alt="Harden System Security's Live System Intelligence dashboard demo" />
-
-</a>
-
-</div>
-
-> It's a YouTube video. Click to play it.
-
 ## What the Home Page Shows You
 
 The Home page is your system's dashboard. The moment you open it, it fills in with details about your computer and keeps the live values fresh while you're looking at them. Everything is organized into tidy cards so you can scan the whole picture quickly, and some cards can be clicked to reveal a deeper view.
@@ -112,6 +99,21 @@ If your computer is offline or the information can't be retrieved, these cards s
 The Home page is designed to be gentle on your system. Its live readings and subtle background animation are only active while you're actually viewing the page. As soon as you move to another part of the app, everything on the page winds down so it **isn't** quietly using resources in the background.
 
 ## Live System Intelligence
+
+<br>
+
+<div align="center">
+
+<a href="https://www.youtube.com/watch?v=-NH51-L80Tc">
+<img src="https://raw.githubusercontent.com/HotCakeX/.github/422e1331fb6e7c5fe2fe8317fb17056fd12ee2a1/Pictures/PNG%20and%20JPG/Live%20System%20Intelligence%20Video%20Thumbnail.png" alt="Harden System Security's Live System Intelligence dashboard demo" />
+
+</a>
+
+</div>
+
+> It's a YouTube video. Click to play it.
+
+<br>
 
 At the top of the System Overview area, next to the section title, is a button that opens the **Live System Intelligence** window; a full, immersive, real‑time view of how your computer is performing.
 
