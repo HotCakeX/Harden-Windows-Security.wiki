@@ -6,6 +6,7 @@
 
 ## <img src="https://raw.githubusercontent.com/HotCakeX/.github/65086755cd831ab6bbb4eddf10b7b716cee12a48/Pictures/AppControl%20Manager%20Icons/icon.png" alt="AppControl Manager icon" width="30"> [AppControl Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/AppControl-Manager) <img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/PNG%20and%20JPG/New.png" alt="New Label" width="25">
 
+- [Home](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Home-Page)
 - [Create AppControl Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Create-App-Control-Policy)
 - [Create Supplemental Policy](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Create-Supplemental-App-Control-Policy)
 - [System Information](https://github.com/HotCakeX/Harden-Windows-Security/wiki/System-Information)
@@ -34,6 +35,8 @@
 
 ## <img src="https://raw.githubusercontent.com/HotCakeX/.github/9b2e88aad5ba54000a24c904e1f473b039202691/Pictures/Harden%20System%20Security%20Icons/ICON-SVG-SIMPLIFIED.svg" width="30"> [Harden System Security](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Harden-System-Security)  <img src="https://raw.githubusercontent.com/HotCakeX/.github/main/Pictures/PNG%20and%20JPG/New.png" alt="New Label" width="25">
 
+- [Home](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Home-Page)
+- [TopBar](https://github.com/HotCakeX/Harden-Windows-Security/wiki/TopBar)
 - [Protect](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Protect)
 - [Microsoft Security Baselines](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Microsoft-Security-Baselines)
 - [Microsoft Security Baselines Overrides](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Overrides-for-Microsoft-Security-Baseline)
