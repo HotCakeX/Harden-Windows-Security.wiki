@@ -114,6 +114,6 @@ Whenever you open this section, the page reads the current configuration again a
 
 ### Rounded Corners, Acrylic and Mica materials in Virtual Machines
 
-Configure Windows 11 to force enable rounded window corners, Acrylic and Mica materials in the current virtual machine that has no GPU. Run the app **inside the virtual machine** whose appearance you want to change. The virtual machine need to be restarted in order for the changes to take effect.
+Configure Windows 11 to force enable rounded window corners, Acrylic and Mica materials in the current virtual machine that has no GPU. Run the app **inside the virtual machine** whose appearance you want to change. The virtual machine need to be restarted in order for the changes to take effect. This is confirmed to work in Hyper-V VMs, Azure VMs and may potentially work in other hypervisors too.
 
 <br>
