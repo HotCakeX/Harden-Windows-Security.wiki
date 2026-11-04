@@ -316,6 +316,14 @@ When a session can't be armed, or has to stop, the status area tells you exactly
 
 ### Clipboard
 
+<div align="center">
+
+<img src="https://github.com/HotCakeX/.github/blob/main/Pictures/Gifs/TopBar%20Clipboard%20Demo.gif?raw=true" alt="ClipBoard" />
+
+</div>
+
+<br>
+
 The **Clipboard** view keeps a private, encrypted history of what you copy. Your copies are sorted into **buckets**, and buckets are grouped into **collections**, so you can keep things such as work, personal, and project copies apart. You can name, rearrange, merge, search, and paste from them at any time. Clipboard history is off by default. Once you turn it on, every copy you make is saved, even while the bar is collapsed or showing another view, as long as the TopBar is running.
 
 - **The Clipboard buttons.** While the Clipboard view is shown, four small round buttons appear next to the **Close** and **Settings** buttons. Hover over a button to see what it does.
