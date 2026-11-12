@@ -74,6 +74,7 @@
 - [EXIF Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/EXIF-Manager)
 - [Download Manager](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Download-Manager)
 - [Bootable Drive Maker](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Bootable-Drive-Maker)
+- [DNS](https://github.com/HotCakeX/Harden-Windows-Security/wiki/DNS)
 
 <br>
 
