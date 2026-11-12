@@ -153,7 +153,7 @@ Each tab has a **Use Tor** switch. When it is on, the Tor settings appear and th
 
 ### Setting Up Tor
 
-1. Use the **Download the Tor Expert Bundle** link to download the bundle from the Tor Project's website, and extract it.
+1. Use the [**Download the Tor Expert Bundle** link](https://download.torproject.org/tor/) to download the bundle from the Tor Project's website, and extract it.
 2. Select the extracted folder as the **Tor Expert Bundle folder**. It must contain `tor\tor.exe`, `data\geoip` and `data\geoip6`. The app remembers the folder so you only have to do this once.
 3. Select the **Tor connection method**:
 
