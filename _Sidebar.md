@@ -37,6 +37,7 @@
 
 - [Home](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Home-Page)
 - [TopBar](https://github.com/HotCakeX/Harden-Windows-Security/wiki/TopBar)
+- [Update](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Update)
 - [Protect](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Protect)
 - [Microsoft Security Baselines](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Microsoft-Security-Baselines)
 - [Microsoft Security Baselines Overrides](https://github.com/HotCakeX/Harden-Windows-Security/wiki/Overrides-for-Microsoft-Security-Baseline)
