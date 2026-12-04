@@ -1,6 +1,6 @@
 # Secure Vault
 
-Secure Vault is a feature in the Harden System Security app that lets you create portable encrypted vaults anywhere you choose in order to store secrets and safely access them whenever you want. At the moment, it only supports TOTP (Time-based One-Time Password) secrets, but it will be expanded in the near future to support more types of secrets. TOTPs are tokens that you receive from websites or services when you enable two-factor authentication.
+Secure Vault is a feature in the Harden System Security app that lets you create portable encrypted vaults anywhere you choose in order to store secrets and safely access them whenever you want. Use **Tokens** to store TOTP (Time-based One-Time Password) secrets and generate two-factor authentication codes. Use **Silos** to store files and folders in portable encrypted containers.
 
 ## Vault Cryptographic Architecture
 
@@ -63,7 +63,7 @@ Each TOTP secret is also held in protected memory while the vault is unlocked. T
 This creates a tactical runtime posture:
 
 1. The encrypted vault file protects secrets at rest.
-2. The vault data key unlocks the encrypted vault records only after the correct password is supplied.
+2. Secure Vault recovers the vault data key using the correct password or a registered passkey before decrypting records.
 3. The vault data key is then protected in memory while the vault remains unlocked.
 4. Each TOTP secret is also protected in memory between active use windows.
 5. Sensitive buffers are cleared when tokens are removed, the vault is locked, the page unloads, or temporary cryptographic material is no longer needed.
@@ -92,6 +92,14 @@ Spaces and symbols are treated as strength bonuses. They are not required, but t
 
 > [!IMPORTANT]
 > Even though the minimum required password length is `6`, it is strongly recommended to use a longer password for better security. A longer password increases the time and effort required for brute-force attacks.
+
+### Unlocking the Tokens vault with a passkey
+
+You can register up to **five passkeys** for a Tokens vault, including an existing vault. Unlock the vault with its password, open **Manage passkeys**, and follow the Windows prompt to add one. The next time the vault is locked, choose **Unlock with passkey** and verify with Windows Hello using your face, fingerprint, or PIN, depending on how Windows Hello is set up.
+
+Passkey unlock requires a provider that supports the **WebAuthn PRF** extension. Windows Hello is the only provider tested for this feature. If your passkey is unavailable, you can still unlock with the vault password.
+
+Use **Manage passkeys** to view, rename, or remove registrations. Passkeys provide another way to unlock the same vault data key; adding or removing one does not re-encrypt your tokens or change how their codes are generated. Changing the vault password does not revoke registered passkeys. Remove any you no longer want to trust.
 
 ### Importing an Existing Vault
 
@@ -138,7 +146,7 @@ Vault-level actions are grouped separately from token-level actions. These contr
 
 <br>
 
-Auto-lock provides an additional safety layer by returning the vault to the locked state after inactivity. When the vault locks, the workspace becomes inaccessible until the correct vault password is entered again.
+Auto-lock provides an additional safety layer by returning the vault to the locked state after inactivity. When the vault locks, unlock it again with the vault password or a registered passkey.
 
 Together, these controls keep the interface direct and operationally focused: unlock the vault, find the token, use the code, manage secrets when needed, and lock the vault when finished.
 
